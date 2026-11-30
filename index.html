@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>춘천IN CHUNCHEONIN — 창간호 Vol.01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-hanji: #F7F5F0;       /* 전체 기본 바탕: 따뜻한 한지 미색 */
+      --bg-paper: #EFECE4;       /* 시 · 카드 배경용 은은한 종이색 */
+      --band-dark: #161616;      /* 상·하단 먹색 프레임 띠 */
+      --text-dark: #1B1A18;      /* 본문 먹글씨 */
+      --text-muted: #68645D;     /* 보조 설명글 */
+      --text-light: #F3F0E8;     /* 먹색 띠 위 한지 미색 글씨 */
+      --text-light-muted: #A39E93;
+      --accent: #8C3B2B;         /* 춘천 흙빛 포인트 */
+      --line: rgba(27, 26, 24, 0.14);
+      --line-strong: rgba(27, 26, 24, 0.72);
+      --font-serif: 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-hanji);
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 상단 먹색 타이틀 바 */
+    header {
+      background-color: var(--band-dark);
+      color: var(--text-light);
+      padding: 24px 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* 확정된 1안 '춘천IN' 제호 스타일 */
+    .logo-lockup {
+      display: inline-flex;
+      align-items: baseline;
+      font-family: var(--font-sans);
+      font-weight: 900;
+      font-size: 2.05rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text-light);
+      user-select: none;
+    }
+
+    .logo-i-wrap {
+      position: relative;
+      display: inline-block;
+      width: 0.34em;
+      height: 0.76em;
+      margin: 0 0.055em;
+    }
+
+    .logo-diamond {
+      position: absolute;
+      top: -0.27em;
+      left: 50%;
+      width: 0.23em;
+      height: 0.23em;
+      background-color: #FFFFFF;
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .logo-stem {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-color: var(--accent);
+      clip-path: polygon(0 14%, 100% 0%, 100% 100%, 0% 100%);
+    }
+
+    .brand-vol {
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      color: var(--text-light-muted);
+      border-left: 1px solid rgba(243, 240, 232, 0.22);
+      padding-left: 16px;
+      margin-top: 4px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--text-light-muted);
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-light);
+    }
+
+    /* 1단: 창간호 초대 작가 커버스토리 */
+    .cover-section {
+      padding: 76px 6vw 96px 6vw;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 5vw;
+      align-items: center;
+    }
+
+    .cover-visual {
+      background-color: var(--bg-paper);
+      box-shadow: 0 18px 40px rgba(27, 26, 24, 0.08);
+    }
+
+    .cover-visual img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .cover-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cover-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.1vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+
+    .cover-lead {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 30px;
+    }
+
+    .cover-meta {
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* 공통 섹션 틀 */
+    .content-section {
+      padding: 100px 6vw;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 16px;
+      margin-bottom: 52px;
+    }
+
+    .section-num {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+    }
+
+    .section-desc-right {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* 2단: 작품이 머무는 자리 (작가의 갤러리) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3.2vw;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-frame {
+      background-color: var(--bg-paper);
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(27, 26, 24, 0.06);
+    }
+
+    .work-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .work-card:hover .work-frame img {
+      transform: scale(1.02);
+    }
+
+    .work-artist {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .work-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .work-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* 3단: 작업실의 불빛 (영상 코너) */
+    .film-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 4.5vw;
+      align-items: center;
+    }
+
+    .video-facade {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background-color: #1E1D1B;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(27, 26, 24, 0.1);
+    }
+
+    .video-facade img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, opacity 0.3s ease;
+    }
+
+    .video-facade:hover img {
+      transform: scale(1.02);
+      opacity: 0.88;
+    }
+
+    .play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(22, 22, 22, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .play-btn::after {
+      content: '';
+      margin-left: 5px;
+      border-style: solid;
+      border-width: 9px 0 9px 16px;
+      border-color: transparent transparent transparent #FFFFFF;
+    }
+
+    .video-facade:hover .play-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+
+    .video-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 18px;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: #F3F0E8;
+      background: rgba(22, 22, 22, 0.78);
+      padding: 4px 10px;
+    }
+
+    .film-tag {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .film-quote {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .film-text {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .film-subcredit {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .artist-support-link {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      border-bottom: 1px solid var(--text-dark);
+      padding-bottom: 3px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .artist-support-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* 4단: 오늘, 시 한 줄 & 계절의 문장들 */
+    .writing-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 4.5vw;
+      align-items: start;
+    }
+
+    .poem-card {
+      background-color: var(--bg-paper);
+      padding: 48px 40px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .poem-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .poem-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .poem-poet {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .poem-body {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      line-height: 2.05;
+      color: var(--text-dark);
+      white-space: pre-line;
+    }
+
+    .essay-header {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .essay-list {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .essay-item {
+      display: block;
+      padding: 26px 6px;
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.2s ease;
+    }
+
+    .essay-item:hover {
+      background-color: var(--bg-paper);
+    }
+
+    .essay-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .essay-cat {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .essay-title {
+      font-family: var(--font-serif);
+      font-size: 1.26rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .essay-excerpt {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* 5단: 춘천의 표정 */
+    .photo-strip {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 4vw;
+      align-items: center;
+    }
+
+    .photo-strip img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 12px 28px rgba(27, 26, 24, 0.08);
+    }
+
+    .photo-strip-kicker {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .photo-strip-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+
+    .photo-strip-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .photo-strip-credit {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* 하단 먹색 푸터 띠 */
+    footer {
+      background-color: var(--band-dark);
+      color: var(--text-light-muted);
+      padding: 68px 6vw 48px 6vw;
+      border-top: 3px solid var(--accent);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      flex-wrap: wrap;
+    }
+
+    .support-box {
+      max-width: 540px;
+    }
+
+    .support-box h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--text-light);
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .support-box p {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .support-btn {
+      display: inline-block;
+      padding: 9px 20px;
+      border: 1px solid rgba(243, 240, 232, 0.45);
+      color: var(--text-light);
+      font-size: 0.83rem;
+      letter-spacing: 0.05em;
+      transition: all 0.25s ease;
+    }
+
+    .support-btn:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .footer-info {
+      text-align: right;
+      font-size: 0.84rem;
+      line-height: 1.9;
+    }
+
+    .footer-logo {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 960px) {
+      nav ul { display: none; }
+      .cover-grid, .gallery-grid, .film-grid, .writing-layout, .photo-strip {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .footer-info { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 먹색 타이틀 바 (확정된 1안 '춘천IN' 제호 적용) -->
+  <header>
+    <div class="brand">
+      <!-- 추후 포토샵으로 자른 그림파일을 쓰실 때는 아래 a 태그 안을 <img src="logo.png" alt="춘천IN" style="height:42px;"> 로 교체하시면 됩니다 -->
+      <a href="#" class="logo-lockup" aria-label="춘천IN">
+        <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
+      </a>
+      <span class="brand-vol">Vol.01 · 창간호</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#gallery">작품이 머무는 자리</a></li>
+        <li><a href="#studio">작업실의 불빛</a></li>
+        <li><a href="#writing">시와 문장들</a></li>
+        <li><a href="#moments">춘천의 표정</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 1단: 창간호 초대 작가 커버스토리 -->
+  <section class="cover-section">
+    <div class="cover-grid">
+      <div class="cover-visual">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 800'><defs><linearGradient id='g0' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23453e35'/><stop offset='55%' stop-color='%237d7263'/><stop offset='100%' stop-color='%23292520'/></linearGradient></defs><rect width='1280' height='800' fill='url(%23g0)'/><rect x='220' y='160' width='420' height='480' fill='%23dcd6c8' opacity='0.85'/><path d='M260 540 Q 410 320, 590 480' fill='none' stroke='%238c3b2b' stroke-width='14'/><circle cx='880' cy='380' r='85' fill='%231f1c18' opacity='0.75'/></svg>" alt="초대 작가 작업실 풍경">
+        <div class="cover-caption-bar">
+          <span>창간호 초대 작가 · ○○○ 화백 작업실</span>
+          <span>사진 기록 · 춘천IN</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="cover-kicker">창간 초대석 · 춘천의 예술혼을 만나다</p>
+        <h1 class="cover-title">“물감이 마르는 시간만큼<br>춘천의 계절도 깊어집니다”</h1>
+        <p class="cover-lead">
+          삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 ○○○ 작가의 작업실을 찾았습니다. 화려한 수사 대신 묵묵히 붓을 쥐어 온 그의 작업 세계와 미발표 신작을 창간호 첫 지면에 펼칩니다.
+        </p>
+        <div class="cover-meta">
+          <span>대담 · 글  필진 ○○○</span>
+          <span>사진 · 영상  춘천IN 편집실</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2단: 작품이 머무는 자리 (작가의 갤러리) -->
+  <section class="content-section" id="gallery">
+    <div class="section-header">
+      <div>
+        <span class="section-num">01 · GALLERY</span>
+        <h2 class="section-title">작품이 머무는 자리</h2>
+      </div>
+      <span class="section-desc-right">춘천 작가들의 회화 · 도예 · 공예 지면 전시</span>
+    </div>
+
+    <div class="gallery-grid">
+      <article class="work-card">
+        <div class="work-frame">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='%23d8d2c5'/><path d='M80 460 Q 320 220, 680 410' fill='none' stroke='%232e353b' stroke-width='22' opacity='0.7'/><circle cx='560' cy='180' r='55' fill='%238c3b2b' opacity='0.65'/></svg>" alt="작품 1">
+        </div>
+        <span class="work-artist">서양화 · ○○○ 작가</span>
+        <h3 class="work-title">북한강의 새벽빛, 2026</h3>
+        <p class="work-note">캔버스 위에 겹겹이 쌓아 올린 한지 질감으로 의암호의 새벽 공기를 담아낸 연작.</p>
+      </article>
+
+      <article class="work-card">
+        <div class="work-frame">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='%23cfc8ba'/><ellipse cx='400' cy='340' rx='140' ry='170' fill='%23595248'/><ellipse cx='400' cy='185' rx='75' ry='22' fill='%233d3831'/></svg>" alt="작품 2">
+        </div>
+        <span class="work-artist">도예 · ○○○ 작가</span>
+        <h3 class="work-title">흙과 불이 빚은 달항아리</h3>
+        <p class="work-note">춘천 외곽 가마터에서 장작불로 구워낸 백자. 소박하지만 단단한 선을 품었습니다.</p>
+      </article>
+
+      <article class="work-card">
+        <div class="work-frame">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='%232c2b29'/><rect x='180' y='120' width='440' height='360' fill='none' stroke='%23e6dfd1' stroke-width='3' opacity='0.6'/><line x1='180' y1='300' x2='620' y2='300' stroke='%238c3b2b' stroke-width='4'/></svg>" alt="작품 3">
+        </div>
+        <span class="work-artist">판화 · 사진 · ○○○ 작가</span>
+        <h3 class="work-title">골목의 결을 새기다</h3>
+        <p class="work-note">오래된 나무판 위에 칼끝으로 새긴 춘천 원도심의 지붕과 창문들.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3단: 작업실의 불빛 (영상 코너) -->
+  <section class="content-section" id="studio">
+    <div class="section-header">
+      <div>
+        <span class="section-num">02 · STUDIO FILM</span>
+        <h2 class="section-title">작업실의 불빛</h2>
+      </div>
+      <span class="section-desc-right">예술가의 공간과 목소리를 담은 4K 영상 기록</span>
+    </div>
+
+    <div class="film-grid">
+      <div class="video-facade" id="videoBox" onclick="playSampleVideo()">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><defs><radialGradient id='st' cx='40%' cy='45%' r='65%'><stop offset='0%' stop-color='%23786a58'/><stop offset='60%' stop-color='%23332e27'/><stop offset='100%' stop-color='%23191714'/></radialGradient></defs><rect width='1280' height='720' fill='url(%23st)'/><circle cx='460' cy='310' r='78' fill='%23171513'/><path d='M300 660 C 300 470, 620 470, 620 660 Z' fill='%23171513'/></svg>" alt="작업실 인터뷰 영상 스틸컷">
+        <div class="play-btn"></div>
+        <span class="video-badge">4K DOCUMENTARY · 05:40</span>
+      </div>
+
+      <div>
+        <p class="film-tag">작업실 기록 #01 · 음악 · 춘천 밴드</p>
+        <h3 class="film-quote">
+          “작은 연습실 방음벽 너머로, 오늘도 우리만의 노래를 씁니다.”
+        </h3>
+        <p class="film-text">
+          지역에서 자기 음악을 만들고 무대를 지켜가는 춘천 음악가들의 연습실을 찾았습니다. 악기를 조율하는 손끝과 담담한 인터뷰를 4K 화면으로 전합니다.
+        </p>
+        <p class="film-subcredit">출연 · 춘천 음악인 ○○○  |  촬영·편집 춘천IN</p>
+        <a href="#footer" class="artist-support-link">이 예술가의 작업 응원하기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4단: 오늘, 시 한 줄 & 계절의 문장들 -->
+  <section class="content-section" id="writing">
+    <div class="section-header">
+      <div>
+        <span class="section-num">03 · POETRY & ESSAY</span>
+        <h2 class="section-title">시와 문장들</h2>
+      </div>
+      <span class="section-desc-right">춘천의 시인이 건네는 시 한 편, 그리고 삶과 문화의 단상</span>
+    </div>
+
+    <div class="writing-layout">
+      <article class="poem-card">
+        <p class="poem-label">오늘, 시 한 줄</p>
+        <h3 class="poem-title">소양강 아침 안개</h3>
+        <p class="poem-poet">시 · ○○○ 시인</p>
+        <div class="poem-body">물 위로 먼저 깨어난 빛이
+밤새 잠든 돌다리를 건넌다
+
+말없이 오래 머문 자리마다
+낮은 숨결이 피어오르고
+
+누군가 밤새 깎아낸 문장 하나가
+강물 끝에 조용히 닿는다</div>
+      </article>
+
+      <div>
+        <p class="essay-header">계절의 문장들 · 에세이와 문화 비평</p>
+        <div class="essay-list">
+          <a href="#" class="essay-item">
+            <div class="essay-top">
+              <span class="essay-cat">작업실 에세이</span>
+              <span>글 · ○○○ (공예가)</span>
+            </div>
+            <h3 class="essay-title">서면 작업실 창밖으로 계절이 세 번 바뀔 동안</h3>
+            <p class="essay-excerpt">서울을 떠나 춘천의 작은 공방에 자리를 잡고 흙을 만지며 배운 느린 시간의 기록.</p>
+          </a>
+
+          <a href="#" class="essay-item">
+            <div class="essay-top">
+              <span class="essay-cat">문화 비평</span>
+              <span>글 · ○○○ (문화기획자)</span>
+            </div>
+            <h3 class="essay-title">화려한 축제 무대 뒤, 지역 예술가의 자리는 어디에 있는가</h3>
+            <p class="essay-excerpt">일회성 행사 예산보다 지역 창작자의 작업실과 작은 갤러리가 살아남아야 하는 이유.</p>
+          </a>
+
+          <a href="#" class="essay-item">
+            <div class="essay-top">
+              <span class="essay-cat">춘천 산책 노트</span>
+              <span>글 · ○○○ (소설가)</span>
+            </div>
+            <h3 class="essay-title">오래된 책방과 골목 극장이 건네는 다정한 안부</h3>
+            <p class="essay-excerpt">춘천 원도심 골목에서 묵묵히 문화의 불씨를 지키는 공간들을 걸으며 쓴 산문.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5단: 춘천의 표정 -->
+  <section class="content-section" id="moments" style="border-bottom: none;">
+    <div class="section-header">
+      <div>
+        <span class="section-num">04 · PHOTO ESSAY</span>
+        <h2 class="section-title">춘천의 표정</h2>
+      </div>
+      <span class="section-desc-right">예술이 숨 쉬는 현장과 사람들의 순간</span>
+    </div>
+
+    <div class="photo-strip">
+      <div>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 750'><defs><linearGradient id='ph' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%232b2927'/><stop offset='55%' stop-color='%23615c54'/><stop offset='100%' stop-color='%231c1b19'/></linearGradient></defs><rect width='1200' height='750' fill='url(%23ph)'/><circle cx='600' cy='375' r='160' fill='none' stroke='%23e8e2d5' stroke-width='2' opacity='0.35'/></svg>" alt="춘천 예술 현장의 순간">
+      </div>
+      <div>
+        <p class="photo-strip-kicker">현장 포토 에세이 · 무대 뒤의 손길</p>
+        <h3 class="photo-strip-title">공연이 시작되기 십 분 전, 조용히 숨을 고르는 시간</h3>
+        <p class="photo-strip-desc">
+          글로는 다 담기지 않는 예술가들의 표정, 물감 묻은 앞치마, 악기를 고르는 손끝을 사진으로 엮었습니다. 매호 필진들의 글과 나란히 호흡하는 시각 기록입니다.
+        </p>
+        <p class="photo-strip-credit">사진 기록 · 춘천IN</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단 먹색 푸터 띠 -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="support-box">
+        <h4>춘천의 예술인과 필진의 창작을 응원해 주세요</h4>
+        <p>
+          《춘천IN》은 상업 광고 없이 춘천 지역 예술인의 작품과 작업실, 문학을 소개합니다. 독자 여러분의 원고료 응원은 집필한 작가와 예술가에게 직접 전달됩니다.
+        </p>
+        <a href="#gallery" class="support-btn">필진 · 예술인 원고료 응원 안내</a>
+      </div>
+      <div class="footer-info">
+        <div class="logo-lockup footer-logo" aria-label="춘천IN">
+          <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
+        </div><br>
+        발행 · 편집 : 이수환  |  도메인 : chuncheonin.com<br>
+        위치 : 강원특별자치도 춘천시<br>
+        원고 기고 및 작업실 소개 문의 : chuncheonin@naver.com
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CHUNCHEONIN. All artworks, photographs, and texts belong to their respective creators.</span>
+      <span>춘천 예술인 아카이브 웹진</span>
+    </div>
+  </footer>
+
+  <script>
+    function playSampleVideo() {
+      const box = document.getElementById('videoBox');
+      box.innerHTML = `
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#191714; color:#F3F0E8; text-align:center; padding:24px;">
+          <p style="font-family:var(--font-serif); font-size:1.15rem; margin-bottom:10px;">작업실 인터뷰 영상 재생 자리</p>
+          <p style="font-size:0.85rem; color:#A39E93;">유튜브에 올린 4K 인터뷰 주소를 연결하면<br>잡다한 추천 화면 없이 이 프레임 안에서 바로 재생됩니다.</p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
