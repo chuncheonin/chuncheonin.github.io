@@ -49,6 +49,13 @@
       text-decoration: none;
     }
 
+    /* 사진·작품 이미지 드래그 및 모바일 길게 눌러 저장 방지 */
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
     /* 타이틀 링크 호버 효과 */
     .title-link {
       transition: color 0.22s ease;
@@ -821,8 +828,17 @@
       margin-bottom: 8px;
     }
 
+    .copyright-notice {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      color: var(--text-light-muted);
+      line-height: 1.7;
+    }
+
     .footer-bottom {
-      padding-top: 24px;
+      padding-top: 16px;
       display: flex;
       justify-content: space-between;
       font-size: 0.78rem;
@@ -932,7 +948,7 @@
           삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 ○○○ 작가의 작업실을 찾았습니다. 화려한 수사 대신 묵묵히 붓을 쥐어 온 그의 작업 세계와 미발표 신작을 창간호 첫 지면에 펼칩니다.
         </p>
         <div class="cover-meta">
-          <span>대담 · 글  필진 ○○○  |  춘천IN 편집실</span>
+          <span>대담 · 글 &nbsp;필진 ○○○ &nbsp;|&nbsp; 춘천IN 편집실</span>
           <a href="cover-20261201.html" class="more-link">전문 읽기 →</a>
         </div>
       </div>
@@ -962,7 +978,7 @@
         <p class="siseon-desc">
           삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 ○○○ 작가의 작업실을 찾았습니다. 화려한 수사 대신 묵묵히 붓을 쥐어 온 그의 작업 세계와 미발표 신작을 전합니다.
         </p>
-        <p class="siseon-credit">대담 · 글  필진 ○○○  |  춘천IN 편집실</p>
+        <p class="siseon-credit">대담 · 글 &nbsp;필진 ○○○ &nbsp;|&nbsp; 춘천IN 편집실</p>
         <a href="cover-20261201.html" class="more-link">전문 읽기 →</a>
       </div>
     </div>
@@ -1031,8 +1047,8 @@
 
             <div>
               <div class="invite-meta-list">
-                <div><strong>일시</strong>  2026년 12월 4일(금) – 12월 13일(일), 10:00–18:00</div>
-                <div><strong>장소</strong>  춘천 원도심 전시공간 (무료 관람)</div>
+                <div><strong>일시</strong> &nbsp;2026년 12월 4일(금) – 12월 13일(일), 10:00–18:00</div>
+                <div><strong>장소</strong> &nbsp;춘천 원도심 전시공간 (무료 관람)</div>
               </div>
               <div class="invite-walk">
                 <strong>작가의 춘천 산책길 두 줄</strong><br>
@@ -1061,8 +1077,8 @@
 
             <div>
               <div class="invite-meta-list">
-                <div><strong>일시</strong>  2026년 12월 10일(목) 오후 7시</div>
-                <div><strong>장소</strong>  춘천 소극장 무대 (선착순 자유 입장)</div>
+                <div><strong>일시</strong> &nbsp;2026년 12월 10일(목) 오후 7시</div>
+                <div><strong>장소</strong> &nbsp;춘천 소극장 무대 (선착순 자유 입장)</div>
               </div>
               <div class="invite-walk">
                 <strong>공연 안내 한 줄</strong><br>
@@ -1091,8 +1107,8 @@
 
             <div>
               <div class="invite-meta-list">
-                <div><strong>일시</strong>  2026년 12월 18일(금) – 12월 20일(일), 13:00–18:00</div>
-                <div><strong>장소</strong>  춘천시 서면 작업실</div>
+                <div><strong>일시</strong> &nbsp;2026년 12월 18일(금) – 12월 20일(일), 13:00–18:00</div>
+                <div><strong>장소</strong> &nbsp;춘천시 서면 작업실</div>
               </div>
               <div class="invite-walk">
                 <strong>작업실 오시는 길 두 줄</strong><br>
@@ -1164,7 +1180,7 @@
         <p class="film-text">
           지역에서 자기 음악을 만들고 무대를 지켜가는 춘천 음악가들의 연습실을 찾았습니다. 악기를 조율하는 손끝과 담담한 인터뷰를 4K 화면으로 전합니다.
         </p>
-        <p class="film-subcredit">출연 · 춘천 음악인 ○○○  |  촬영·편집 춘천IN</p>
+        <p class="film-subcredit">출연 · 춘천 음악인 ○○○ &nbsp;|&nbsp; 촬영·편집 춘천IN</p>
         <a href="film-20261201.html" class="more-link">인터뷰 전문과 제작 노트 보기 →</a>
       </div>
     </div>
@@ -1251,11 +1267,14 @@
         <div class="logo-lockup footer-logo" aria-label="춘천IN">
           <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
         </div><br>
-        발행 · 편집 : 이수환  |  도메인 : chuncheonin.com<br>
+        발행 · 편집 : 이수환 &nbsp;|&nbsp; 도메인 : chuncheonin.com<br>
         위치 : 강원특별자치도 춘천시<br>
         원고 기고 및 작업실 소개 문의 : chuncheonin@naver.com
       </div>
     </div>
+    <p class="copyright-notice">
+      ※ 저작권 보호 안내 : 본 웹진에 수록된 모든 사진, 미술 작품, 영상 및 글의 저작권은 각 창작자와 《춘천IN》에 있습니다. 저작권법에 따라 사전 서면 허락 없는 무단 전재, 복제, 캡처, 배포 및 상업적 이용을 엄격히 금합니다.
+    </p>
     <div class="footer-bottom">
       <span>© 2026 CHUNCHEONIN. All artworks, photographs, and texts belong to their respective creators.</span>
       <span>춘천 예술인 아카이브 웹진</span>
@@ -1415,6 +1434,18 @@
       goToSlide(0);
       startAuto();
     })();
+
+    /* 저작권 보호: 마우스 오른쪽 버튼 및 이미지 드래그 방지 */
+    document.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      showToast('저작권 보호를 위해 마우스 오른쪽 버튼 사용이 제한됩니다.');
+    });
+
+    document.addEventListener('dragstart', function (e) {
+      if (e.target && e.target.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    });
   </script>
 </body>
 </html>
