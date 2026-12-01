@@ -441,6 +441,7 @@
     .invite-slide {
       flex: 0 0 100%;
       width: 100%;
+      min-width: 0;
     }
 
     .invite-single {
@@ -1266,7 +1267,154 @@
   <script>
     function showToast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window.__t);
-      window.__t = setTimeout(() => el.class
+      window.__t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function copyInviteLink(path) {
+      const baseOrigin = window.location.protocol === 'file:'
+        ? 'https://chuncheonin.com'
+        : window.location.origin;
+      const url = path && path.startsWith('http')
+        ? path
+        : baseOrigin + '/' + (path || 'invitation-20261201.html');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('초대장 주소가 복사되었습니다. 카카오톡에 붙여넣으세요.');
+        });
+      } else {
+        showToast('초대장 상세페이지 주소를 복사해 공유해 주세요.');
+      }
+    }
+
+    function playSampleVideo() {
+      const box = document.getElementById('videoBox');
+      if (!box) return;
+      box.innerHTML = `
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#191714; color:#F3F0E8; text-align:center; padding:24px;">
+          <p style="font-family:var(--font-serif); font-size:1.15rem; margin-bottom:10px;">작업실 인터뷰 영상 재생 자리</p>
+          <p style="font-size:0.85rem; color:#A39E93;">유튜브에 올린 4K 인터뷰 주소를 연결하면<br>잡다한 추천 화면 없이 이 프레임 안에서 바로 재생됩니다.</p>
+        </div>
+      `;
+    }
+
+    /* 커버스토리에 선택된 코너를 하위 목록에서 자동 제외 & 상단 메뉴 연동 */
+    (function () {
+      const coverEl = document.getElementById('cover');
+      const featuredId = coverEl ? coverEl.getAttribute('data-cover-section') : '';
+      const allSections = Array.from(document.querySelectorAll('section.content-section'));
+
+      if (featuredId) {
+        const targetSec = document.getElementById(featuredId);
+        if (targetSec) {
+          targetSec.style.display = 'none';
+        }
+        const navLink = document.querySelector(`header nav a[href="#${featuredId}"]`);
+        if (navLink) {
+          navLink.setAttribute('href', '#cover');
+        }
+      }
+
+      const visibleSections = allSections.filter(sec => sec.style.display !== 'none');
+      visibleSections.forEach((sec, idx) => {
+        const numEl = sec.querySelector('.section-num');
+        const cat = sec.getAttribute('data-category');
+        if (numEl && cat) {
+          const numStr = String(idx + 1).padStart(2, '0');
+          numEl.textContent = `${numStr} · ${cat}`;
+        }
+        if (idx === visibleSections.length - 1) {
+          sec.style.borderBottom = 'none';
+        }
+      });
+    })();
+
+    /* 초대장의 뒷면: 행사 날짜 가까운 순서 자동 정렬 + 슬라이드 */
+    (function () {
+      const track = document.getElementById('inviteTrack');
+      const viewport = document.getElementById('inviteViewport');
+      const prevBtn = document.getElementById('invitePrev');
+      const nextBtn = document.getElementById('inviteNext');
+      const counterEl = document.getElementById('inviteCounter');
+      if (!track) return;
+
+      const slides = Array.from(track.querySelectorAll('.invite-slide'));
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      function parseLocalDate(str) {
+        if (!str) return null;
+        const p = str.split('-').map(Number);
+        return new Date(p[0], p[1] - 1, p[2]);
+      }
+
+      slides.forEach(slide => {
+        const start = parseLocalDate(slide.getAttribute('data-date'));
+        const end = parseLocalDate(slide.getAttribute('data-end')) || start;
+        const statusEl = slide.querySelector('.invite-status');
+        if (!start) return;
+
+        const diffStart = Math.round((start - today) / 86400000);
+        const diffEnd = Math.round((end - today) / 86400000);
+        slide._diffStart = diffStart;
+        slide._isPast = diffEnd < 0;
+
+        if (statusEl) {
+          const base = statusEl.textContent.replace(/^\[|\]$/g, '');
+          if (diffEnd < 0) {
+            statusEl.textContent = `[지난 초대 · ${base}]`;
+          } else if (diffStart <= 0 && diffEnd >= 0) {
+            statusEl.textContent = `[진행 중 · ${base}]`;
+          } else {
+            statusEl.textContent = `[${base} · D-${diffStart}]`;
+          }
+        }
+      });
+
+      slides.sort((a, b) => {
+        if (a._isPast !== b._isPast) return a._isPast ? 1 : -1;
+        return (a._diffStart ?? 9999) - (b._diffStart ?? 9999);
+      });
+      slides.forEach(slide => track.appendChild(slide));
+
+      let currentIdx = 0;
+      let timer = null;
+
+      function goToSlide(idx) {
+        const total = slides.length;
+        if (total === 0) return;
+        currentIdx = (idx + total) % total;
+        track.style.transform = `translateX(-${currentIdx * 100}%)`;
+        if (counterEl) counterEl.textContent = `${currentIdx + 1} / ${total}`;
+      }
+
+      function startAuto() {
+        stopAuto();
+        if (slides.length > 1) {
+          timer = setInterval(() => goToSlide(currentIdx + 1), 5500);
+        }
+      }
+
+      function stopAuto() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(currentIdx - 1); startAuto(); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { goToSlide(currentIdx + 1); startAuto(); });
+      if (viewport) {
+        viewport.addEventListener('mouseenter', stopAuto);
+        viewport.addEventListener('mouseleave', startAuto);
+      }
+
+      goToSlide(0);
+      startAuto();
+    })();
+  </script>
+</body>
+</html>
