@@ -4,35 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>춘천IN CHUNCHEONIN — 창간호 Vol.01</title>
+
+  <!-- 카카오톡 · 네이버 밴드 · 페이스북 공유 시 미리보기 카드 설정 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="춘천IN">
+  <meta property="og:title" content="춘천IN CHUNCHEONIN — 춘천 예술인 아카이브 웹진">
+  <meta property="og:description" content="상업 광고 없이 춘천 지역 예술인의 작품과 작업실, 문학을 기록하는 아카이브 웹진입니다.">
+  <meta property="og:url" content="https://chuncheonin.com/">
+  <meta property="og:image" content="https://chuncheonin.com/images/cover-20261201-1.jpg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      --bg-hanji: #F7F5F0;       /* 전체 기본 바탕: 따뜻한 한지 미색 */
-      --bg-paper: #EFECE4;       /* 시 · 액자 · 카드 배경용 은은한 종이색 */
-      --band-dark: #161616;      /* 상·하단 먹색 프레임 띠 */
-      --text-dark: #1B1A18;      /* 본문 먹글씨 */
-      --text-muted: #68645D;     /* 보조 설명글 */
-      --text-light: #F3F0E8;     /* 먹색 띠 위 한지 미색 글씨 */
+      --bg-hanji: #F7F5F0;
+      --bg-paper: #EFECE4;
+      --band-dark: #161616;
+      --text-dark: #1B1A18;
+      --text-muted: #68645D;
+      --text-light: #F3F0E8;
       --text-light-muted: #A39E93;
-      --accent: #8C3B2B;         /* 춘천 흙빛 포인트 */
+      --accent: #8C3B2B;
       --line: rgba(27, 26, 24, 0.14);
       --line-strong: rgba(27, 26, 24, 0.72);
       --font-serif: 'Noto Serif KR', Georgia, serif;
       --font-sans: 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg-hanji);
@@ -44,26 +46,16 @@
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    /* 사진·작품 이미지 드래그 및 모바일 길게 눌러 저장 방지 */
     img {
       -webkit-user-drag: none;
       user-select: none;
       -webkit-touch-callout: none;
     }
 
-    /* 타이틀 링크 호버 효과 */
-    .title-link {
-      transition: color 0.22s ease;
-    }
-
-    .title-link:hover {
-      color: var(--accent);
-    }
+    .title-link { transition: color 0.22s ease; }
+    .title-link:hover { color: var(--accent); }
 
     /* 상단 먹색 타이틀 바 */
     header {
@@ -78,12 +70,7 @@
       border-bottom: 3px solid var(--accent);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-shrink: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
 
     .logo-lockup {
       display: inline-flex;
@@ -132,34 +119,22 @@
       margin-top: 4px;
     }
 
-    nav {
-      max-width: 100%;
-    }
+    nav { max-width: 100%; }
 
     nav ul {
       display: flex;
       list-style: none;
-      gap: 8px 18px;
-      font-size: 0.84rem;
+      gap: 8px 16px;
+      font-size: 0.83rem;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
 
-    nav a {
-      color: var(--text-light-muted);
-      transition: color 0.25s ease;
-    }
+    nav a { color: var(--text-light-muted); transition: color 0.25s ease; }
+    nav a:hover { color: var(--text-light); }
+    nav a.is-cover-nav { color: var(--text-light); font-weight: 500; }
 
-    nav a:hover {
-      color: var(--text-light);
-    }
-
-    nav a.is-cover-nav {
-      color: var(--text-light);
-      font-weight: 500;
-    }
-
-    /* 00. 커버스토리 (1~7 코너 중 대표작 1편이 올라가는 자리) */
+    /* 00. 커버스토리 */
     .cover-section {
       padding: 76px 6vw 96px 6vw;
       border-bottom: 1px solid var(--line);
@@ -187,9 +162,7 @@
       transition: transform 0.55s ease;
     }
 
-    .cover-visual:hover img {
-      transform: scale(1.02);
-    }
+    .cover-visual:hover img { transform: scale(1.02); }
 
     .cover-caption-bar {
       display: flex;
@@ -267,10 +240,7 @@
       font-weight: 400;
     }
 
-    .section-desc-right {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
+    .section-desc-right { font-size: 0.88rem; color: var(--text-muted); }
 
     .more-link {
       display: inline-block;
@@ -287,12 +257,9 @@
       font-family: var(--font-sans);
     }
 
-    .more-link:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
+    .more-link:hover { color: var(--accent); border-color: var(--accent); }
 
-    /* 춘천in터뷰 (단일 꼭지 구성 — 커버스토리가 다른 코너일 때 자동 표시) */
+    /* 1. 춘천in터뷰 */
     .siseon-single {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -315,40 +282,13 @@
       transition: transform 0.55s ease;
     }
 
-    .siseon-visual:hover img {
-      transform: scale(1.02);
-    }
+    .siseon-visual:hover img { transform: scale(1.02); }
+    .siseon-kicker { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+    .siseon-title { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 400; line-height: 1.44; margin-bottom: 16px; }
+    .siseon-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 18px; }
+    .siseon-credit { font-size: 0.84rem; color: var(--text-dark); margin-bottom: 20px; }
 
-    .siseon-kicker {
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-
-    .siseon-title {
-      font-family: var(--font-serif);
-      font-size: 1.55rem;
-      font-weight: 400;
-      line-height: 1.44;
-      margin-bottom: 16px;
-    }
-
-    .siseon-desc {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.85;
-      margin-bottom: 18px;
-    }
-
-    .siseon-credit {
-      font-size: 0.84rem;
-      color: var(--text-dark);
-      margin-bottom: 20px;
-    }
-
-    /* 춘천 방담 (단일 꼭지 구성 · 붉은 세로선 텍스트 박스) */
+    /* 2. 춘천 방담 */
     .bangdam-single {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
@@ -362,55 +302,15 @@
       border-left: 3px solid var(--accent);
     }
 
-    .bangdam-kicker {
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 14px;
-    }
+    .bangdam-kicker { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
+    .bangdam-title { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 400; line-height: 1.48; color: var(--text-dark); }
+    .bangdam-body { font-size: 0.96rem; color: var(--text-muted); line-height: 1.9; margin-bottom: 24px; }
+    .bangdam-credit { font-size: 0.84rem; color: var(--text-dark); margin-bottom: 20px; }
 
-    .bangdam-title {
-      font-family: var(--font-serif);
-      font-size: 1.55rem;
-      font-weight: 400;
-      line-height: 1.48;
-      color: var(--text-dark);
-    }
-
-    .bangdam-body {
-      font-size: 0.96rem;
-      color: var(--text-muted);
-      line-height: 1.9;
-      margin-bottom: 24px;
-    }
-
-    .bangdam-credit {
-      font-size: 0.84rem;
-      color: var(--text-dark);
-      margin-bottom: 20px;
-    }
-
-    /* 초대장의 뒷면 (원본 레이아웃 유지 + 날짜순 슬라이드) */
-    .invite-header-right {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .invite-nav-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .invite-counter {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-      margin-right: 4px;
-    }
+    /* 3. 초대장의 뒷면 */
+    .invite-header-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .invite-nav-controls { display: inline-flex; align-items: center; gap: 8px; }
+    .invite-counter { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.08em; margin-right: 4px; }
 
     .invite-nav-btn {
       width: 30px;
@@ -427,29 +327,10 @@
       transition: all 0.2s ease;
     }
 
-    .invite-nav-btn:hover {
-      background-color: var(--band-dark);
-      color: var(--text-light);
-      border-color: var(--band-dark);
-    }
-
-    .invite-slider-viewport {
-      overflow: hidden;
-      width: 100%;
-      padding: 14px 0;
-      margin: -14px 0;
-    }
-
-    .invite-slider-track {
-      display: flex;
-      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-
-    .invite-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      min-width: 0;
-    }
+    .invite-nav-btn:hover { background-color: var(--band-dark); color: var(--text-light); border-color: var(--band-dark); }
+    .invite-slider-viewport { overflow: hidden; width: 100%; padding: 14px 0; margin: -14px 0; }
+    .invite-slider-track { display: flex; transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1); }
+    .invite-slide { flex: 0 0 100%; width: 100%; min-width: 0; }
 
     .invite-single {
       display: grid;
@@ -465,36 +346,10 @@
       box-shadow: 0 12px 28px rgba(27, 26, 24, 0.05);
     }
 
-    .invite-status {
-      display: inline-block;
-      font-size: 0.76rem;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .invite-title {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      font-weight: 400;
-      line-height: 1.42;
-      margin-bottom: 18px;
-    }
-
-    .invite-quote {
-      font-family: var(--font-serif);
-      font-size: 0.96rem;
-      color: var(--text-dark);
-      line-height: 1.95;
-    }
-
-    .invite-meta-list {
-      font-size: 0.9rem;
-      color: var(--text-dark);
-      line-height: 1.9;
-      margin-bottom: 20px;
-    }
+    .invite-status { display: inline-block; font-size: 0.76rem; letter-spacing: 0.1em; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
+    .invite-title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 400; line-height: 1.42; margin-bottom: 18px; }
+    .invite-quote { font-family: var(--font-serif); font-size: 0.96rem; color: var(--text-dark); line-height: 1.95; }
+    .invite-meta-list { font-size: 0.9rem; color: var(--text-dark); line-height: 1.9; margin-bottom: 20px; }
 
     .invite-walk {
       font-size: 0.88rem;
@@ -505,13 +360,9 @@
       line-height: 1.75;
     }
 
-    .invite-actions {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
+    .invite-actions { display: flex; gap: 24px; flex-wrap: wrap; }
 
-    /* 작품이 머무는 자리 (단일 꼭지 액자 구성) */
+    /* 4. 작품이 머무는 자리 */
     .gallery-single {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -527,46 +378,14 @@
       overflow: hidden;
     }
 
-    .work-frame img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.55s ease;
-    }
+    .work-frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform 0.55s ease; }
+    .work-frame:hover img { transform: scale(1.02); }
+    .work-artist { font-size: 0.82rem; color: var(--accent); font-weight: 500; margin-bottom: 8px; }
+    .work-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; margin-bottom: 10px; }
+    .work-spec { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 18px; }
+    .work-note { font-size: 0.95rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 24px; }
 
-    .work-frame:hover img {
-      transform: scale(1.02);
-    }
-
-    .work-artist {
-      font-size: 0.82rem;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
-    .work-title {
-      font-family: var(--font-serif);
-      font-size: 1.5rem;
-      font-weight: 400;
-      margin-bottom: 10px;
-    }
-
-    .work-spec {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-
-    .work-note {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.85;
-      margin-bottom: 24px;
-    }
-
-    /* 작업실의 불빛 (단일 영상 꼭지) */
+    /* 5. 작업실의 불빛 */
     .film-grid {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
@@ -576,6 +395,7 @@
 
     .video-facade {
       position: relative;
+      display: block;
       aspect-ratio: 16 / 9;
       background-color: #1E1D1B;
       overflow: hidden;
@@ -583,17 +403,8 @@
       box-shadow: 0 14px 32px rgba(27, 26, 24, 0.1);
     }
 
-    .video-facade img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s ease, opacity 0.3s ease;
-    }
-
-    .video-facade:hover img {
-      transform: scale(1.02);
-      opacity: 0.88;
-    }
+    .video-facade img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease, opacity 0.3s ease; }
+    .video-facade:hover img { transform: scale(1.02); opacity: 0.88; }
 
     .play-btn {
       position: absolute;
@@ -620,11 +431,7 @@
       border-color: transparent transparent transparent #FFFFFF;
     }
 
-    .video-facade:hover .play-btn {
-      background: var(--accent);
-      border-color: var(--accent);
-      transform: translate(-50%, -50%) scale(1.07);
-    }
+    .video-facade:hover .play-btn { background: var(--accent); border-color: var(--accent); transform: translate(-50%, -50%) scale(1.07); }
 
     .video-badge {
       position: absolute;
@@ -637,33 +444,12 @@
       padding: 4px 10px;
     }
 
-    .film-tag {
-      font-size: 0.8rem;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
+    .film-tag { font-size: 0.8rem; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+    .film-quote { font-family: var(--font-serif); font-size: 1.48rem; line-height: 1.55; margin-bottom: 18px; }
+    .film-text { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 24px; }
+    .film-subcredit { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 18px; }
 
-    .film-quote {
-      font-family: var(--font-serif);
-      font-size: 1.48rem;
-      line-height: 1.55;
-      margin-bottom: 18px;
-    }
-
-    .film-text {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .film-subcredit {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-
-    /* 시와 문장들 (단일 꼭지 구성) */
+    /* 6. 시와 문장들 */
     .writing-single {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
@@ -671,65 +457,16 @@
       align-items: center;
     }
 
-    .poem-card {
-      background-color: var(--bg-paper);
-      padding: 48px 42px;
-      border-left: 3px solid var(--accent);
-    }
+    .poem-card { background-color: var(--bg-paper); padding: 48px 42px; border-left: 3px solid var(--accent); }
+    .poem-label { font-size: 0.76rem; letter-spacing: 0.16em; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
+    .poem-title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 400; margin-bottom: 6px; }
+    .poem-poet { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 26px; }
+    .poem-body { font-family: var(--font-serif); font-size: 0.98rem; line-height: 2.05; color: var(--text-dark); white-space: pre-line; }
+    .writing-note-kicker { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+    .writing-note-title { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 400; margin-bottom: 16px; line-height: 1.45; }
+    .writing-note-text { font-size: 0.94rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 24px; }
 
-    .poem-label {
-      font-size: 0.76rem;
-      letter-spacing: 0.16em;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 14px;
-    }
-
-    .poem-title {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      font-weight: 400;
-      margin-bottom: 6px;
-    }
-
-    .poem-poet {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-bottom: 26px;
-    }
-
-    .poem-body {
-      font-family: var(--font-serif);
-      font-size: 0.98rem;
-      line-height: 2.05;
-      color: var(--text-dark);
-      white-space: pre-line;
-    }
-
-    .writing-note-kicker {
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-
-    .writing-note-title {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 400;
-      margin-bottom: 16px;
-      line-height: 1.45;
-    }
-
-    .writing-note-text {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      line-height: 1.85;
-      margin-bottom: 24px;
-    }
-
-    /* 춘천의 표정 (단일 포토 에세이 꼭지) */
+    /* 7. 춘천의 표정 */
     .photo-strip {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -737,50 +474,13 @@
       align-items: center;
     }
 
-    .photo-strip-link {
-      display: block;
-      overflow: hidden;
-      box-shadow: 0 12px 28px rgba(27, 26, 24, 0.08);
-    }
-
-    .photo-strip img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.55s ease;
-    }
-
-    .photo-strip-link:hover img {
-      transform: scale(1.02);
-    }
-
-    .photo-strip-kicker {
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 10px;
-    }
-
-    .photo-strip-title {
-      font-family: var(--font-serif);
-      font-size: 1.4rem;
-      font-weight: 400;
-      margin-bottom: 14px;
-    }
-
-    .photo-strip-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      line-height: 1.85;
-    }
-
-    .photo-strip-credit {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
+    .photo-strip-link { display: block; overflow: hidden; box-shadow: 0 12px 28px rgba(27, 26, 24, 0.08); }
+    .photo-strip img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform 0.55s ease; }
+    .photo-strip-link:hover img { transform: scale(1.02); }
+    .photo-strip-kicker { font-size: 0.78rem; color: var(--accent); font-weight: 500; margin-bottom: 10px; }
+    .photo-strip-title { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 14px; }
+    .photo-strip-desc { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.85; }
+    .photo-strip-credit { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 20px; }
 
     /* 하단 먹색 푸터 띠 */
     footer {
@@ -800,33 +500,11 @@
       flex-wrap: wrap;
     }
 
-    .support-box {
-      max-width: 540px;
-    }
-
-    .support-box h4 {
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
-      color: var(--text-light);
-      font-weight: 400;
-      margin-bottom: 10px;
-    }
-
-    .support-box p {
-      font-size: 0.88rem;
-      line-height: 1.75;
-    }
-
-    .footer-info {
-      text-align: right;
-      font-size: 0.84rem;
-      line-height: 1.9;
-    }
-
-    .footer-logo {
-      font-size: 1.35rem;
-      margin-bottom: 8px;
-    }
+    .support-box { max-width: 540px; }
+    .support-box h4 { font-family: var(--font-serif); font-size: 1.15rem; color: var(--text-light); font-weight: 400; margin-bottom: 10px; }
+    .support-box p { font-size: 0.88rem; line-height: 1.75; }
+    .footer-info { text-align: right; font-size: 0.84rem; line-height: 1.9; }
+    .footer-logo { font-size: 1.35rem; margin-bottom: 8px; }
 
     .copyright-notice {
       margin-top: 22px;
@@ -847,7 +525,6 @@
       gap: 10px;
     }
 
-    /* 알림 메시지 */
     .toast {
       position: fixed;
       bottom: 28px;
@@ -864,25 +541,12 @@
       z-index: 999;
     }
 
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
 
-    @media (max-width: 1180px) {
-      header {
-        padding: 18px 6vw;
-        gap: 14px;
-      }
-      nav {
-        width: 100%;
-        padding-top: 12px;
-        border-top: 1px solid rgba(243, 240, 232, 0.14);
-      }
-      nav ul {
-        justify-content: flex-start;
-        gap: 8px 16px;
-        font-size: 0.82rem;
-      }
+    @media (max-width: 1260px) {
+      header { padding: 18px 6vw; gap: 14px; }
+      nav { width: 100%; padding-top: 12px; border-top: 1px solid rgba(243, 240, 232, 0.14); }
+      nav ul { justify-content: flex-start; gap: 8px 16px; font-size: 0.82rem; }
     }
 
     @media (max-width: 960px) {
@@ -903,7 +567,7 @@
 </head>
 <body>
 
-  <!-- 상단 먹색 타이틀 바 (커버스토리 + 7개 고정 코너 = 총 8개 메뉴) -->
+  <!-- 상단 먹색 타이틀 바 -->
   <header>
     <div class="brand">
       <a href="index.html" class="logo-lockup" aria-label="춘천IN">
@@ -921,14 +585,12 @@
         <li><a href="#studio">작업실의 불빛</a></li>
         <li><a href="#writing">시와 문장들</a></li>
         <li><a href="#moments">춘천의 표정</a></li>
+        <li><a href="archive.html">지난 지면</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- =======================================================
-       커버스토리 (1~7번 중 선택한 코너의 대표작 1편을 띄우는 자리)
-       * data-cover-section="siseon" 에 적은 코너는 아래 목록에서 자동 제외됩니다.
-       ======================================================= -->
+  <!-- 커버스토리 -->
   <section class="cover-section" id="cover" data-cover-section="siseon">
     <div class="cover-grid">
       <a href="cover-20261201.html" class="cover-visual">
@@ -948,14 +610,14 @@
           삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 ○○○ 작가의 작업실을 찾았습니다. 화려한 수사 대신 묵묵히 붓을 쥐어 온 그의 작업 세계와 미발표 신작을 창간호 첫 지면에 펼칩니다.
         </p>
         <div class="cover-meta">
-          <span>대담 · 글 &nbsp;필진 ○○○ &nbsp;|&nbsp; 춘천IN 편집실</span>
+          <span>대담 · 글  필진 ○○○  |  춘천IN 편집실</span>
           <a href="cover-20261201.html" class="more-link">전문 읽기 →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 1. 춘천in터뷰 (커버스토리로 선택되면 자동으로 숨겨짐) -->
+  <!-- 1. 춘천in터뷰 -->
   <section class="content-section" id="siseon" data-category="INTERVIEW">
     <div class="section-header">
       <div>
@@ -978,7 +640,7 @@
         <p class="siseon-desc">
           삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 ○○○ 작가의 작업실을 찾았습니다. 화려한 수사 대신 묵묵히 붓을 쥐어 온 그의 작업 세계와 미발표 신작을 전합니다.
         </p>
-        <p class="siseon-credit">대담 · 글 &nbsp;필진 ○○○ &nbsp;|&nbsp; 춘천IN 편집실</p>
+        <p class="siseon-credit">대담 · 글  필진 ○○○  |  춘천IN 편집실</p>
         <a href="cover-20261201.html" class="more-link">전문 읽기 →</a>
       </div>
     </div>
@@ -1012,7 +674,7 @@
     </div>
   </section>
 
-  <!-- 3. 초대장의 뒷면 (원본 붉은 세로선 카드 디자인 유지 + 행사 날짜순 슬라이드) -->
+  <!-- 3. 초대장의 뒷면 -->
   <section class="content-section" id="invitation" data-category="INVITATION">
     <div class="section-header">
       <div>
@@ -1032,7 +694,6 @@
     <div class="invite-slider-viewport" id="inviteViewport">
       <div class="invite-slider-track" id="inviteTrack">
 
-        <!-- [초대장 1] 상세 글 이동 예시 -->
         <div class="invite-slide" data-date="2026-12-04" data-end="2026-12-13">
           <div class="invite-single">
             <div class="invite-letter-card">
@@ -1047,8 +708,8 @@
 
             <div>
               <div class="invite-meta-list">
-                <div><strong>일시</strong> &nbsp;2026년 12월 4일(금) – 12월 13일(일), 10:00–18:00</div>
-                <div><strong>장소</strong> &nbsp;춘천 원도심 전시공간 (무료 관람)</div>
+                <div><strong>일시</strong>  2026년 12월 4일(금) – 12월 13일(일), 10:00–18:00</div>
+                <div><strong>장소</strong>  춘천 원도심 전시공간 (무료 관람)</div>
               </div>
               <div class="invite-walk">
                 <strong>작가의 춘천 산책길 두 줄</strong><br>
@@ -1056,13 +717,12 @@
               </div>
               <div class="invite-actions">
                 <a href="invitation-20261201.html" class="more-link">초대장 자세히 보기 →</a>
-                <button type="button" class="more-link" onclick="copyInviteLink('invitation-20261201.html')">초대장 링크 복사 (카톡 공유) ↗</button>
+                <button type="button" class="more-link" onclick="shareInviteLink('invitation-20261201.html', '사진전 《물의 기억》 — 춘천IN 초대장')">초대장 공유하기 ↗</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- [초대장 2] 홍보 동영상 이동 예시 -->
         <div class="invite-slide" data-date="2026-12-10">
           <div class="invite-single">
             <div class="invite-letter-card">
@@ -1077,8 +737,8 @@
 
             <div>
               <div class="invite-meta-list">
-                <div><strong>일시</strong> &nbsp;2026년 12월 10일(목) 오후 7시</div>
-                <div><strong>장소</strong> &nbsp;춘천 소극장 무대 (선착순 자유 입장)</div>
+                <div><strong>일시</strong>  2026년 12월 10일(목) 오후 7시</div>
+                <div><strong>장소</strong>  춘천 소극장 무대 (선착순 자유 입장)</div>
               </div>
               <div class="invite-walk">
                 <strong>공연 안내 한 줄</strong><br>
@@ -1086,13 +746,12 @@
               </div>
               <div class="invite-actions">
                 <a href="https://www.youtube.com" target="_blank" rel="noopener" class="more-link">공연 홍보 동영상 보러가기 ▶</a>
-                <button type="button" class="more-link" onclick="copyInviteLink('invitation-20261201.html')">초대장 링크 복사 (카톡 공유) ↗</button>
+                <button type="button" class="more-link" onclick="shareInviteLink('invitation-20261201.html', '겨울밤 어쿠스틱 낭독 공연 《강변의 노래》 — 춘천IN')">초대장 공유하기 ↗</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- [초대장 3] 상세 글 이동 예시 -->
         <div class="invite-slide" data-date="2026-12-18" data-end="2026-12-20">
           <div class="invite-single">
             <div class="invite-letter-card">
@@ -1107,8 +766,8 @@
 
             <div>
               <div class="invite-meta-list">
-                <div><strong>일시</strong> &nbsp;2026년 12월 18일(금) – 12월 20일(일), 13:00–18:00</div>
-                <div><strong>장소</strong> &nbsp;춘천시 서면 작업실</div>
+                <div><strong>일시</strong>  2026년 12월 18일(금) – 12월 20일(일), 13:00–18:00</div>
+                <div><strong>장소</strong>  춘천시 서면 작업실</div>
               </div>
               <div class="invite-walk">
                 <strong>작업실 오시는 길 두 줄</strong><br>
@@ -1116,7 +775,7 @@
               </div>
               <div class="invite-actions">
                 <a href="invitation-20261201.html" class="more-link">초대장 자세히 보기 →</a>
-                <button type="button" class="more-link" onclick="copyInviteLink('invitation-20261201.html')">초대장 링크 복사 (카톡 공유) ↗</button>
+                <button type="button" class="more-link" onclick="shareInviteLink('invitation-20261201.html', '오픈 스튜디오 — 흙과 나무가 만나는 겨울 작업실')">초대장 공유하기 ↗</button>
               </div>
             </div>
           </div>
@@ -1166,11 +825,11 @@
     </div>
 
     <div class="film-grid">
-      <div class="video-facade" id="videoBox" onclick="playSampleVideo()">
+      <a href="film-20261201.html" class="video-facade">
         <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><defs><radialGradient id='st' cx='40%' cy='45%' r='65%'><stop offset='0%' stop-color='%23786a58'/><stop offset='60%' stop-color='%23332e27'/><stop offset='100%' stop-color='%23191714'/></radialGradient></defs><rect width='1280' height='720' fill='url(%23st)'/><circle cx='460' cy='310' r='78' fill='%23171513'/><path d='M300 660 C 300 470, 620 470, 620 660 Z' fill='%23171513'/></svg>" alt="작업실 인터뷰 영상 스틸컷">
         <div class="play-btn"></div>
         <span class="video-badge">4K DOCUMENTARY · 05:40</span>
-      </div>
+      </a>
 
       <div>
         <p class="film-tag">작업실 기록 #01 · 음악 · 춘천 밴드</p>
@@ -1180,7 +839,7 @@
         <p class="film-text">
           지역에서 자기 음악을 만들고 무대를 지켜가는 춘천 음악가들의 연습실을 찾았습니다. 악기를 조율하는 손끝과 담담한 인터뷰를 4K 화면으로 전합니다.
         </p>
-        <p class="film-subcredit">출연 · 춘천 음악인 ○○○ &nbsp;|&nbsp; 촬영·편집 춘천IN</p>
+        <p class="film-subcredit">출연 · 춘천 음악인 ○○○  |  촬영·편집 춘천IN</p>
         <a href="film-20261201.html" class="more-link">인터뷰 전문과 제작 노트 보기 →</a>
       </div>
     </div>
@@ -1267,7 +926,7 @@
         <div class="logo-lockup footer-logo" aria-label="춘천IN">
           <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
         </div><br>
-        발행 · 편집 : 이수환 &nbsp;|&nbsp; 도메인 : chuncheonin.com<br>
+        발행 · 편집 : 이수환  |  도메인 : chuncheonin.com<br>
         위치 : 강원특별자치도 춘천시<br>
         원고 기고 및 작업실 소개 문의 : chuncheonin@naver.com
       </div>
@@ -1293,31 +952,36 @@
       window.__t = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    function copyInviteLink(path) {
+    function copyTextFallback(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('주소가 복사되었습니다. 카카오톡이나 밴드에 붙여넣으세요.');
+        });
+      } else {
+        showToast('상세페이지 주소를 복사해 공유해 주세요.');
+      }
+    }
+
+    function shareInviteLink(path, title) {
       const baseOrigin = window.location.protocol === 'file:'
         ? 'https://chuncheonin.com'
         : window.location.origin;
       const url = path && path.startsWith('http')
         ? path
         : baseOrigin + '/' + (path || 'invitation-20261201.html');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => {
-          showToast('초대장 주소가 복사되었습니다. 카카오톡에 붙여넣으세요.');
+
+      if (navigator.share) {
+        navigator.share({
+          title: title || '춘천IN 초대장',
+          url: url
+        }).catch(err => {
+          if (err && err.name !== 'AbortError') {
+            copyTextFallback(url);
+          }
         });
       } else {
-        showToast('초대장 상세페이지 주소를 복사해 공유해 주세요.');
+        copyTextFallback(url);
       }
-    }
-
-    function playSampleVideo() {
-      const box = document.getElementById('videoBox');
-      if (!box) return;
-      box.innerHTML = `
-        <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#191714; color:#F3F0E8; text-align:center; padding:24px;">
-          <p style="font-family:var(--font-serif); font-size:1.15rem; margin-bottom:10px;">작업실 인터뷰 영상 재생 자리</p>
-          <p style="font-size:0.85rem; color:#A39E93;">유튜브에 올린 4K 인터뷰 주소를 연결하면<br>잡다한 추천 화면 없이 이 프레임 안에서 바로 재생됩니다.</p>
-        </div>
-      `;
     }
 
     /* 커버스토리에 선택된 코너를 하위 목록에서 자동 제외 & 상단 메뉴 연동 */
