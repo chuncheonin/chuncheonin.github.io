@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>춘천IN CHUNCHEONIN — 창간호 Vol.01</title>
+  <title>춘천IN | 춘천의 예술과 사람 — 창간호 Vol.01</title>
+  <meta name="description" content="춘천의 예술과 사람, 문화와 일상을 기록하는 웹진 춘천IN. 지역 예술가와 시민, 공간과 도시의 이야기를 사진과 글로 담습니다.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161616'/%3E%3Cpolygon points='17,12 22,17 17,22 12,17' fill='%23FFFFFF'/%3E%3Cpolygon points='13,27 21,24 21,52 13,52' fill='%238C3B2B'/%3E%3Cpath d='M28 52V20h7l12 20V20h7v32h-7L35 32v20h-7z' fill='%23F3F0E8'/%3E%3C/svg%3E">
 
   <!-- 카카오톡 · 네이버 밴드 · 페이스북 공유 시 미리보기 카드 설정 -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="춘천IN">
-  <meta property="og:title" content="춘천IN CHUNCHEONIN — 춘천 예술인 아카이브 웹진">
-  <meta property="og:description" content="상업 광고 없이 춘천 지역 예술인의 작품과 작업실, 문학을 기록하는 아카이브 웹진입니다.">
+  <meta property="og:title" content="춘천IN | 춘천의 예술과 사람">
+  <meta property="og:description" content="춘천의 예술과 사람, 문화와 일상을 기록하는 웹진 춘천IN.">
   <meta property="og:url" content="https://chuncheonin.com/">
   <meta property="og:image" content="https://chuncheonin.com/images/cover-20261201-1.jpg">
 
@@ -61,7 +63,7 @@
     header {
       background-color: var(--band-dark);
       color: var(--text-light);
-      padding: 22px 6vw;
+      padding: 20px 6vw;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -70,7 +72,9 @@
       border-bottom: 3px solid var(--accent);
     }
 
-    .brand { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
+    .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; flex-shrink: 0; }
+    .brand-top { display: flex; align-items: center; gap: 16px; }
+    .brand-tagline { font-size: 0.78rem; letter-spacing: 0.04em; color: var(--text-light-muted); line-height: 1.3; }
 
     .logo-lockup {
       display: inline-flex;
@@ -570,10 +574,13 @@
   <!-- 상단 먹색 타이틀 바 -->
   <header>
     <div class="brand">
-      <a href="index.html" class="logo-lockup" aria-label="춘천IN">
-        <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
-      </a>
-      <span class="brand-vol">Vol.01 · 창간호</span>
+      <div class="brand-top">
+        <a href="index.html" class="logo-lockup" aria-label="춘천IN">
+          <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
+        </a>
+        <span class="brand-vol">Vol.01 · 창간호</span>
+      </div>
+      <p class="brand-tagline">춘천의 예술과 사람을 기록하는 웹진</p>
     </div>
     <nav aria-label="주요 지면 메뉴">
       <ul>
@@ -600,17 +607,12 @@
           <span>사진 기록 · 춘천IN</span>
         </div>
       </a>
-
       <div>
         <p class="cover-kicker">COVER STORY · 춘천in터뷰</p>
-        <h1 class="cover-title">
-          <a href="cover-20261201.html" class="title-link">“물감이 마르는 시간만큼<br>춘천의 계절도 깊어집니다”</a>
-        </h1>
-        <p class="cover-lead">
-          삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 ○○○ 작가의 작업실을 찾았습니다. 화려한 수사 대신 묵묵히 붓을 쥐어 온 그의 작업 세계와 미발표 신작을 창간호 첫 지면에 펼칩니다.
-        </p>
+        <h1 class="cover-title"><a href="cover-20261201.html" class="title-link">“물감이 마르는 시간만큼<br>춘천의 계절도 깊어집니다”</a></h1>
+        <p class="cover-lead">삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 ○○○ 작가의 작업실을 찾았습니다. 화려한 수사 대신 묵묵히 붓을 쥐어 온 그의 작업 세계와 미발표 신작을 창간호 첫 지면에 펼칩니다.</p>
         <div class="cover-meta">
-          <span>대담 · 글  필진 ○○○  |  춘천IN 편집실</span>
+          <span>대담 · 글 &nbsp;필진 ○○○ &nbsp;|&nbsp; 춘천IN 편집실</span>
           <a href="cover-20261201.html" class="more-link">전문 읽기 →</a>
         </div>
       </div>
@@ -626,21 +628,13 @@
       </div>
       <span class="section-desc-right">자기 자리를 지켜온 춘천 예술가와 사람들의 깊이 있는 대담</span>
     </div>
-
     <div class="siseon-single">
-      <a href="cover-20261201.html" class="siseon-visual">
-        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 800'><defs><linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23453e35'/><stop offset='55%' stop-color='%237d7263'/><stop offset='100%' stop-color='%23292520'/></linearGradient></defs><rect width='1280' height='800' fill='url(%23g1)'/><rect x='220' y='160' width='420' height='480' fill='%23dcd6c8' opacity='0.85'/><path d='M260 540 Q 410 320, 590 480' fill='none' stroke='%238c3b2b' stroke-width='14'/></svg>" alt="춘천in터뷰 대표 화보">
-      </a>
-
+      <a href="cover-20261201.html" class="siseon-visual"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 800'><defs><linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23453e35'/><stop offset='55%' stop-color='%237d7263'/><stop offset='100%' stop-color='%23292520'/></linearGradient></defs><rect width='1280' height='800' fill='url(%23g1)'/><rect x='220' y='160' width='420' height='480' fill='%23dcd6c8' opacity='0.85'/><path d='M260 540 Q 410 320, 590 480' fill='none' stroke='%238c3b2b' stroke-width='14'/></svg>" alt="춘천in터뷰 대표 화보"></a>
       <div>
         <p class="siseon-kicker">춘천in터뷰 · 사람과 작업실</p>
-        <h3 class="siseon-title">
-          <a href="cover-20261201.html" class="title-link">“물감이 마르는 시간만큼 춘천의 계절도 깊어집니다”</a>
-        </h3>
-        <p class="siseon-desc">
-          삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 ○○○ 작가의 작업실을 찾았습니다. 화려한 수사 대신 묵묵히 붓을 쥐어 온 그의 작업 세계와 미발표 신작을 전합니다.
-        </p>
-        <p class="siseon-credit">대담 · 글  필진 ○○○  |  춘천IN 편집실</p>
+        <h3 class="siseon-title"><a href="cover-20261201.html" class="title-link">“물감이 마르는 시간만큼 춘천의 계절도 깊어집니다”</a></h3>
+        <p class="siseon-desc">삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 ○○○ 작가의 작업실을 찾았습니다. 화려한 수사 대신 묵묵히 붓을 쥐어 온 그의 작업 세계와 미발표 신작을 전합니다.</p>
+        <p class="siseon-credit">대담 · 글 &nbsp;필진 ○○○ &nbsp;|&nbsp; 춘천IN 편집실</p>
         <a href="cover-20261201.html" class="more-link">전문 읽기 →</a>
       </div>
     </div>
@@ -655,19 +649,13 @@
       </div>
       <span class="section-desc-right">눈치 보지 않고 툭 터놓고 하는 문화·세태 비평</span>
     </div>
-
     <div class="bangdam-single">
       <div class="bangdam-quote-box">
         <p class="bangdam-kicker">이달의 방담 · 문화 세태 비평</p>
-        <h3 class="bangdam-title">
-          <a href="bangdam-20261201.html" class="title-link">“축제 예산 수백억 시대에 정작 춘천 골목의 작은 불빛은 왜 하나둘 꺼져가는가”</a>
-        </h3>
+        <h3 class="bangdam-title"><a href="bangdam-20261201.html" class="title-link">“축제 예산 수백억 시대에 정작 춘천 골목의 작은 불빛은 왜 하나둘 꺼져가는가”</a></h3>
       </div>
-
       <div>
-        <p class="bangdam-body">
-          외지 관광객 숫자를 세는 행정 보고서에는 춘천 사람이 보이지 않습니다. 일회성 행사가 지나간 자리에 남는 것은 무엇인지, 1년 내내 이 동네에서 숨 쉬며 작업하는 예술가와 동네 책방, 소극장이 버틸 수 있는 진짜 문화도시의 조건을 짚습니다.
-        </p>
+        <p class="bangdam-body">외지 관광객 숫자를 세는 행정 보고서에는 춘천 사람이 보이지 않습니다. 일회성 행사가 지나간 자리에 남는 것은 무엇인지, 1년 내내 이 동네에서 숨 쉬며 작업하는 예술가와 동네 책방, 소극장이 버틸 수 있는 진짜 문화도시의 조건을 짚습니다.</p>
         <p class="bangdam-credit">글 · 춘천 토박이 필진 ○○○</p>
         <a href="bangdam-20261201.html" class="more-link">칼럼 전문 읽기 →</a>
       </div>
@@ -690,7 +678,6 @@
         </div>
       </div>
     </div>
-
     <div class="invite-slider-viewport" id="inviteViewport">
       <div class="invite-slider-track" id="inviteTrack">
 
@@ -698,18 +685,13 @@
           <div class="invite-single">
             <div class="invite-letter-card">
               <span class="invite-status">[초대 중]</span>
-              <h3 class="invite-title">
-                <a href="invitation-20261201.html" class="title-link">사진전 《물의 기억》 — 소양강 물안개 너머의 시간</a>
-              </h3>
-              <p class="invite-quote">
-                “거창한 개막식은 없습니다. 전시장 한켠에 따뜻한 차를 준비해 두었습니다. 오래된 춘천의 물길을 기억하시는 분들과 조용히 인사를 나누고 싶습니다.”
-              </p>
+              <h3 class="invite-title"><a href="invitation-20261201.html" class="title-link">사진전 《물의 기억》 — 소양강 물안개 너머의 시간</a></h3>
+              <p class="invite-quote">“거창한 개막식은 없습니다. 전시장 한켠에 따뜻한 차를 준비해 두었습니다. 오래된 춘천의 물길을 기억하시는 분들과 조용히 인사를 나누고 싶습니다.”</p>
             </div>
-
             <div>
               <div class="invite-meta-list">
-                <div><strong>일시</strong>  2026년 12월 4일(금) – 12월 13일(일), 10:00–18:00</div>
-                <div><strong>장소</strong>  춘천 원도심 전시공간 (무료 관람)</div>
+                <div><strong>일시</strong> &nbsp;2026년 12월 4일(금) – 12월 13일(일), 10:00–18:00</div>
+                <div><strong>장소</strong> &nbsp;춘천 원도심 전시공간 (무료 관람)</div>
               </div>
               <div class="invite-walk">
                 <strong>작가의 춘천 산책길 두 줄</strong><br>
@@ -727,18 +709,13 @@
           <div class="invite-single">
             <div class="invite-letter-card">
               <span class="invite-status">[초대 중 · 홍보 영상]</span>
-              <h3 class="invite-title">
-                <a href="https://www.youtube.com" target="_blank" rel="noopener" class="title-link">겨울밤 어쿠스틱 낭독 공연 《강변의 노래》</a>
-              </h3>
-              <p class="invite-quote">
-                “추운 겨울밤, 작은 소극장에 모여 시 한 편과 통기타 선율을 나눕니다. 연습실 리허설 현장과 초대 인사말을 짧은 영상에 먼저 담았습니다.”
-              </p>
+              <h3 class="invite-title"><a href="https://www.youtube.com" target="_blank" rel="noopener" class="title-link">겨울밤 어쿠스틱 낭독 공연 《강변의 노래》</a></h3>
+              <p class="invite-quote">“추운 겨울밤, 작은 소극장에 모여 시 한 편과 통기타 선율을 나눕니다. 연습실 리허설 현장과 초대 인사말을 짧은 영상에 먼저 담았습니다.”</p>
             </div>
-
             <div>
               <div class="invite-meta-list">
-                <div><strong>일시</strong>  2026년 12월 10일(목) 오후 7시</div>
-                <div><strong>장소</strong>  춘천 소극장 무대 (선착순 자유 입장)</div>
+                <div><strong>일시</strong> &nbsp;2026년 12월 10일(목) 오후 7시</div>
+                <div><strong>장소</strong> &nbsp;춘천 소극장 무대 (선착순 자유 입장)</div>
               </div>
               <div class="invite-walk">
                 <strong>공연 안내 한 줄</strong><br>
@@ -756,18 +733,13 @@
           <div class="invite-single">
             <div class="invite-letter-card">
               <span class="invite-status">[초대 중]</span>
-              <h3 class="invite-title">
-                <a href="invitation-20261201.html" class="title-link">오픈 스튜디오 — 흙과 나무가 만나는 겨울 작업실</a>
-              </h3>
-              <p class="invite-quote">
-                “한 해 동안 가마에서 꺼낸 그릇과 깎아둔 나무 소품을 작업실 선반 그대로 펼쳐놓습니다. 지나가는 길에 들러 따뜻한 차 한 잔 드시고 가세요.”
-              </p>
+              <h3 class="invite-title"><a href="invitation-20261201.html" class="title-link">오픈 스튜디오 — 흙과 나무가 만나는 겨울 작업실</a></h3>
+              <p class="invite-quote">“한 해 동안 가마에서 꺼낸 그릇과 깎아둔 나무 소품을 작업실 선반 그대로 펼쳐놓습니다. 지나가는 길에 들러 따뜻한 차 한 잔 드시고 가세요.”</p>
             </div>
-
             <div>
               <div class="invite-meta-list">
-                <div><strong>일시</strong>  2026년 12월 18일(금) – 12월 20일(일), 13:00–18:00</div>
-                <div><strong>장소</strong>  춘천시 서면 작업실</div>
+                <div><strong>일시</strong> &nbsp;2026년 12월 18일(금) – 12월 20일(일), 13:00–18:00</div>
+                <div><strong>장소</strong> &nbsp;춘천시 서면 작업실</div>
               </div>
               <div class="invite-walk">
                 <strong>작업실 오시는 길 두 줄</strong><br>
@@ -794,21 +766,13 @@
       </div>
       <span class="section-desc-right">춘천 예술가들의 지면 전시관</span>
     </div>
-
     <div class="gallery-single">
-      <a href="gallery-20261201.html" class="work-frame">
-        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='%23d8d2c5'/><path d='M80 460 Q 320 220, 680 410' fill='none' stroke='%232e353b' stroke-width='22' opacity='0.7'/><circle cx='560' cy='180' r='55' fill='%238c3b2b' opacity='0.65'/></svg>" alt="대표 전시 작품">
-      </a>
-
+      <a href="gallery-20261201.html" class="work-frame"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='%23d8d2c5'/><path d='M80 460 Q 320 220, 680 410' fill='none' stroke='%232e353b' stroke-width='22' opacity='0.7'/><circle cx='560' cy='180' r='55' fill='%238c3b2b' opacity='0.65'/></svg>" alt="대표 전시 작품"></a>
       <div>
         <p class="work-artist">서양화 · ○○○ 작가</p>
-        <h3 class="work-title">
-          <a href="gallery-20261201.html" class="title-link">북한강의 새벽빛, 2026</a>
-        </h3>
+        <h3 class="work-title"><a href="gallery-20261201.html" class="title-link">북한강의 새벽빛, 2026</a></h3>
         <p class="work-spec">캔버스에 한지 배접 후 유채 · 90.9 × 72.7cm</p>
-        <p class="work-note">
-          캔버스 위에 겹겹이 쌓아 올린 한지 질감으로 의암호의 새벽 공기를 담아낸 연작입니다. 물안개가 걷히기 직전의 고요한 푸른빛을 화폭에 붙들었습니다.
-        </p>
+        <p class="work-note">캔버스 위에 겹겹이 쌓아 올린 한지 질감으로 의암호의 새벽 공기를 담아낸 연작입니다. 물안개가 걷히기 직전의 고요한 푸른빛을 화폭에 붙들었습니다.</p>
         <a href="gallery-20261201.html" class="more-link">작품 도판과 작업 노트 보기 →</a>
       </div>
     </div>
@@ -823,23 +787,17 @@
       </div>
       <span class="section-desc-right">예술가의 공간과 목소리를 담은 4K 영상 기록</span>
     </div>
-
     <div class="film-grid">
       <a href="film-20261201.html" class="video-facade">
         <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><defs><radialGradient id='st' cx='40%' cy='45%' r='65%'><stop offset='0%' stop-color='%23786a58'/><stop offset='60%' stop-color='%23332e27'/><stop offset='100%' stop-color='%23191714'/></radialGradient></defs><rect width='1280' height='720' fill='url(%23st)'/><circle cx='460' cy='310' r='78' fill='%23171513'/><path d='M300 660 C 300 470, 620 470, 620 660 Z' fill='%23171513'/></svg>" alt="작업실 인터뷰 영상 스틸컷">
         <div class="play-btn"></div>
         <span class="video-badge">4K DOCUMENTARY · 05:40</span>
       </a>
-
       <div>
         <p class="film-tag">작업실 기록 #01 · 음악 · 춘천 밴드</p>
-        <h3 class="film-quote">
-          <a href="film-20261201.html" class="title-link">“작은 연습실 방음벽 너머로, 오늘도 우리만의 노래를 씁니다.”</a>
-        </h3>
-        <p class="film-text">
-          지역에서 자기 음악을 만들고 무대를 지켜가는 춘천 음악가들의 연습실을 찾았습니다. 악기를 조율하는 손끝과 담담한 인터뷰를 4K 화면으로 전합니다.
-        </p>
-        <p class="film-subcredit">출연 · 춘천 음악인 ○○○  |  촬영·편집 춘천IN</p>
+        <h3 class="film-quote"><a href="film-20261201.html" class="title-link">“작은 연습실 방음벽 너머로, 오늘도 우리만의 노래를 씁니다.”</a></h3>
+        <p class="film-text">지역에서 자기 음악을 만들고 무대를 지켜가는 춘천 음악가들의 연습실을 찾았습니다. 악기를 조율하는 손끝과 담담한 인터뷰를 4K 화면으로 전합니다.</p>
+        <p class="film-subcredit">출연 · 춘천 음악인 ○○○ &nbsp;|&nbsp; 촬영·편집 춘천IN</p>
         <a href="film-20261201.html" class="more-link">인터뷰 전문과 제작 노트 보기 →</a>
       </div>
     </div>
@@ -854,13 +812,10 @@
       </div>
       <span class="section-desc-right">춘천의 시인과 필진이 건네는 한 편의 문학</span>
     </div>
-
     <div class="writing-single">
       <article class="poem-card">
         <p class="poem-label">오늘, 시 한 줄</p>
-        <h3 class="poem-title">
-          <a href="essay-20261201.html" class="title-link">소양강 아침 안개</a>
-        </h3>
+        <h3 class="poem-title"><a href="essay-20261201.html" class="title-link">소양강 아침 안개</a></h3>
         <p class="poem-poet">시 · ○○○ 시인</p>
         <div class="poem-body">물 위로 먼저 깨어난 빛이
 밤새 잠든 돌다리를 건넌다
@@ -871,15 +826,10 @@
 누군가 밤새 깎아낸 문장 하나가
 강물 끝에 조용히 닿는다</div>
       </article>
-
       <div>
         <p class="writing-note-kicker">시작(詩作) 메모 · 문학 지면</p>
-        <h3 class="writing-note-title">
-          <a href="essay-20261201.html" class="title-link">새벽 강변을 걸으며 건져 올린 춘천의 문장</a>
-        </h3>
-        <p class="writing-note-text">
-          바쁘게 스쳐 지나가는 일상 속에서 잠시 걸음을 멈추고 숨을 고르게 하는 시 한 편과 산문을 격주로 싣습니다. 이번 호에는 소양강 물안개 속에서 길어 올린 ○○○ 시인의 신작과 짧은 시작 노트를 함께 전합니다.
-        </p>
+        <h3 class="writing-note-title"><a href="essay-20261201.html" class="title-link">새벽 강변을 걸으며 건져 올린 춘천의 문장</a></h3>
+        <p class="writing-note-text">바쁘게 스쳐 지나가는 일상 속에서 잠시 걸음을 멈추고 숨을 고르게 하는 시 한 편과 산문을 격주로 싣습니다. 이번 호에는 소양강 물안개 속에서 길어 올린 ○○○ 시인의 신작과 짧은 시작 노트를 함께 전합니다.</p>
         <a href="essay-20261201.html" class="more-link">작가의 말 이어서 읽기 →</a>
       </div>
     </div>
@@ -894,19 +844,12 @@
       </div>
       <span class="section-desc-right">예술이 숨 쉬는 현장과 사람들의 순간</span>
     </div>
-
     <div class="photo-strip">
-      <a href="photo-20261201.html" class="photo-strip-link">
-        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 750'><defs><linearGradient id='ph' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%232b2927'/><stop offset='55%' stop-color='%23615c54'/><stop offset='100%' stop-color='%231c1b19'/></linearGradient></defs><rect width='1200' height='750' fill='url(%23ph)'/><circle cx='600' cy='375' r='160' fill='none' stroke='%23e8e2d5' stroke-width='2' opacity='0.35'/></svg>" alt="춘천 예술 현장의 순간">
-      </a>
+      <a href="photo-20261201.html" class="photo-strip-link"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 750'><defs><linearGradient id='ph' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%232b2927'/><stop offset='55%' stop-color='%23615c54'/><stop offset='100%' stop-color='%231c1b19'/></linearGradient></defs><rect width='1200' height='750' fill='url(%23ph)'/><circle cx='600' cy='375' r='160' fill='none' stroke='%23e8e2d5' stroke-width='2' opacity='0.35'/></svg>" alt="춘천 예술 현장의 순간"></a>
       <div>
         <p class="photo-strip-kicker">현장 포토 에세이 · 무대 뒤의 손길</p>
-        <h3 class="photo-strip-title">
-          <a href="photo-20261201.html" class="title-link">공연이 시작되기 십 분 전, 조용히 숨을 고르는 시간</a>
-        </h3>
-        <p class="photo-strip-desc">
-          글로는 다 담기지 않는 예술가들의 표정, 물감 묻은 앞치마, 악기를 고르는 손끝을 사진으로 엮었습니다. 매호 필진들의 글과 나란히 호흡하는 시각 기록입니다.
-        </p>
+        <h3 class="photo-strip-title"><a href="photo-20261201.html" class="title-link">공연이 시작되기 십 분 전, 조용히 숨을 고르는 시간</a></h3>
+        <p class="photo-strip-desc">글로는 다 담기지 않는 예술가들의 표정, 물감 묻은 앞치마, 악기를 고르는 손끝을 사진으로 엮었습니다. 매호 필진들의 글과 나란히 호흡하는 시각 기록입니다.</p>
         <p class="photo-strip-credit">사진 기록 · 춘천IN</p>
         <a href="photo-20261201.html" class="more-link">포토 에세이 화보 보기 →</a>
       </div>
@@ -926,7 +869,7 @@
         <div class="logo-lockup footer-logo" aria-label="춘천IN">
           <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
         </div><br>
-        발행 · 편집 : 이수환  |  도메인 : chuncheonin.com<br>
+        발행 · 편집 : 이수환 &nbsp;|&nbsp; 도메인 : chuncheonin.com<br>
         위치 : 강원특별자치도 춘천시<br>
         원고 기고 및 작업실 소개 문의 : chuncheonin@naver.com
       </div>
@@ -971,13 +914,8 @@
         : baseOrigin + '/' + (path || 'invitation-20261201.html');
 
       if (navigator.share) {
-        navigator.share({
-          title: title || '춘천IN 초대장',
-          url: url
-        }).catch(err => {
-          if (err && err.name !== 'AbortError') {
-            copyTextFallback(url);
-          }
+        navigator.share({ title: title || '춘천IN 초대장', url: url }).catch(err => {
+          if (err && err.name !== 'AbortError') copyTextFallback(url);
         });
       } else {
         copyTextFallback(url);
@@ -992,13 +930,9 @@
 
       if (featuredId) {
         const targetSec = document.getElementById(featuredId);
-        if (targetSec) {
-          targetSec.style.display = 'none';
-        }
+        if (targetSec) targetSec.style.display = 'none';
         const navLink = document.querySelector(`header nav a[href="#${featuredId}"]`);
-        if (navLink) {
-          navLink.setAttribute('href', '#cover');
-        }
+        if (navLink) navLink.setAttribute('href', '#cover');
       }
 
       const visibleSections = allSections.filter(sec => sec.style.display !== 'none');
@@ -1009,9 +943,7 @@
           const numStr = String(idx + 1).padStart(2, '0');
           numEl.textContent = `${numStr} · ${cat}`;
         }
-        if (idx === visibleSections.length - 1) {
-          sec.style.borderBottom = 'none';
-        }
+        if (idx === visibleSections.length - 1) sec.style.borderBottom = 'none';
       });
     })();
 
@@ -1047,13 +979,9 @@
 
         if (statusEl) {
           const base = statusEl.textContent.replace(/^\[|\]$/g, '');
-          if (diffEnd < 0) {
-            statusEl.textContent = `[지난 초대 · ${base}]`;
-          } else if (diffStart <= 0 && diffEnd >= 0) {
-            statusEl.textContent = `[진행 중 · ${base}]`;
-          } else {
-            statusEl.textContent = `[${base} · D-${diffStart}]`;
-          }
+          if (diffEnd < 0) statusEl.textContent = `[지난 초대 · ${base}]`;
+          else if (diffStart <= 0 && diffEnd >= 0) statusEl.textContent = `[진행 중 · ${base}]`;
+          else statusEl.textContent = `[${base} · D-${diffStart}]`;
         }
       });
 
@@ -1076,16 +1004,11 @@
 
       function startAuto() {
         stopAuto();
-        if (slides.length > 1) {
-          timer = setInterval(() => goToSlide(currentIdx + 1), 5500);
-        }
+        if (slides.length > 1) timer = setInterval(() => goToSlide(currentIdx + 1), 5500);
       }
 
       function stopAuto() {
-        if (timer) {
-          clearInterval(timer);
-          timer = null;
-        }
+        if (timer) { clearInterval(timer); timer = null; }
       }
 
       if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(currentIdx - 1); startAuto(); });
@@ -1104,11 +1027,8 @@
       e.preventDefault();
       showToast('저작권 보호를 위해 마우스 오른쪽 버튼 사용이 제한됩니다.');
     });
-
     document.addEventListener('dragstart', function (e) {
-      if (e.target && e.target.tagName === 'IMG') {
-        e.preventDefault();
-      }
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
     });
   </script>
 </body>
