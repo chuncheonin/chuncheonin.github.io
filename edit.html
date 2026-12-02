@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>춘천IN — 기사 작성기 (로컬 전용)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161616'/%3E%3Cpolygon points='17,12 22,17 17,22 12,17' fill='%23FFFFFF'/%3E%3Cpolygon points='13,27 21,24 21,52 13,52' fill='%238C3B2B'/%3E%3Cpath d='M28 52V20h7l12 20V20h7v32h-7L35 32v20h-7z' fill='%23F3F0E8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --paper: #EFECE4;
+      --dark: #161616;
+      --ink: #1B1A18;
+      --muted: #68645D;
+      --accent: #8C3B2B;
+      --line: rgba(27, 26, 24, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      line-height: 1.65;
+      padding-bottom: 90px;
+    }
+    header {
+      background: var(--dark);
+      color: #F3F0E8;
+      padding: 20px 5vw;
+      border-bottom: 3px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    header span { font-size: 0.85rem; color: #A39E93; }
+    .wrap { max-width: 860px; margin: 36px auto 0 auto; padding: 0 20px; }
+    .guide-banner {
+      background: var(--paper);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+    .form-group { margin-bottom: 22px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    label small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      border-radius: 2px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    textarea { min-height: 300px; line-height: 1.85; resize: vertical; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 10px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-bottom: none;
+    }
+    .tool-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .tool-btn:hover { background: var(--dark); color: #FFFFFF; border-color: var(--dark); }
+    .section-box {
+      background: var(--paper);
+      padding: 22px;
+      border-left: 3px solid var(--accent);
+      margin-top: 28px;
+    }
+    .section-box h2 { font-size: 0.98rem; color: var(--accent); margin-bottom: 14px; }
+    .actions { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px 26px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #732f21; }
+    .btn-secondary {
+      background: var(--dark);
+      color: #F3F0E8;
+      border: none;
+      padding: 14px 22px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #33312e; }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--dark);
+      padding: 14px 22px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--paper); }
+
+    .snippet-panel {
+      display: none;
+      margin-top: 44px;
+      padding: 28px;
+      background: var(--paper);
+      border-top: 3px solid var(--accent);
+    }
+    .snippet-panel.show { display: block; }
+    .snippet-panel h2 { font-size: 1.15rem; margin-bottom: 8px; color: var(--ink); }
+    .snippet-panel > p { font-size: 0.88rem; color: var(--muted); margin-bottom: 24px; }
+    .snippet-block { margin-bottom: 24px; }
+    .snippet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .snippet-head strong { font-size: 0.9rem; color: var(--accent); }
+    .copy-code-btn {
+      background: var(--dark);
+      color: #F3F0E8;
+      border: none;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover { background: var(--accent); }
+    .snippet-code {
+      min-height: 100px !important;
+      font-family: Consolas, 'Courier New', monospace !important;
+      font-size: 0.82rem !important;
+      line-height: 1.5 !important;
+      background: #FAF9F6 !important;
+    }
+    @media (max-width: 680px) { .row-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>춘천IN — 상세페이지 및 지난 지면 코드 생성기</h1>
+    <span>상세 파일 저장 + archive.html 추가용 한 줄 코드 자동 생성</span>
+  </header>
+
+  <div class="wrap">
+    <div class="guide-banner">
+      <strong>사용법:</strong> 빈칸을 채우고 <strong>[완성된 HTML 파일 저장]</strong>을 누르면 상세 기사 파일이 저장되면서, 아래에 <strong>지난 지면(`archive.html`)에 추가할 한 줄 코드</strong>가 자동으로 만들어집니다.
+    </div>
+
+    <div class="row-2 form-group">
+      <div>
+        <label for="category">1. 코너 선택</label>
+        <select id="category" onchange="updateFilename()">
+          <option value="cover|INTERVIEW · 춘천in터뷰|siseon|춘천in터뷰">01. 춘천in터뷰 (커버스토리 겸용)</option>
+          <option value="bangdam|02 · COLUMN · 춘천 문화 읽기|bangdam|춘천 문화 읽기">02. 춘천 문화 읽기</option>
+          <option value="invitation|03 · INVITATION · 초대장의 뒷면|invitation|초대장의 뒷면">03. 초대장의 뒷면</option>
+          <option value="gallery|04 · GALLERY · 작품이 머무는 자리|gallery|작품이 머무는 자리">04. 작품이 머무는 자리</option>
+          <option value="film|05 · STUDIO FILM · 작업실의 불빛|studio|작업실의 불빛">05. 작업실의 불빛</option>
+          <option value="essay|06 · POETRY & ESSAY · 시와 문장들|writing|시와 문장들">06. 시와 문장들</option>
+          <option value="photo|07 · PHOTO ESSAY · 춘천의 표정|moments|춘천의 표정">07. 춘천의 표정</option>
+        </select>
+      </div>
+      <div>
+        <label for="filename">2. 저장될 파일 이름 <small>(오늘 날짜 자동 생성 · 수정 가능)</small></label>
+        <input type="text" id="filename" value="">
+      </div>
+    </div>
+
+    <div class="row-2 form-group">
+      <div>
+        <label for="volText">3. 상단 호수 표기</label>
+        <input type="text" id="volText" value="Vol.01 · 창간호">
+      </div>
+      <div>
+        <label for="metaText">4. 필자 · 사진 · 발행월 표기</label>
+        <input type="text" id="metaText" value="대담·글 필진 ○○○  |  사진 춘천IN 편집실  |  2026. 12">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="title">5. 기사 대제목 <small>(줄바꿈이 필요하면 / 를 넣으세요. 예: 첫째 줄 / 둘째 줄)</small></label>
+      <input type="text" id="title" placeholder="예: “물감이 마르는 시간만큼 / 춘천의 계절도 깊어집니다”">
+    </div>
+
+    <div class="form-group">
+      <label for="subtitle">6. 요약 부제 <small>(제목 아래 소개글 및 공유 시 미리보기 설명글로 사용됩니다)</small></label>
+      <input type="text" id="subtitle" placeholder="기사의 핵심 내용을 2~3문장으로 요약해 적습니다.">
+    </div>
+
+    <div class="row-2 form-group">
+      <div>
+        <label for="heroImg">7. 대표 사진 파일명 <small>(images 폴더 안의 파일명)</small></label>
+        <input type="text" id="heroImg" placeholder="예: cover-20261201-1.jpg">
+      </div>
+      <div>
+        <label for="heroCap">8. 대표 사진 설명 (캡션)</label>
+        <input type="text" id="heroCap" placeholder="예: 오후의 햇살이 비스듬히 드는 서면 작업실 풍경">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="youtubeUrl">7-1. 유튜브 영상 주소 <small>(영상 코너일 때만 입력 — 입력 시 대표 사진 대신 4K 영상 플레이어가 들어갑니다)</small></label>
+      <input type="text" id="youtubeUrl" placeholder="예: https://youtu.be/영상아이디 (사진 기사일 때는 비워두세요)">
+    </div>
+
+    <div class="form-group">
+      <label for="bodyText">9. 본문 내용 <small>(문단 사이는 엔터를 두 번 쳐서 한 줄 띄워주세요)</small></label>
+      <div class="toolbar">
+        <button type="button" class="tool-btn" onclick="insertTag('\n\n## 중간타이틀 내용을 입력하세요\n\n')">+ 흙빛 중간타이틀</button>
+        <button type="button" class="tool-btn" onclick="insertTag('\n\n### 앞부분 문장 **강조할 단어** 뒷부분 문장\n\n')">+ 부분 강조 타이틀</button>
+        <button type="button" class="tool-btn" onclick="insertTag('\n\nQ. 인터뷰 질문을 입력하세요\n\n')">+ 질문형 제목(Q.)</button>
+        <button type="button" class="tool-btn" onclick="insertTag('\n\n> 강조할 핵심 인용문을 입력하세요.\n\n')">+ 강조 인용구</button>
+        <button type="button" class="tool-btn" onclick="insertTag('\n\n[사진: cover-20261201-2.jpg | 사진 설명을 입력하세요]\n\n')">+ 본문 중간 사진</button>
+      </div>
+      <textarea id="bodyText" placeholder="여기에 본문 글을 쓰거나 한글·메모장에서 복사해 붙여넣으세요.
+
+문단과 문단 사이는 한 줄씩 띄우면 자동으로 깔끔한 문단 간격이 잡힙니다."></textarea>
+    </div>
+
+    <div class="section-box">
+      <h2>10. 하단 지면 안내 및 작가·필자 직접 응원 계좌 (선택)</h2>
+      <div class="form-group">
+        <label for="infoTitle">안내 상자 제목</label>
+        <input type="text" id="infoTitle" value="지면 안내 · 작가 및 필진 직접 응원">
+      </div>
+      <div class="row-2 form-group">
+        <div>
+          <label for="infoLine1">안내 첫째 줄 <small>(작가·필자 소개 또는 전시 일시)</small></label>
+          <input type="text" id="infoLine1" placeholder="예: 작가 · 필자: ○○○ (춘천 거주 화가)">
+        </div>
+        <div>
+          <label for="infoLine2">안내 둘째 줄 <small>(작업실 메모 또는 전시 장소·산책길)</small></label>
+          <input type="text" id="infoLine2" placeholder="예: 장소: 춘천 원도심 전시공간 (무료 관람)">
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="accountInfo">작가·필자 개인 계좌번호 <small>(비워두면 계좌 안내 칸은 자동으로 숨겨집니다)</small></label>
+        <input type="text" id="accountInfo" placeholder="예: 농협 · 000-0000-0000-00 (예금주: ○○○)">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" onclick="previewPage()">새 탭에서 미리보기</button>
+      <button type="button" class="btn-primary" onclick="downloadPage()">완성된 HTML 파일 저장</button>
+      <button type="button" class="btn-outline" onclick="generateArchiveSnippet()">지난 지면(`archive.html`) 코드만 보기</button>
+    </div>
+
+    <div class="snippet-panel" id="snippetPanel">
+      <h2>지난 지면(`archive.html`) 추가용 코드</h2>
+      <p>아래 <strong>[코드 복사]</strong> 버튼을 눌러 <code>archive.html</code>의 <code><ul class="archive-list" id="archiveList"></code> 안쪽 맨 위에 붙여넣으세요.</p>
+      <div class="snippet-block" style="margin-bottom:0;">
+        <div class="snippet-head">
+          <strong>archive.html 목록 추가 코드</strong>
+          <button type="button" class="copy-code-btn" onclick="copySnippet('archiveSnippet', this)">코드 복사</button>
+        </div>
+        <textarea id="archiveSnippet" class="snippet-code" readonly></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FAVICON_HREF = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161616'/%3E%3Cpolygon points='17,12 22,17 17,22 12,17' fill='%23FFFFFF'/%3E%3Cpolygon points='13,27 21,24 21,52 13,52' fill='%238C3B2B'/%3E%3Cpath d='M28 52V20h7l12 20V20h7v32h-7L35 32v20h-7z' fill='%23F3F0E8'/%3E%3C/svg%3E";
+    const DEFAULT_META_DESC = "춘천의 예술과 사람, 문화와 일상을 기록하는 웹진 춘천IN. 지역 예술가와 시민, 공간과 도시의 이야기를 사진과 글로 담습니다.";
+
+    function getTodayString() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}${mm}${dd}`;
+    }
+
+    function getFormattedDotDate(filename) {
+      const m = filename.match(/-(\d{4})(\d{2})(\d{2})/);
+      if (m) return `${m[1]}. ${m[2]}. ${m[3]}`;
+      const d = new Date();
+      return `${d.getFullYear()}. ${String(d.getMonth() + 1).padStart(2, '0')}. ${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function updateFilename() {
+      const val = document.getElementById('category').value.split('|')[0];
+      const current = document.getElementById('filename').value;
+      const dateMatch = current.match(/-(\d{8}(?:-\d+)?)\.html$/);
+      const dateStr = dateMatch ? dateMatch[1] : getTodayString();
+      document.getElementById('filename').value = `${val}-${dateStr}.html`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateFilename();
+    });
+
+    function insertTag(snippet) {
+      const ta = document.getElementById('bodyText');
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const text = ta.value;
+      ta.value = text.substring(0, start) + snippet + text.substring(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + snippet.length;
+    }
+
+    /* HTML 특수문자 안전한 변환 (&, <, >, ", ') */
+    function escapeHtml(str) {
+      const map = {
+        '&': '\u0026amp;',
+        '<': '\u0026lt;',
+        '>': '\u0026gt;',
+        '"': '\u0026quot;',
+        "'": '\u0026#39;'
+      };
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function (m) {
+        return map[m];
+      });
+    }
+
+    function extractYoutubeId(url) {
+      if (!url) return '';
+      const reg = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const m = url.match(reg);
+      return m ? m[1] : '';
+    }
+
+    function formatBody(raw) {
+      const blocks = raw.trim().split(/\n\s*\n/);
+      return blocks.map(block => {
+        const line = block.trim();
+        if (!line) return '';
+
+        if (line.startsWith('## ')) {
+          return `<h2 class="sub-accent">${escapeHtml(line.slice(3).trim())}</h2>`;
+        }
+        if (line.startsWith('### ')) {
+          let inner = escapeHtml(line.slice(4).trim());
+          inner = inner.replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
+          return `<h2 class="sub-mix">${inner}</h2>`;
+        }
+        if (line.startsWith('Q. ')) {
+          return `<h2 class="sub-q"><span>Q.</span>${escapeHtml(line.slice(3).trim())}</h2>`;
+        }
+        if (line.startsWith('> ')) {
+          const quoteText = escapeHtml(line.slice(2).trim()).replace(/\n/g, '<br>');
+          return `<blockquote class="pull-quote">${quoteText}</blockquote>`;
+        }
+        if (line.startsWith('[사진:') && line.endsWith(']')) {
+          const inner = line.slice(4, -1).trim();
+          const parts = inner.split('|');
+          let imgFile = parts[0].trim();
+          if (imgFile && !imgFile.startsWith('images/') && !imgFile.startsWith('http')) {
+            imgFile = 'images/' + imgFile;
+          }
+          const cap = parts[1] ? escapeHtml(parts[1].trim()) : '';
+          return `<figure class="inline-figure">\n        <img src="${escapeHtml(imgFile)}" alt="${cap}">\n        ${cap ? `<figcaption>${cap}</figcaption>` : ''}\n      </figure>`;
+        }
+        return `<p>${escapeHtml(line).replace(/\n/g, '<br>')}</p>`;
+      }).filter(Boolean).join('\n\n      ');
+    }
+
+    function generateArchiveSnippet() {
+      const catParts = document.getElementById('category').value.split('|');
+      const secId = catParts[2];
+      const secName = catParts[3];
+      const filename = escapeHtml(document.getElementById('filename').value.trim() || 'article.html');
+      const rawTitle = document.getElementById('title').value.trim() || '제목을 입력하세요';
+      const plainTitle = escapeHtml(rawTitle.replace(/\s*\/\s*/g, ' '));
+      const metaText = escapeHtml(document.getElementById('metaText').value.trim());
+      const dotDate = getFormattedDotDate(filename);
+      const shortMeta = metaText.split('|')[0].trim();
+
+      const archiveCode = `      <li class="archive-item" data-cat="${secId}">
+        <a href="${filename}" class="archive-link">
+          <span class="arc-date">${dotDate}</span>
+          <span class="arc-cat">${secName}</span>
+          <span class="arc-title">${plainTitle}</span>
+          <span class="arc-meta">${shortMeta}</span>
+        </a>
+      </li>`;
+
+      document.getElementById('archiveSnippet').value = archiveCode;
+      document.getElementById('snippetPanel').classList.add('show');
+    }
+
+    function copySnippet(textareaId, btn) {
+      const ta = document.getElementById(textareaId);
+      if (!ta) return;
+      ta.select();
+      navigator.clipboard.writeText(ta.value).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '복사 완료!';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      });
+    }
+
+    function buildFullHtml() {
+      const catParts = document.getElementById('category').value.split('|');
+      const kicker = catParts[1];
+      const volText = escapeHtml(document.getElementById('volText').value.trim() || 'Vol.01 · 창간호');
+      const metaText = escapeHtml(document.getElementById('metaText').value.trim());
+
+      const rawFilename = document.getElementById('filename').value.trim() || 'article.html';
+      const fullPageUrl = 'https://chuncheonin.com/' + encodeURI(rawFilename);
+
+      const rawTitle = document.getElementById('title').value.trim() || '제목을 입력하세요';
+      const pageTitle = escapeHtml(rawTitle.replace(/\s*\/\s*/g, ' '));
+      const formattedTitle = escapeHtml(rawTitle).replace(/\s*\/\s*/g, '<br>');
+
+      const subtitle = escapeHtml(document.getElementById('subtitle').value.trim());
+      const metaDesc = subtitle || DEFAULT_META_DESC;
+      const heroCap = escapeHtml(document.getElementById('heroCap').value.trim());
+
+      let heroImg = document.getElementById('heroImg').value.trim();
+      if (heroImg && !heroImg.startsWith('images/') && !heroImg.startsWith('http') && !heroImg.startsWith('data:')) {
+        heroImg = 'images/' + heroImg;
+      }
+
+      const ytId = extractYoutubeId(document.getElementById('youtubeUrl').value.trim());
+
+      let ogImageUrl = 'https://chuncheonin.com/images/cover-20261201-1.jpg';
+      if (heroImg) {
+        ogImageUrl = heroImg.startsWith('http')
+          ? escapeHtml(heroImg)
+          : 'https://chuncheonin.com/' + escapeHtml(heroImg);
+      } else if (ytId) {
+        ogImageUrl = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+      }
+
+      let mediaHtml = '';
+      if (ytId) {
+        mediaHtml = `<figure class="hero-figure">
+      <div style="position:relative; aspect-ratio:16/9; background:#161616;">
+        <iframe src="https://www.youtube.com/embed/${ytId}?rel=0" title="${pageTitle}" style="position:absolute; inset:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <figcaption class="hero-caption"><span>${heroCap || pageTitle}</span><span>영상 · 춘천IN (무단 전재·복제 금지)</span></figcaption>
+    </figure>`;
+      } else if (heroImg) {
+        mediaHtml = `<figure class="hero-figure">
+      <img src="${escapeHtml(heroImg)}" alt="${heroCap || pageTitle}">
+      <figcaption class="hero-caption"><span>${heroCap || pageTitle}</span><span>사진 · 춘천IN (무단 전재·복제 금지)</span></figcaption>
+    </figure>`;
+      }
+
+      const bodyHtml = formatBody(document.getElementById('bodyText').value);
+
+      const infoTitle = escapeHtml(document.getElementById('infoTitle').value.trim());
+      const infoLine1 = escapeHtml(document.getElementById('infoLine1').value.trim());
+      const infoLine2 = escapeHtml(document.getElementById('infoLine2').value.trim());
+      const accountInfo = escapeHtml(document.getElementById('accountInfo').value.trim());
+
+      let infoBoxHtml = '';
+      if (infoLine1 || infoLine2 || accountInfo) {
+        infoBoxHtml = `<aside class="info-box">
+      <p class="info-box-title">${infoTitle}</p>
+      ${infoLine1 ? `<p>${infoLine1}</p>` : ''}
+      ${infoLine2 ? `<p>${infoLine2}</p>` : ''}
+      ${accountInfo ? `<div class="support-direct">
+        <div>
+          <span class="account-label">원고료 · 창작 응원 계좌 (작가·필자 직접 전달)</span>
+          <span id="artistAccount" class="account-number">${accountInfo}</span>
+        </div>
+        <button type="button" class="copy-acc-btn" onclick="copyArtistAccount()">계좌번호 복사</button>
+      </div>
+      <p class="direct-note">* 독자님의 응원금은 웹진을 거치지 않고 해당 작가·필자에게 직접 전달됩니다.</p>` : ''}
+    </aside>`;
+      }
+
+      return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${pageTitle} — 춘천IN</title>
+  <meta name="description" content="${metaDesc}">
+  <link rel="icon" type="image/svg+xml" href="${FAVICON_HREF}">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="춘천IN">
+  <meta property="og:title" content="${pageTitle} — 춘천IN">
+  <meta property="og:description" content="${metaDesc}">
+  <meta property="og:url" content="${fullPageUrl}">
+  <meta property="og:image" content="${ogImageUrl}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-hanji: #F7F5F0;
+      --bg-paper: #EFECE4;
+      --band-dark: #161616;
+      --text-dark: #1B1A18;
+      --text-muted: #68645D;
+      --text-light: #F3F0E8;
+      --text-light-muted: #A39E93;
+      --accent: #8C3B2B;
+      --line: rgba(27, 26, 24, 0.14);
+      --line-strong: rgba(27, 26, 24, 0.72);
+      --font-serif: 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: var(--bg-hanji);
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      line-height: 1.85;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+    header {
+      background-color: var(--band-dark);
+      color: var(--text-light);
+      padding: 20px 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .brand-top { display: flex; align-items: center; gap: 16px; }
+    .brand-tagline { font-size: 0.78rem; letter-spacing: 0.04em; color: var(--text-light-muted); line-height: 1.3; }
+    .logo-lockup {
+      display: inline-flex;
+      align-items: baseline;
+      font-family: var(--font-sans);
+      font-weight: 900;
+      font-size: 2.05rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text-light);
+      user-select: none;
+    }
+    .logo-i-wrap {
+      position: relative;
+      display: inline-block;
+      width: 0.34em;
+      height: 0.76em;
+      margin: 0 0.055em;
+    }
+    .logo-diamond {
+      position: absolute;
+      top: -0.27em;
+      left: 50%;
+      width: 0.23em;
+      height: 0.23em;
+      background-color: #FFFFFF;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .logo-stem {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-color: var(--accent);
+      clip-path: polygon(0 14%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    .brand-vol {
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      color: var(--text-light-muted);
+      border-left: 1px solid rgba(243, 240, 232, 0.22);
+      padding-left: 16px;
+      margin-top: 4px;
+    }
+    .back-home { font-size: 0.86rem; color: var(--text-light-muted); transition: color 0.2s ease; }
+    .back-home:hover { color: var(--text-light); }
+    .article-wrap { max-width: 960px; margin: 0 auto; padding: 68px 6vw 100px 6vw; }
+    .article-head { max-width: 720px; margin: 0 auto 48px auto; }
+    .article-kicker { font-size: 0.8rem; letter-spacing: 0.16em; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
+    .article-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+      font-weight: 400;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .article-subtitle { font-size: 1.04rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 28px; }
+    .article-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .share-btn {
+      background: none;
+      border: 1px solid var(--line-strong);
+      padding: 5px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .share-btn:hover { background-color: var(--band-dark); color: var(--text-light); border-color: var(--band-dark); }
+    .hero-figure { margin-bottom: 56px; background-color: var(--bg-paper); box-shadow: 0 16px 36px rgba(27, 26, 24, 0.07); }
+    .hero-figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .hero-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 13px 18px; font-size: 0.8rem; color: var(--text-muted); }
+    .article-body { max-width: 720px; margin: 0 auto; font-size: 1.03rem; line-height: 1.98; color: var(--text-dark); }
+    .article-body p { margin-bottom: 26px; }
+    .article-body h2.sub-accent {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.45;
+      margin: 56px 0 20px 0;
+      padding-top: 16px;
+      position: relative;
+    }
+    .article-body h2.sub-accent::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 36px; height: 2.5px;
+      background-color: var(--accent);
+    }
+    .article-body h2.sub-mix {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.5;
+      margin: 56px 0 20px 0;
+    }
+    .article-body h2 .hl { color: var(--accent); font-size: 1.6rem; font-weight: 700; }
+    .article-body h2.sub-q {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.5;
+      margin: 54px 0 18px 0;
+    }
+    .article-body h2.sub-q span { font-size: 1.65rem; color: var(--accent); margin-right: 8px; font-weight: 700; }
+    .pull-quote {
+      background-color: var(--bg-paper);
+      border-left: 3px solid var(--accent);
+      padding: 28px 32px;
+      margin: 40px 0;
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.68;
+      color: var(--text-dark);
+    }
+    .inline-figure { margin: 44px 0; }
+    .inline-figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+    .inline-figure figcaption { margin-top: 10px; font-size: 0.82rem; color: var(--text-muted); }
+    .info-box {
+      max-width: 720px;
+      margin: 56px auto 0 auto;
+      background-color: var(--bg-paper);
+      padding: 32px 34px;
+      border-left: 3px solid var(--accent);
+    }
+    .info-box-title { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
+    .info-box p { font-size: 0.92rem; color: var(--text-dark); line-height: 1.8; margin-bottom: 8px; }
+    .support-direct {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .account-label { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2px; }
+    .account-number { font-size: 0.98rem; font-weight: 700; color: var(--text-dark); letter-spacing: 0.02em; }
+    .copy-acc-btn {
+      background-color: var(--band-dark);
+      color: var(--text-light);
+      border: none;
+      padding: 8px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .copy-acc-btn:hover { background-color: var(--accent); }
+    .direct-note { margin-top: 10px; font-size: 0.8rem !important; color: var(--text-muted) !important; }
+    .article-footer-nav {
+      max-width: 720px;
+      margin: 48px auto 0 auto;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .nav-btn { font-size: 0.88rem; color: var(--text-dark); border-bottom: 1px solid var(--text-dark); padding-bottom: 3px; }
+    .nav-btn:hover { color: var(--accent); border-color: var(--accent); }
+    footer {
+      background-color: var(--band-dark);
+      color: var(--text-light-muted);
+      padding: 68px 6vw 48px 6vw;
+      border-top: 3px solid var(--accent);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      flex-wrap: wrap;
+    }
+    .support-box { max-width: 540px; }
+    .support-box h4 { font-family: var(--font-serif); font-size: 1.15rem; color: var(--text-light); font-weight: 400; margin-bottom: 10px; }
+    .support-box p { font-size: 0.88rem; line-height: 1.75; }
+    .footer-info { text-align: right; font-size: 0.84rem; line-height: 1.9; }
+    .footer-logo { font-size: 1.35rem; margin-bottom: 8px; }
+    .copyright-notice {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      color: var(--text-light-muted);
+      line-height: 1.7;
+    }
+    .footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--band-dark);
+      color: var(--text-light);
+      padding: 12px 24px;
+      font-size: 0.86rem;
+      border-left: 3px solid var(--accent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 768px) {
+      .article-wrap { padding: 44px 6vw 76px 6vw; }
+      .pull-quote, .info-box { padding: 22px 20px; }
+      .footer-info { text-align: left; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <div class="brand">
+      <div class="brand-top">
+        <a href="index.html" class="logo-lockup" aria-label="춘천IN">
+          <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
+        </a>
+        <span class="brand-vol">${volText}</span>
+      </div>
+      <p class="brand-tagline">춘천의 예술과 사람을 기록하는 웹진</p>
+    </div>
+    <a href="index.html" class="back-home">← 창간호 메인으로</a>
+  </header>
+
+  <main class="article-wrap">
+    <div class="article-head">
+      <p class="article-kicker">${kicker}</p>
+      <h1 class="article-title">${formattedTitle}</h1>
+      ${subtitle ? `<p class="article-subtitle">${subtitle}</p>` : ''}
+      <div class="article-meta-bar">
+        <div>${metaText}</div>
+        <button type="button" class="share-btn" onclick="shareArticle()">기사 공유하기 ↗</button>
+      </div>
+    </div>
+
+    ${mediaHtml}
+
+    <article class="article-body">
+      ${bodyHtml}
+    </article>
+
+    ${infoBoxHtml}
+
+    <div class="article-footer-nav">
+      <a href="index.html" class="nav-btn">← 창간호 메인 지면으로 돌아가기</a>
+      <a href="archive.html" class="nav-btn">지난 지면 목록 →</a>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="support-box">
+        <h4>춘천의 예술인과 필진의 창작을 응원해 주세요</h4>
+        <p>
+          《춘천IN》은 춘천 지역 예술인의 작품과 작업실, 문학을 기록합니다. 각 지면 하단에 안내된 작가·필자의 계좌를 통해 창작과 집필을 직접 응원하실 수 있습니다.
+        </p>
+      </div>
+      <div class="footer-info">
+        <div class="logo-lockup footer-logo" aria-label="춘천IN">
+          <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
+        </div><br>
+        발행 · 편집 : 이수환  |  도메인 : chuncheonin.com<br>
+        위치 : 강원특별자치도 춘천시<br>
+        원고 기고 및 작업실 소개 문의 : chuncheonin@naver.com
+      </div>
+    </div>
+    <p class="copyright-notice">
+      ※ 저작권 보호 안내 : 본 웹진에 수록된 모든 사진, 미술 작품, 영상 및 글의 저작권은 각 창작자와 《춘천IN》에 있습니다. 저작권법에 따라 사전 서면 허락 없는 무단 전재, 복제, 캡처, 배포 및 상업적 이용을 엄격히 금합니다.
+    </p>
+    <div class="footer-bottom">
+      <span>© 2026 CHUNCHEONIN. All artworks, photographs, and texts belong to their respective creators.</span>
+      <span>춘천 예술인 아카이브 웹진</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+    function copyTextFallback(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('기사 주소가 복사되었습니다. 카카오톡이나 밴드에 붙여넣으세요.');
+        });
+      }
+    }
+    function shareArticle() {
+      const shareUrl = window.location.protocol === 'file:'
+        ? '${fullPageUrl}'
+        : window.location.href;
+      if (navigator.share) {
+        navigator.share({
+          title: document.title,
+          url: shareUrl
+        }).catch(err => {
+          if (err && err.name !== 'AbortError') {
+            copyTextFallback(shareUrl);
+          }
+        });
+      } else {
+        copyTextFallback(shareUrl);
+      }
+    }
+    function copyArtistAccount() {
+      const el = document.getElementById('artistAccount');
+      if (el && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(el.innerText.trim()).then(() => {
+          showToast('작가·필자의 응원 계좌번호가 복사되었습니다.');
+        });
+      }
+    }
+    (function () {
+      if (window.location.protocol === 'file:') return;
+      fetch('bottom.html?v=' + Date.now())
+        .then(function (res) { return res.ok ? res.text() : ''; })
+        .then(function (html) {
+          if (html && html.trim()) {
+            var footerEl = document.getElementById('footer');
+            if (footerEl) footerEl.outerHTML = html;
+          }
+        })
+        .catch(function () {});
+    })();
+    document.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      showToast('저작권 보호를 위해 마우스 오른쪽 버튼 사용이 제한됩니다.');
+    });
+    document.addEventListener('dragstart', function (e) {
+      if (e.target && e.target.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    });
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function previewPage() {
+      generateArchiveSnippet();
+      const html = buildFullHtml();
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+    }
+
+    function downloadPage() {
+      generateArchiveSnippet();
+      const html = buildFullHtml();
+      const filename = document.getElementById('filename').value.trim() || 'article.html';
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
