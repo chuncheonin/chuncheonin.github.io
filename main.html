@@ -8,14 +8,16 @@
     .tool-box { max-width: 920px; margin: 0 auto; background: #fff; padding: 32px; border: 1px solid #ccc; }
     h1 { font-size: 22px; margin-bottom: 8px; border-bottom: 2px solid #161616; padding-bottom: 10px; }
     .guide { font-size: 13px; color: #555; margin-bottom: 24px; line-height: 1.6; }
-    .sec-card { border: 1px solid #DCD7CA; background: #FAF8F3; padding: 18px 20px; margin-bottom: 20px; }
+    .hero-box { border: 2px solid #8C3B2B; background: #FAF8F3; padding: 20px; margin-bottom: 28px; }
+    .hero-box h2 { font-size: 17px; color: #8C3B2B; margin: 0 0 12px; }
+    .sec-card { border: 1px solid #DCD7CA; background: #FAF8F3; padding: 18px 20px; margin-bottom: 18px; }
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .sec-head h2 { font-size: 16px; color: #8C3B2B; margin: 0; }
+    .sec-head h2 { font-size: 16px; color: #161616; margin: 0; }
     .btn-add { background: #161616; color: #fff; border: none; padding: 6px 12px; font-size: 12px; cursor: pointer; }
     .item-row { background: #fff; border: 1px solid #ddd; padding: 14px; margin-bottom: 10px; position: relative; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
     input, textarea { width: 100%; padding: 8px; border: 1px solid #bbb; font-size: 13px; font-family: inherit; box-sizing: border-box; }
-    textarea { height: 54px; resize: vertical; }
+    textarea { height: 56px; resize: vertical; }
     .btn-del { position: absolute; top: 10px; right: 10px; background: #eee; border: 1px solid #ccc; font-size: 11px; padding: 3px 8px; cursor: pointer; }
     .btn-save { margin-top: 20px; width: 100%; padding: 16px; background: #8C3B2B; color: #fff; border: none; font-size: 16px; font-weight: bold; cursor: pointer; }
     .btn-save:hover { background: #6E2D20; }
@@ -25,10 +27,29 @@
   <div class="tool-box">
     <h1>《춘천IN》 첫 화면(index.html) 생성기</h1>
     <p class="guide">
-      ※ 각 코너의 <strong>[+ 기사 카드 추가]</strong>를 눌러 첫 화면에 노출할 기사 정보를 입력하세요. 비어 있는 코너는 첫 화면에 자동으로 숨겨집니다.<br>
-      ※ 작성이 끝나면 맨 아래 <strong>[완성된 index.html 파일 다운로드]</strong>를 눌러 <code>E:\1\index.html</code>로 덮어쓴 뒤 깃허브에 업로드하세요. (상단·하단은 <code>top.html</code>, <code>bottom.html</code>과 자동 연결됩니다.)
+      ※ 맨 위 <strong>[1면 톱 커버스토리]</strong>와 각 코너의 <strong>[+ 기사 추가]</strong>를 입력한 뒤 <strong>[완성된 index.html 파일 다운로드]</strong>를 누르세요.<br>
+      ※ 비어 있는 코너는 첫 화면에 텅 빈 채로 나오지 않고 자동으로 숨겨져 깔끔하게 유지됩니다.
     </p>
 
+    <!-- 1면 톱 커버스토리 설정 -->
+    <div class="hero-box">
+      <h2>★ 1면 톱 커버스토리 (메인 와이드 대표 기사)</h2>
+      <div class="grid-2">
+        <input type="text" id="h-kicker" placeholder="상단 표기 (예: COVER STORY · 춘천in터뷰)" value="COVER STORY · 춘천in터뷰">
+        <input type="text" id="h-link" placeholder="연결 파일명 (예: article-20261203.html)" value="article-20261203.html">
+      </div>
+      <div class="grid-2">
+        <input type="text" id="h-title" placeholder="1면 톱 메인 제목" value="소양로 2층 철문 안쪽, 마르지 않은 화폭의 시간">
+        <input type="text" id="h-img" placeholder="대표 가로 사진 경로 (예: images/sample-cover.jpg)" value="images/sample-cover.jpg">
+      </div>
+      <div class="grid-2">
+        <input type="text" id="h-meta" placeholder="필자·날짜" value="글·사진 이수환 · 2026.12">
+        <div></div>
+      </div>
+      <textarea id="h-excerpt" placeholder="1면 톱 요약 발췌문">“작업실 월세와 물감 값을 빼고 나면 남는 건 겨울 빛뿐이다.” 춘천의 오래된 골목에서 묵묵히 자기 시간을 밀고 나가는 예술가와의 첫 번째 서면 인터뷰.</textarea>
+    </div>
+
+    <!-- 7개 코너별 기사 목록 -->
     <div id="sections-container"></div>
 
     <button class="btn-save" onclick="generateIndex()">완성된 index.html 파일 다운로드</button>
@@ -53,7 +74,7 @@
       div.innerHTML = `
         <div class="sec-head">
           <h2>${sec.code}. ${sec.name} (${sec.sub})</h2>
-          <button type="button" class="btn-add" onclick="addCard('${sec.id}')">+ 기사 카드 추가</button>
+          <button type="button" class="btn-add" onclick="addCard('${sec.id}')">+ 기사 추가</button>
         </div>
         <div id="list-${sec.id}"></div>
       `;
@@ -74,28 +95,48 @@
           <input type="text" class="f-img" placeholder="대표 사진 경로 (예: images/cover-01.jpg)" value="${preset.img || ''}">
           <input type="text" class="f-meta" placeholder="필자·날짜 (예: 글·사진 이수환 · 2026.12)" value="${preset.meta || '글·사진 이수환 · 2026.12'}">
         </div>
-        <textarea class="f-excerpt" placeholder="첫 화면 카드에 보일 1~2줄 요약 문장">${preset.excerpt || ''}</textarea>
+        <textarea class="f-excerpt" placeholder="기사 요약 1~2줄">${preset.excerpt || ''}</textarea>
       `;
       list.appendChild(row);
     }
 
-    // 창간호 기본 예시 1개 미리 세팅
     addCard('sec-interview', {
       title: '소양로 2층 철문 안쪽, 마르지 않은 화폭의 시간',
       link: 'article-20261203.html',
       img: 'images/sample-cover.jpg',
       meta: '글·사진 이수환 · 2026.12',
-      excerpt: '“작업실 월세와 물감 값을 빼고 나면 남는 건 겨울 빛뿐이다.” 창간호 첫 번째 하드보일드 서면 인터뷰.'
+      excerpt: '창간호 첫 번째 하드보일드 서면 인터뷰.'
     });
 
     function generateIndex() {
+      const hKicker = document.getElementById('h-kicker').value.trim();
+      const hLink = document.getElementById('h-link').value.trim() || '#';
+      const hTitle = document.getElementById('h-title').value.trim();
+      const hImg = document.getElementById('h-img').value.trim();
+      const hMeta = document.getElementById('h-meta').value.trim();
+      const hExcerpt = document.getElementById('h-excerpt').value.trim();
+
+      const heroHtml = hTitle ? `
+    <!-- 1면 톱 커버스토리 -->
+    <a href="${hLink}" class="hero-feature">
+      <div class="hero-img-wrap">
+        <img src="${hImg}" alt="${hTitle}">
+      </div>
+      <div class="hero-body">
+        <span class="hero-kicker">${hKicker}</span>
+        <h1 class="hero-title">${hTitle}</h1>
+        <p class="hero-excerpt">${hExcerpt}</p>
+        <div class="hero-meta">${hMeta}</div>
+      </div>
+    </a>\n` : '';
+
       let sectionsHtml = '';
 
       SECTIONS.forEach(sec => {
         const rows = document.querySelectorAll(`#list-${sec.id} .item-row`);
         if (rows.length === 0) return;
 
-        let cardsHtml = '';
+        let itemsHtml = '';
         rows.forEach(r => {
           const title = r.querySelector('.f-title').value.trim();
           const link = r.querySelector('.f-link').value.trim() || '#';
@@ -104,27 +145,28 @@
           const excerpt = r.querySelector('.f-excerpt').value.trim();
           if (!title) return;
 
-          const imgTag = img ? `<img src="${img}" alt="${title}" class="card-thumb">` : '';
-          cardsHtml += `
-        <article class="article-card">
+          const imgTag = img ? `<img src="${img}" alt="${title}" class="ed-thumb">` : '';
+          itemsHtml += `
+        <article class="ed-item">
           <a href="${link}">
             ${imgTag}
-            <div class="card-body">
-              <div class="card-cat">${sec.name}</div>
-              <h3 class="card-title">${title}</h3>
-              <p class="card-excerpt">${excerpt}</p>
-              <div class="card-meta">${meta}</div>
-            </div>
+            <div class="ed-cat">${sec.name}</div>
+            <h3 class="ed-title">${title}</h3>
+            <p class="ed-excerpt">${excerpt}</p>
+            <div class="ed-meta">${meta}</div>
           </a>
         </article>`;
         });
 
-        if (cardsHtml) {
+        if (itemsHtml) {
           sectionsHtml += `
     <!-- ${sec.code}. ${sec.name} -->
     <section id="${sec.id}" class="section-block">
-      <h2 class="section-title">${sec.code}. ${sec.name} <span>${sec.sub}</span></h2>
-      <div class="card-grid">${cardsHtml}
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">${sec.code}</span>${sec.name}</h2>
+        <span class="section-sub">${sec.sub}</span>
+      </div>
+      <div class="editorial-grid">${itemsHtml}
       </div>
     </section>\n`;
         }
@@ -137,6 +179,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>춘천IN — 춘천의 예술과 사람을 기록하는 독립 웹진</title>
   <meta name="description" content="춘천의 문화예술, 작업실, 골목, 인터뷰를 담는 독립 웹진 춘천IN">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="춘천IN">
+  <meta property="og:title" content="춘천IN — 춘천의 예술과 사람을 기록하는 독립 웹진">
+  <meta property="og:description" content="춘천의 문화예술, 작업실, 골목, 인터뷰를 담는 독립 웹진 춘천IN">
+  <meta property="og:url" content="https://chuncheonin.com/">
   <link rel="stylesheet" href="style.css">
 </head>
 <body oncontextmenu="return false">
@@ -144,7 +191,7 @@
   <div id="site-top"></div>
 
   <main class="container">
-${sectionsHtml}  </main>
+${heroHtml}${sectionsHtml}  </main>
 
   <div id="site-bottom"></div>
 
