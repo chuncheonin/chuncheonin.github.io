@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>춘천IN 기사 생성기 (로컬 작업도구)</title>
+  <style>
+    body { font-family: "맑은 고딕", sans-serif; background: #EAE6DC; padding: 30px; color: #161616; }
+    .tool-box { max-width: 820px; margin: 0 auto; background: #fff; padding: 32px; border: 1px solid #ccc; }
+    h1 { font-size: 22px; margin-bottom: 20px; border-bottom: 2px solid #161616; padding-bottom: 10px; }
+    label { display: block; font-weight: bold; margin: 16px 0 6px; font-size: 14px; }
+    .hint { font-size: 12px; color: #666; font-weight: normal; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #bbb; font-size: 14px; font-family: inherit; box-sizing: border-box; }
+    textarea { height: 260px; line-height: 1.6; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    button { margin-top: 24px; width: 100%; padding: 14px; background: #8C3B2B; color: #fff; border: none; font-size: 16px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #6E2D20; }
+  </style>
+</head>
+<body>
+  <div class="tool-box">
+    <h1>《춘천IN》 새 기사 페이지 생성기</h1>
+    <div class="row">
+      <div>
+        <label>저장할 파일명 (예: article-20261203.html)</label>
+        <input type="text" id="filename" value="article-20261203.html">
+      </div>
+      <div>
+        <label>코너 선택</label>
+        <select id="category">
+          <option value="춘천in터뷰">01. 춘천in터뷰</option>
+          <option value="춘천 문화 읽기">02. 춘천 문화 읽기</option>
+          <option value="전시·공연">03. 전시·공연</option>
+          <option value="책과 문장">04. 책과 문장</option>
+          <option value="작업실의 불빛">05. 작업실의 불빛</option>
+          <option value="골목 아카이브">06. 골목 아카이브</option>
+          <option value="시선·칼럼">07. 시선·칼럼</option>
+        </select>
+      </div>
+    </div>
+
+    <label>기사 제목 <span class="hint">(카톡·밴드 공유 제목으로도 자동 등록됩니다)</span></label>
+    <input type="text" id="title" placeholder="기사 제목을 입력하세요">
+
+    <label>부제목 / 요약 문장 <span class="hint">(카톡·밴드 공유 설명글로도 자동 등록됩니다)</span></label>
+    <input type="text" id="subtitle" placeholder="제목 아래 들어갈 한 줄 요약">
+
+    <div class="row">
+      <div>
+        <label>필자 / 사진 표기</label>
+        <input type="text" id="author" value="글·사진 이수환 · 2026.12">
+      </div>
+      <div>
+        <label>대표 사진 경로 <span class="hint">(카톡·밴드 공유 썸네일 겸용)</span></label>
+        <input type="text" id="imgpath" value="images/cover-01.jpg">
+      </div>
+    </div>
+
+    <label>사진 설명 (캡션)</label>
+    <input type="text" id="imgcap" placeholder="사진 아래 작은 글씨 설명">
+
+    <label>본문 내용 <span class="hint">(줄 맨 앞에 <b>## </b>을 쓰면 소제목, <b>> </b>를 쓰면 강조 인용구 박스로 자동 변환됩니다)</span></label>
+    <textarea id="bodytext" placeholder="## 첫 번째 질문
+본문 내용을 여기에 적으세요.
+
+> 강조하고 싶은 인터뷰 한마디는 이렇게 적습니다."></textarea>
+
+    <label>예술인 직접 후원 계좌 안내 (선택 사항 — 비워두면 표시 안 됨)</label>
+    <input type="text" id="support" placeholder="예: 농협 000-0000-0000-00 (예금주: 홍길동) · 창작자에게 직접 전달됩니다.">
+
+    <button onclick="downloadArticle()">완성된 기사 HTML 파일 다운로드</button>
+  </div>
+
+  <script>
+    function escapeAttr(str) {
+      return str.replace(/"/g, '"').replace(/</g, '<').replace(/>/g, '>');
+    }
+
+    function downloadArticle() {
+      const fn = document.getElementById('filename').value.trim() || 'article.html';
+      const cat = document.getElementById('category').value;
+      const title = document.getElementById('title').value.trim();
+      const sub = document.getElementById('subtitle').value.trim();
+      const author = document.getElementById('author').value.trim();
+      const imgpath = document.getElementById('imgpath').value.trim();
+      const imgcap = document.getElementById('imgcap').value.trim();
+      const rawBody = document.getElementById('bodytext').value.trim();
+      const support = document.getElementById('support').value.trim();
+
+      const ogTitle = escapeAttr(title + ' — 춘천IN');
+      const ogDesc = escapeAttr(sub || '춘천의 예술과 사람을 기록하는 독립 웹진 춘천IN');
+      const ogUrl = 'https://chuncheonin.com/' + fn;
+      const ogImg = imgpath
+        ? (imgpath.startsWith('http') ? imgpath : 'https://chuncheonin.com/' + imgpath.replace(/^\/+/, ''))
+        : 'https://chuncheonin.com/images/og-default.jpg';
+
+      const formattedBody = rawBody.split(/\n+/).map(line => {
+        const t = line.trim();
+        if (t.startsWith('## ')) {
+          return `        <h3>${t.slice(3).trim()}</h3>`;
+        } else if (t.startsWith('> ')) {
+          return `        <blockquote>${t.slice(2).trim()}</blockquote>`;
+        } else {
+          return `        <p>${t}</p>`;
+        }
+      }).join('\n');
+
+      const imgBlock = imgpath ? `
+      <figure class="article-figure">
+        <img src="${imgpath}" alt="${escapeAttr(title)}">
+        ${imgcap ? `<figcaption>${imgcap}</figcaption>` : ''}
+      </figure>` : '';
+
+      const supportBlock = support ? `
+      <div class="artist-support">
+        <strong>창작자 직접 후원</strong><br>${support}
+      </div>` : '';
+
+      const html = `<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${title} — 춘천IN</title>
+  <meta name="description" content="${ogDesc}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="춘천IN">
+  <meta property="og:title" content="${ogTitle}">
+  <meta property="og:description" content="${ogDesc}">
+  <meta property="og:url" content="${ogUrl}">
+  <meta property="og:image" content="${ogImg}">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body oncontextmenu="return false">
+
+  <div id="site-top"></div>
+
+  <main class="container">
+    <article class="article-wrap">
+      <div class="article-cat">${cat}</div>
+      <h1 class="article-headline">${title}</h1>
+      ${sub ? `<p class="article-sub">${sub}</p>` : ''}
+      <div class="article-info">${author}</div>
+      ${imgBlock}
+      <div class="article-content">
+${formattedBody}
+      </div>
+      ${supportBlock}
+    </article>
+  </main>
+
+  <div id="site-bottom"></div>
+
+  <script>
+    fetch('top.html').then(r => r.text()).then(t => { document.getElementById('site-top').innerHTML = t; });
+    fetch('bottom.html').then(r => r.text()).then(t => { document.getElementById('site-bottom').innerHTML = t; });
+  <\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fn;
+      a.click();
+    }
+  </script>
+</body>
+</html>
