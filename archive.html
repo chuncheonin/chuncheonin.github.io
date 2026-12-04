@@ -34,6 +34,7 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
+    img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 
     header {
       background-color: var(--band-dark);
@@ -46,7 +47,7 @@
       gap: 14px 24px;
       border-bottom: 3px solid var(--accent);
     }
-    .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; flex-shrink: 0; }
     .brand-top { display: flex; align-items: center; gap: 16px; }
     .brand-tagline { font-size: 0.78rem; letter-spacing: 0.04em; color: var(--text-light-muted); line-height: 1.3; }
     .logo-lockup {
@@ -91,11 +92,21 @@
       padding-left: 16px;
       margin-top: 4px;
     }
-    .back-home { font-size: 0.86rem; color: var(--text-light-muted); transition: color 0.2s ease; }
-    .back-home:hover { color: var(--text-light); }
+    nav { max-width: 100%; }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 8px 16px;
+      font-size: 0.83rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    nav a { color: var(--text-light-muted); transition: color 0.25s ease; }
+    nav a:hover { color: var(--text-light); }
+    nav a.is-active-nav { color: var(--text-light); font-weight: 700; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
 
     .archive-wrap {
-      max-width: 1040px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 72px 6vw 110px 6vw;
     }
@@ -131,7 +142,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 40px;
+      margin-bottom: 42px;
     }
     .filter-btn {
       background: transparent;
@@ -153,48 +164,172 @@
       color: var(--text-light);
     }
 
-    .archive-list {
+    /* 썸네일 카드형 그리드 */
+    .archive-grid {
       list-style: none;
-      border-top: 1px solid var(--line);
-    }
-    .archive-item {
-      border-bottom: 1px solid var(--line);
-      transition: background-color 0.2s ease;
-    }
-    .archive-item:hover {
-      background-color: var(--bg-paper);
-    }
-    .archive-link {
       display: grid;
-      grid-template-columns: 110px 140px 1fr auto;
-      gap: 18px;
-      align-items: center;
-      padding: 20px 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 34px 26px;
     }
-    .arc-date {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
+    .archive-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
-    .arc-cat {
-      font-size: 0.8rem;
+    .archive-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(27, 26, 24, 0.08);
+      border-color: rgba(140, 59, 43, 0.35);
+    }
+    .card-link {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .card-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-paper);
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+    .archive-card:hover .card-thumb img {
+      transform: scale(1.04);
+    }
+    .card-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #EFECE4 0%, #E7E2D6 100%);
+    }
+    .fallback-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
       color: var(--accent);
       font-weight: 700;
     }
-    .arc-title {
+    .fallback-mark {
       font-family: var(--font-serif);
-      font-size: 1.12rem;
+      font-size: 1.05rem;
+      line-height: 1.5;
       color: var(--text-dark);
-      line-height: 1.45;
+      border-left: 2.5px solid var(--accent);
+      padding-left: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    .archive-item:hover .arc-title {
-      color: var(--accent);
-    }
-    .arc-meta {
-      font-size: 0.82rem;
+    .fallback-brand {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
       color: var(--text-muted);
       text-align: right;
     }
+
+    .card-body {
+      padding: 20px 22px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .arc-cat {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .arc-date {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .arc-title {
+      font-family: var(--font-serif);
+      font-size: 1.14rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      line-height: 1.48;
+      margin-bottom: 10px;
+      transition: color 0.2s ease;
+    }
+    .archive-card:hover .arc-title {
+      color: var(--accent);
+    }
+    .arc-summary {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.68;
+      margin-bottom: 18px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-bottom-meta {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .card-arrow {
+      color: var(--text-dark);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .archive-card:hover .card-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      padding: 64px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .page-bottom-nav {
+      margin-top: 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .back-link {
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      border-bottom: 1px solid var(--text-dark);
+      padding-bottom: 3px;
+    }
+    .back-link:hover { color: var(--accent); border-color: var(--accent); }
 
     footer {
       background-color: var(--band-dark);
@@ -256,14 +391,17 @@
     }
     .toast.show { opacity: 1; }
 
-    @media (max-width: 820px) {
-      .archive-link {
-        grid-template-columns: 1fr;
-        gap: 6px;
-        padding: 18px 10px;
-      }
-      .arc-meta { text-align: left; }
+    @media (max-width: 1260px) {
+      header { padding: 18px 6vw; gap: 14px; }
+      nav { width: 100%; padding-top: 12px; border-top: 1px solid rgba(243, 240, 232, 0.14); }
+      nav ul { justify-content: flex-start; gap: 8px 16px; font-size: 0.82rem; }
+    }
+    @media (max-width: 960px) {
+      .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
       .footer-info { text-align: left; }
+    }
+    @media (max-width: 600px) {
+      .archive-grid { grid-template-columns: 1fr; gap: 24px; }
     }
   </style>
 </head>
@@ -275,20 +413,32 @@
         <a href="index.html" class="logo-lockup" aria-label="춘천IN">
           <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
         </a>
-        <span class="brand-vol">ARCHIVE · 지난 지면</span>
+        <span class="brand-vol" id="headerVol">ARCHIVE · 지난 지면</span>
       </div>
       <p class="brand-tagline">춘천의 예술과 사람을 기록하는 웹진</p>
     </div>
-    <a href="index.html" class="back-home">← 창간호 메인으로</a>
+    <nav aria-label="주요 지면 메뉴" id="topNav">
+      <ul>
+        <li><a href="index.html">커버스토리</a></li>
+        <li><a href="archive.html?cat=siseon" data-nav="siseon">춘천in터뷰</a></li>
+        <li><a href="archive.html?cat=bangdam" data-nav="bangdam">춘천 문화 읽기</a></li>
+        <li><a href="archive.html?cat=invitation" data-nav="invitation">초대장의 뒷면</a></li>
+        <li><a href="archive.html?cat=gallery" data-nav="gallery">작품이 머무는 자리</a></li>
+        <li><a href="archive.html?cat=studio" data-nav="studio">작업실의 불빛</a></li>
+        <li><a href="archive.html?cat=writing" data-nav="writing">시와 문장들</a></li>
+        <li><a href="archive.html?cat=moments" data-nav="moments">춘천의 표정</a></li>
+        <li><a href="archive.html" data-nav="all">지난 지면</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main class="archive-wrap">
     <div class="section-header">
       <div>
-        <span class="section-num">CHUNCHEONIN ARCHIVE</span>
-        <h1 class="section-title">지난 지면 모아보기</h1>
+        <span class="section-num" id="pageKicker">CHUNCHEONIN ARCHIVE</span>
+        <h1 class="section-title" id="pageTitle">지난 지면 모아보기</h1>
       </div>
-      <span class="section-desc-right">춘천의 예술과 사람, 작업실이 차곡차곡 쌓이는 기록 보관소</span>
+      <span class="section-desc-right" id="pageDesc">춘천의 예술과 사람, 작업실이 차곡차곡 쌓이는 기록 보관소</span>
     </div>
 
     <div class="filter-bar" id="filterBar">
@@ -302,72 +452,12 @@
       <button type="button" class="filter-btn" data-filter="moments">춘천의 표정</button>
     </div>
 
-    <ul class="archive-list" id="archiveList">
-      <!-- editor.html에서 생성된 'archive.html 목록 추가 코드'를 이 줄 바로 아래에 붙여넣으세요 -->
+    <ul class="archive-grid" id="archiveList"></ul>
 
-      <li class="archive-item" data-cat="siseon">
-        <a href="cover-20261201.html" class="archive-link">
-          <span class="arc-date">2026. 12. 01</span>
-          <span class="arc-cat">춘천in터뷰</span>
-          <span class="arc-title">“물감이 마르는 시간만큼 춘천의 계절도 깊어집니다”</span>
-          <span class="arc-meta">대담·글 필진 ○○○</span>
-        </a>
-      </li>
-
-      <li class="archive-item" data-cat="bangdam">
-        <a href="bangdam-20261201.html" class="archive-link">
-          <span class="arc-date">2026. 12. 01</span>
-          <span class="arc-cat">춘천 문화 읽기</span>
-          <span class="arc-title">“축제 예산 수백억 시대에 정작 춘천 골목의 작은 불빛은 왜 하나둘 꺼져가는가”</span>
-          <span class="arc-meta">글 필진 ○○○</span>
-        </a>
-      </li>
-
-      <li class="archive-item" data-cat="invitation">
-        <a href="invitation-20261201.html" class="archive-link">
-          <span class="arc-date">2026. 12. 01</span>
-          <span class="arc-cat">초대장의 뒷면</span>
-          <span class="arc-title">사진전 《물의 기억》 — 소양강 물안개 너머의 시간</span>
-          <span class="arc-meta">전시 초대</span>
-        </a>
-      </li>
-
-      <li class="archive-item" data-cat="gallery">
-        <a href="gallery-20261201.html" class="archive-link">
-          <span class="arc-date">2026. 12. 01</span>
-          <span class="arc-cat">작품이 머무는 자리</span>
-          <span class="arc-title">북한강의 새벽빛, 2026</span>
-          <span class="arc-meta">서양화 · ○○○ 작가</span>
-        </a>
-      </li>
-
-      <li class="archive-item" data-cat="studio">
-        <a href="film-20261201.html" class="archive-link">
-          <span class="arc-date">2026. 12. 01</span>
-          <span class="arc-cat">작업실의 불빛</span>
-          <span class="arc-title">“작은 연습실 방음벽 너머로, 오늘도 우리만의 노래를 씁니다.”</span>
-          <span class="arc-meta">4K 영상 기록</span>
-        </a>
-      </li>
-
-      <li class="archive-item" data-cat="writing">
-        <a href="essay-20261201.html" class="archive-link">
-          <span class="arc-date">2026. 12. 01</span>
-          <span class="arc-cat">시와 문장들</span>
-          <span class="arc-title">소양강 아침 안개</span>
-          <span class="arc-meta">시 · ○○○ 시인</span>
-        </a>
-      </li>
-
-      <li class="archive-item" data-cat="moments">
-        <a href="photo-20261201.html" class="archive-link">
-          <span class="arc-date">2026. 12. 01</span>
-          <span class="arc-cat">춘천의 표정</span>
-          <span class="arc-title">공연이 시작되기 십 분 전, 조용히 숨을 고르는 시간</span>
-          <span class="arc-meta">포토 에세이</span>
-        </a>
-      </li>
-    </ul>
+    <div class="page-bottom-nav">
+      <a href="index.html" class="back-link">← 창간호 메인 지면으로 돌아가기</a>
+      <span id="itemCount" style="font-size:0.84rem; color:var(--text-muted);"></span>
+    </div>
   </main>
 
   <footer id="footer">
@@ -382,7 +472,7 @@
         <div class="logo-lockup footer-logo" aria-label="춘천IN">
           <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
         </div><br>
-        발행 · 편집 : 이수환  |  도메인 : chuncheonin.com<br>
+        발행 · 편집 : 이수환 &nbsp;|&nbsp; 도메인 : chuncheonin.com<br>
         위치 : 강원특별자치도 춘천시<br>
         원고 기고 및 작업실 소개 문의 : chuncheonin@naver.com
       </div>
@@ -398,6 +488,8 @@
 
   <div id="toast" class="toast" role="status"></div>
 
+  <!-- 에디터에서 저장한 기사 목록 데이터(articles.js) 자동 로드 -->
+  <script src="articles.js"></script>
   <script>
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -408,25 +500,155 @@
       window.__t = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
+    const SECTION_META = {
+      all: {
+        vol: 'ARCHIVE · 지난 지면',
+        kicker: 'CHUNCHEONIN ARCHIVE',
+        title: '지난 지면 모아보기',
+        desc: '춘천의 예술과 사람, 작업실이 차곡차곡 쌓이는 기록 보관소'
+      },
+      siseon: {
+        vol: '01 · 춘천in터뷰',
+        kicker: '01 · INTERVIEW',
+        title: '춘천in터뷰',
+        desc: '자기 자리를 지켜온 춘천 예술가와 사람들의 깊이 있는 대담'
+      },
+      bangdam: {
+        vol: '02 · 춘천 문화 읽기',
+        kicker: '02 · COLUMN',
+        title: '춘천 문화 읽기',
+        desc: '칼럼과 문화비평, 춘천 문화 현장의 깊은 관찰과 기록'
+      },
+      invitation: {
+        vol: '03 · 초대장의 뒷면',
+        kicker: '03 · INVITATION',
+        title: '초대장의 뒷면',
+        desc: '팸플릿 너머, 창작자가 건네는 사적인 초대 편지'
+      },
+      gallery: {
+        vol: '04 · 작품이 머무는 자리',
+        kicker: '04 · GALLERY',
+        title: '작품이 머무는 자리',
+        desc: '춘천 예술가들의 지면 전시관'
+      },
+      studio: {
+        vol: '05 · 작업실의 불빛',
+        kicker: '05 · STUDIO FILM',
+        title: '작업실의 불빛',
+        desc: '예술가의 공간과 목소리를 담은 4K 영상 기록'
+      },
+      writing: {
+        vol: '06 · 시와 문장들',
+        kicker: '06 · POETRY & ESSAY',
+        title: '시와 문장들',
+        desc: '춘천의 시인과 필진이 건네는 한 편의 문학'
+      },
+      moments: {
+        vol: '07 · 춘천의 표정',
+        kicker: '07 · PHOTO ESSAY',
+        title: '춘천의 표정',
+        desc: '예술이 숨 쉬는 현장과 사람들의 순간'
+      }
+    };
+
+    const FALLBACK_ARTICLES = [
+      { file: 'cover-20261204.html', date: '2026. 12. 04', cat: 'siseon', catName: '춘천in터뷰', title: '흙에 구름을 담는 사람 전경아', meta: '대담·글 김선순', img: 'images/cover-20261204-1.jpg', summary: '심연의 응어리 구름처럼 사라지니' },
+      { file: 'cover-20261201.html', date: '2026. 12. 01', cat: 'siseon', catName: '춘천in터뷰', title: '“물감이 마르는 시간만큼 춘천의 계절도 깊어집니다”', meta: '대담·글 필진 ○○○', img: '', summary: '삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 작가의 작업실과 미발표 신작을 창간호 첫 지면에 펼칩니다.' },
+      { file: 'bangdam-20261201.html', date: '2026. 12. 01', cat: 'bangdam', catName: '춘천 문화 읽기', title: '“축제 예산 수백억 시대에 정작 춘천 골목의 작은 불빛은 왜 하나둘 꺼져가는가”', meta: '글 필진 ○○○', img: '', summary: '일회성 행사가 지나간 자리에 남는 것은 무엇인지, 이 동네에서 숨 쉬며 작업하는 예술가와 공간이 버틸 수 있는 조건을 짚습니다.' },
+      { file: 'invitation-20261201.html', date: '2026. 12. 01', cat: 'invitation', catName: '초대장의 뒷면', title: '사진전 《물의 기억》 — 소양강 물안개 너머의 시간', meta: '전시 초대', img: '', summary: '오래된 춘천의 물길을 기억하시는 분들과 조용히 인사를 나누고 싶습니다.' },
+      { file: 'gallery-20261201.html', date: '2026. 12. 01', cat: 'gallery', catName: '작품이 머무는 자리', title: '북한강의 새벽빛, 2026', meta: '서양화 · ○○○ 작가', img: '', summary: '캔버스 위에 겹겹이 쌓아 올린 한지 질감으로 의암호의 새벽 공기를 담아낸 연작입니다.' },
+      { file: 'film-20261201.html', date: '2026. 12. 01', cat: 'studio', catName: '작업실의 불빛', title: '“작은 연습실 방음벽 너머로, 오늘도 우리만의 노래를 씁니다.”', meta: '4K 영상 기록', img: '', summary: '지역에서 자기 음악을 만들고 무대를 지켜가는 춘천 음악가들의 연습실을 4K 화면으로 전합니다.' },
+      { file: 'essay-20261201.html', date: '2026. 12. 01', cat: 'writing', catName: '시와 문장들', title: '소양강 아침 안개', meta: '시 · ○○○ 시인', img: '', summary: '새벽 강변을 걸으며 건져 올린 춘천의 문장과 짧은 시작 노트를 함께 전합니다.' },
+      { file: 'photo-20261201.html', date: '2026. 12. 01', cat: 'moments', catName: '춘천의 표정', title: '공연이 시작되기 십 분 전, 조용히 숨을 고르는 시간', meta: '포토 에세이', img: '', summary: '글로는 다 담기지 않는 예술가들의 표정, 물감 묻은 앞치마, 악기를 고르는 손끝을 사진으로 엮었습니다.' }
+    ];
+
+    function esc(str) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(str == null ? '' : str).replace(/[&<>"']/g, m => map[m]);
+    }
+
+    function resolveImgSrc(img) {
+      const v = String(img || '').trim();
+      if (!v) return '';
+      if (v.startsWith('images/') || v.startsWith('http') || v.startsWith('data:')) return v;
+      return 'images/' + v;
+    }
+
+    function buildThumbHtml(item) {
+      const src = resolveImgSrc(item.img);
+      const fallbackHtml = `<div class="card-thumb-fallback" ${src ? 'style="display:none;"' : ''}>
+        <span class="fallback-kicker">${esc(item.catName || '춘천IN')}</span>
+        <span class="fallback-mark">${esc(item.title)}</span>
+        <span class="fallback-brand">CHUNCHEON IN</span>
+      </div>`;
+
+      if (!src) return fallbackHtml;
+      return `<img src="${esc(src)}" alt="${esc(item.title)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">${fallbackHtml}`;
+    }
+
     (function () {
+      const articles = (Array.isArray(window.CHUNCHEONIN_ARTICLES) && window.CHUNCHEONIN_ARTICLES.length > 0)
+        ? window.CHUNCHEONIN_ARTICLES
+        : FALLBACK_ARTICLES;
+
+      const listEl = document.getElementById('archiveList');
+      const countEl = document.getElementById('itemCount');
       const buttons = Array.from(document.querySelectorAll('#filterBar .filter-btn'));
-      const items = Array.from(document.querySelectorAll('#archiveList .archive-item'));
+      const navLinks = Array.from(document.querySelectorAll('#topNav a[data-nav]'));
+
+      function applyCategory(cat, pushUrl) {
+        const key = SECTION_META[cat] ? cat : 'all';
+        const meta = SECTION_META[key];
+
+        document.title = meta.title + ' — 춘천IN';
+        document.getElementById('headerVol').textContent = meta.vol;
+        document.getElementById('pageKicker').textContent = meta.kicker;
+        document.getElementById('pageTitle').textContent = meta.title;
+        document.getElementById('pageDesc').textContent = meta.desc;
+
+        buttons.forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === key));
+        navLinks.forEach(a => a.classList.toggle('is-active-nav', a.getAttribute('data-nav') === key));
+
+        const filtered = (key === 'all') ? articles : articles.filter(item => item.cat === key);
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<li class="empty-msg">아직 이 코너에 등록된 글이 없습니다.</li>';
+        } else {
+          listEl.innerHTML = filtered.map(item => `
+            <li class="archive-card" data-cat="${esc(item.cat)}">
+              <a href="${esc(item.file)}" class="card-link">
+                <div class="card-thumb">${buildThumbHtml(item)}</div>
+                <div class="card-body">
+                  <div class="card-top-meta">
+                    <span class="arc-cat">${esc(item.catName)}</span>
+                    <span class="arc-date">${esc(item.date)}</span>
+                  </div>
+                  <h2 class="arc-title">${esc(item.title)}</h2>
+                  ${item.summary ? `<p class="arc-summary">${esc(item.summary)}</p>` : ''}
+                  <div class="card-bottom-meta">
+                    <span>${esc(item.meta)}</span>
+                    <span class="card-arrow">읽기 →</span>
+                  </div>
+                </div>
+              </a>
+            </li>`).join('');
+        }
+        if (countEl) countEl.textContent = '총 ' + filtered.length + '편의 기록';
+
+        if (pushUrl && window.history && window.history.replaceState && window.location.protocol !== 'file:') {
+          const newUrl = key === 'all' ? 'archive.html' : 'archive.html?cat=' + encodeURIComponent(key);
+          window.history.replaceState(null, '', newUrl);
+        }
+      }
 
       buttons.forEach(btn => {
         btn.addEventListener('click', () => {
-          buttons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const filter = btn.getAttribute('data-filter');
-
-          items.forEach(item => {
-            if (filter === 'all' || item.getAttribute('data-cat') === filter) {
-              item.style.display = '';
-            } else {
-              item.style.display = 'none';
-            }
-          });
+          applyCategory(btn.getAttribute('data-filter'), true);
         });
       });
+
+      const params = new URLSearchParams(window.location.search);
+      const initialCat = params.get('cat') || 'all';
+      applyCategory(initialCat, false);
     })();
 
     /* 공통 하단(bottom.html) 자동 불러오기 */
@@ -446,6 +668,9 @@
     document.addEventListener('contextmenu', function (e) {
       e.preventDefault();
       showToast('저작권 보호를 위해 마우스 오른쪽 버튼 사용이 제한됩니다.');
+    });
+    document.addEventListener('dragstart', function (e) {
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
     });
   </script>
 </body>
