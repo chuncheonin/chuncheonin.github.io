@@ -75,7 +75,7 @@
 
     .cover-section { padding: 48px 6vw 56px 6vw; border-bottom: 1px solid var(--line); }
     .cover-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 460px 1fr; gap: 44px; align-items: center; }
-    .cover-visual { display: block; background-color: var(--bg-paper); box-shadow: 0 18px 40px rgba(27, 26, 24, 0.08); overflow: hidden; }
+    .cover-visual { display: block; background-color: var(--bg-paper); padding: 14px; box-shadow: 0 14px 32px rgba(27, 26, 24, 0.07); overflow: hidden; }
     .cover-visual img { width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.55s ease; }
     .cover-visual:hover img { transform: scale(1.02); }
     .cover-caption-bar { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 0.78rem; color: var(--text-muted); }
@@ -93,7 +93,7 @@
     .more-link:hover { color: var(--accent); border-color: var(--accent); }
 
     .siseon-single { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 400px 1fr; gap: 40px; align-items: center; }
-    .siseon-visual { display: block; background-color: var(--bg-paper); box-shadow: 0 14px 32px rgba(27, 26, 24, 0.08); overflow: hidden; }
+    .siseon-visual { display: block; background-color: var(--bg-paper); padding: 14px; box-shadow: 0 14px 32px rgba(27, 26, 24, 0.07); overflow: hidden; }
     .siseon-visual img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform 0.55s ease; }
     .siseon-visual:hover img { transform: scale(1.02); }
     .siseon-kicker { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
@@ -135,8 +135,9 @@
     .work-note { font-size: 0.95rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 24px; }
 
     .film-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 420px 1fr; gap: 40px; align-items: center; }
-    .video-facade { position: relative; display: block; aspect-ratio: 16 / 9; background-color: #1E1D1B; overflow: hidden; cursor: pointer; box-shadow: 0 14px 32px rgba(27, 26, 24, 0.1); }
-    .video-facade img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease, opacity 0.3s ease; }
+    .video-frame { display: block; background-color: var(--bg-paper); padding: 14px; box-shadow: 0 14px 32px rgba(27, 26, 24, 0.07); }
+    .video-facade { position: relative; display: block; aspect-ratio: 16 / 9; background-color: #1E1D1B; overflow: hidden; cursor: pointer; }
+    .video-facade img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease, opacity 0.3s ease; }
     .video-facade:hover img { transform: scale(1.02); opacity: 0.88; }
     .play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 68px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.85); background: rgba(22, 22, 22, 0.55); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; transition: all 0.25s ease; }
     .play-btn::after { content: ''; margin-left: 5px; border-style: solid; border-width: 9px 0 9px 16px; border-color: transparent transparent transparent #FFFFFF; }
@@ -158,7 +159,7 @@
     .writing-note-text { font-size: 0.94rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 24px; }
 
     .photo-strip { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 400px 1fr; gap: 40px; align-items: center; }
-    .photo-strip-link { display: block; overflow: hidden; box-shadow: 0 12px 28px rgba(27, 26, 24, 0.08); }
+    .photo-strip-link { display: block; background-color: var(--bg-paper); padding: 14px; box-shadow: 0 14px 32px rgba(27, 26, 24, 0.07); overflow: hidden; }
     .photo-strip img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform 0.55s ease; }
     .photo-strip-link:hover img { transform: scale(1.02); }
     .photo-strip-kicker { font-size: 0.78rem; color: var(--accent); font-weight: 500; margin-bottom: 10px; }
@@ -221,10 +222,6 @@
     <div class="cover-grid">
       <a href="photo-20261204.html" class="cover-visual">
         <img src="images/photo-20261204-1.jpg" alt="테스트중입니다">
-        <div class="cover-caption-bar">
-          <span>커버스토리 · 춘천의 표정</span>
-          <span>사진 기록 · 춘천IN</span>
-        </div>
       </a>
       <div>
         <p class="cover-kicker">COVER STORY · 춘천의 표정</p>
@@ -409,10 +406,12 @@
       <span class="section-desc-right">예술가의 공간과 목소리를 담은 4K 영상 기록</span>
     </div>
     <div class="film-grid">
-      <a href="film-20261201.html" class="video-facade">
-        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><defs><radialGradient id='st' cx='40%' cy='45%' r='65%'><stop offset='0%' stop-color='%23786a58'/><stop offset='60%' stop-color='%23332e27'/><stop offset='100%' stop-color='%23191714'/></radialGradient></defs><rect width='1280' height='720' fill='url(%23st)'/><circle cx='460' cy='310' r='78' fill='%23171513'/><path d='M300 660 C 300 470, 620 470, 620 660 Z' fill='%23171513'/></svg>" alt="“작은 연습실 방음벽 너머로, 오늘도 우리만의 노래를 씁니다.”">
-        <div class="play-btn"></div>
-        <span class="video-badge">4K DOCUMENTARY · 05:40</span>
+      <a href="film-20261201.html" class="video-frame">
+        <span class="video-facade">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><defs><radialGradient id='st' cx='40%' cy='45%' r='65%'><stop offset='0%' stop-color='%23786a58'/><stop offset='60%' stop-color='%23332e27'/><stop offset='100%' stop-color='%23191714'/></radialGradient></defs><rect width='1280' height='720' fill='url(%23st)'/><circle cx='460' cy='310' r='78' fill='%23171513'/><path d='M300 660 C 300 470, 620 470, 620 660 Z' fill='%23171513'/></svg>" alt="“작은 연습실 방음벽 너머로, 오늘도 우리만의 노래를 씁니다.”">
+          <span class="play-btn"></span>
+          <span class="video-badge">4K DOCUMENTARY · 05:40</span>
+        </span>
       </a>
       <div>
         <p class="film-tag">작업실 기록 #01 · 음악 · 춘천 밴드</p>
