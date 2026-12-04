@@ -304,6 +304,45 @@
       border-bottom: 1px solid var(--line);
     }
 
+    /* 페이지네이션 (1, 2, 3, 4...) */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-top: 44px;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--text-dark);
+      background-color: var(--bg-paper);
+    }
+    .page-btn.active {
+      background-color: var(--band-dark);
+      border-color: var(--band-dark);
+      color: var(--text-light);
+      font-weight: 700;
+    }
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
     .page-bottom-nav {
       margin-top: 52px;
       display: flex;
@@ -454,6 +493,8 @@
 
     <ul class="archive-grid" id="archiveList"></ul>
 
+    <nav class="pagination" id="pagination" aria-label="페이지 이동"></nav>
+
     <div class="page-bottom-nav">
       <a href="index.html" class="back-link">← 메인 화면으로 돌아가기</a>
       <span id="itemCount" style="font-size:0.84rem; color:var(--text-muted);"></span>
@@ -597,14 +638,46 @@
         ? window.CHUNCHEONIN_ARTICLES
         : FALLBACK_ARTICLES;
 
+      const ITEMS_PER_PAGE = 10;
       const listEl = document.getElementById('archiveList');
+      const paginationEl = document.getElementById('pagination');
       const countEl = document.getElementById('itemCount');
       const buttons = Array.from(document.querySelectorAll('#filterBar .filter-btn'));
       const navLinks = Array.from(document.querySelectorAll('#topNav a[data-nav]'));
 
-      function applyCategory(cat, pushUrl) {
+      let currentCat = 'all';
+      let currentPage = 1;
+
+      function renderPagination(totalItems, totalPages) {
+        if (!paginationEl) return;
+        if (totalItems === 0 || totalPages <= 1) {
+          paginationEl.innerHTML = '';
+          paginationEl.style.display = 'none';
+          return;
+        }
+        paginationEl.style.display = 'flex';
+
+        let html = `<button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} aria-label="이전 페이지">‹</button>`;
+        for (let p = 1; p <= totalPages; p++) {
+          html += `<button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" data-page="${p}">${p}</button>`;
+        }
+        html += `<button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''} aria-label="다음 페이지">›</button>`;
+        paginationEl.innerHTML = html;
+
+        paginationEl.querySelectorAll('.page-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetPage = Number(btn.getAttribute('data-page'));
+            if (!targetPage || targetPage < 1 || targetPage > totalPages || targetPage === currentPage) return;
+            applyCategory(currentCat, targetPage, true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      function applyCategory(cat, page, pushUrl) {
         const key = SECTION_META[cat] ? cat : 'all';
         const meta = SECTION_META[key];
+        currentCat = key;
 
         document.title = meta.title + ' — 춘천IN';
         document.getElementById('headerVol').textContent = meta.vol;
@@ -616,10 +689,15 @@
         navLinks.forEach(a => a.classList.toggle('is-active-nav', a.getAttribute('data-nav') === key));
 
         const filtered = (key === 'all') ? articles : (key === 'cover' ? articles.filter(item => item.isCover === true) : articles.filter(item => item.cat === key));
+        const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+        currentPage = Math.min(Math.max(1, Number(page) || 1), totalPages);
+
         if (filtered.length === 0) {
           listEl.innerHTML = '<li class="empty-msg">아직 이 코너에 등록된 글이 없습니다.</li>';
         } else {
-          listEl.innerHTML = filtered.map(item => `
+          const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+          const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+          listEl.innerHTML = pageItems.map(item => `
             <li class="archive-card" data-cat="${esc(item.cat)}">
               <a href="${esc(item.file)}" class="card-link">
                 <div class="card-thumb">${buildThumbHtml(item)}</div>
@@ -638,23 +716,35 @@
               </a>
             </li>`).join('');
         }
-        if (countEl) countEl.textContent = '총 ' + filtered.length + '편의 기록';
+
+        renderPagination(filtered.length, totalPages);
+
+        if (countEl) {
+          countEl.textContent = filtered.length > ITEMS_PER_PAGE
+            ? `총 ${filtered.length}편의 기록 (${currentPage} / ${totalPages} 페이지)`
+            : `총 ${filtered.length}편의 기록`;
+        }
 
         if (pushUrl && window.history && window.history.replaceState && window.location.protocol !== 'file:') {
-          const newUrl = key === 'all' ? 'archive.html' : 'archive.html?cat=' + encodeURIComponent(key);
+          const qs = new URLSearchParams();
+          if (key !== 'all') qs.set('cat', key);
+          if (currentPage > 1) qs.set('page', String(currentPage));
+          const qsStr = qs.toString();
+          const newUrl = qsStr ? 'archive.html?' + qsStr : 'archive.html';
           window.history.replaceState(null, '', newUrl);
         }
       }
 
       buttons.forEach(btn => {
         btn.addEventListener('click', () => {
-          applyCategory(btn.getAttribute('data-filter'), true);
+          applyCategory(btn.getAttribute('data-filter'), 1, true);
         });
       });
 
       const params = new URLSearchParams(window.location.search);
       const initialCat = params.get('cat') || 'all';
-      applyCategory(initialCat, false);
+      const initialPage = parseInt(params.get('page') || '1', 10);
+      applyCategory(initialCat, initialPage, false);
     })();
 
     /* 공통 하단(bottom.html) 자동 불러오기 */
