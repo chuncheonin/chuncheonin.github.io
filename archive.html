@@ -419,7 +419,7 @@
     </div>
     <nav aria-label="주요 지면 메뉴" id="topNav">
       <ul>
-        <li><a href="index.html">커버스토리</a></li>
+        <li><a href="archive.html?cat=cover" data-nav="cover">커버스토리</a></li>
         <li><a href="archive.html?cat=siseon" data-nav="siseon">춘천in터뷰</a></li>
         <li><a href="archive.html?cat=bangdam" data-nav="bangdam">춘천 문화 읽기</a></li>
         <li><a href="archive.html?cat=invitation" data-nav="invitation">초대장의 뒷면</a></li>
@@ -443,6 +443,7 @@
 
     <div class="filter-bar" id="filterBar">
       <button type="button" class="filter-btn active" data-filter="all">전체 보기</button>
+      <button type="button" class="filter-btn" data-filter="cover">커버스토리</button>
       <button type="button" class="filter-btn" data-filter="siseon">춘천in터뷰</button>
       <button type="button" class="filter-btn" data-filter="bangdam">춘천 문화 읽기</button>
       <button type="button" class="filter-btn" data-filter="invitation">초대장의 뒷면</button>
@@ -455,7 +456,7 @@
     <ul class="archive-grid" id="archiveList"></ul>
 
     <div class="page-bottom-nav">
-      <a href="index.html" class="back-link">← 창간호 메인 지면으로 돌아가기</a>
+      <a href="index.html" class="back-link">← 메인 화면으로 돌아가기</a>
       <span id="itemCount" style="font-size:0.84rem; color:var(--text-muted);"></span>
     </div>
   </main>
@@ -507,6 +508,12 @@
         title: '지난 지면 모아보기',
         desc: '춘천의 예술과 사람, 작업실이 차곡차곡 쌓이는 기록 보관소'
       },
+      cover: {
+        vol: 'COVER STORY · 커버스토리',
+        kicker: 'COVER STORY',
+        title: '커버스토리',
+        desc: '매호 《춘천IN》의 첫 지면을 장식한 대표 특집 기록'
+      },
       siseon: {
         vol: '01 · 춘천in터뷰',
         kicker: '01 · INTERVIEW',
@@ -552,8 +559,8 @@
     };
 
     const FALLBACK_ARTICLES = [
-      { file: 'cover-20261204.html', date: '2026. 12. 04', cat: 'siseon', catName: '춘천in터뷰', title: '흙에 구름을 담는 사람 전경아', meta: '대담·글 김선순', img: 'images/cover-20261204-1.jpg', summary: '심연의 응어리 구름처럼 사라지니' },
-      { file: 'cover-20261201.html', date: '2026. 12. 01', cat: 'siseon', catName: '춘천in터뷰', title: '“물감이 마르는 시간만큼 춘천의 계절도 깊어집니다”', meta: '대담·글 필진 ○○○', img: '', summary: '삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 작가의 작업실과 미발표 신작을 창간호 첫 지면에 펼칩니다.' },
+      { file: 'cover-20261204.html', date: '2026. 12. 04', cat: 'siseon', catName: '춘천in터뷰', title: '흙에 구름을 담는 사람 전경아', meta: '대담·글 김선순', img: 'images/cover-20261204-1.jpg', summary: '심연의 응어리 구름처럼 사라지니', isCover: true },
+      { file: 'cover-20261201.html', date: '2026. 12. 01', cat: 'siseon', catName: '춘천in터뷰', title: '“물감이 마르는 시간만큼 춘천의 계절도 깊어집니다”', meta: '대담·글 필진 ○○○', img: '', summary: '삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 작가의 작업실과 미발표 신작을 창간호 첫 지면에 펼칩니다.', isCover: true },
       { file: 'bangdam-20261201.html', date: '2026. 12. 01', cat: 'bangdam', catName: '춘천 문화 읽기', title: '“축제 예산 수백억 시대에 정작 춘천 골목의 작은 불빛은 왜 하나둘 꺼져가는가”', meta: '글 필진 ○○○', img: '', summary: '일회성 행사가 지나간 자리에 남는 것은 무엇인지, 이 동네에서 숨 쉬며 작업하는 예술가와 공간이 버틸 수 있는 조건을 짚습니다.' },
       { file: 'invitation-20261201.html', date: '2026. 12. 01', cat: 'invitation', catName: '초대장의 뒷면', title: '사진전 《물의 기억》 — 소양강 물안개 너머의 시간', meta: '전시 초대', img: '', summary: '오래된 춘천의 물길을 기억하시는 분들과 조용히 인사를 나누고 싶습니다.' },
       { file: 'gallery-20261201.html', date: '2026. 12. 01', cat: 'gallery', catName: '작품이 머무는 자리', title: '북한강의 새벽빛, 2026', meta: '서양화 · ○○○ 작가', img: '', summary: '캔버스 위에 겹겹이 쌓아 올린 한지 질감으로 의암호의 새벽 공기를 담아낸 연작입니다.' },
@@ -609,7 +616,7 @@
         buttons.forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === key));
         navLinks.forEach(a => a.classList.toggle('is-active-nav', a.getAttribute('data-nav') === key));
 
-        const filtered = (key === 'all') ? articles : articles.filter(item => item.cat === key);
+        const filtered = (key === 'all') ? articles : (key === 'cover' ? articles.filter(item => item.isCover === true) : articles.filter(item => item.cat === key));
         if (filtered.length === 0) {
           listEl.innerHTML = '<li class="empty-msg">아직 이 코너에 등록된 글이 없습니다.</li>';
         } else {
