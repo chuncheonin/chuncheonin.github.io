@@ -67,34 +67,35 @@
     .brand-vol { font-size: 0.76rem; letter-spacing: 0.1em; color: var(--text-light-muted); border-left: 1px solid rgba(243, 240, 232, 0.22); padding-left: 16px; margin-top: 4px; }
     .back-home { font-size: 0.86rem; color: var(--text-light-muted); transition: color 0.2s ease; }
     .back-home:hover { color: var(--text-light); }
-    .article-wrap { max-width: 960px; margin: 0 auto; padding: 68px 6vw 100px 6vw; }
-    .article-head { max-width: 720px; margin: 0 auto 48px auto; }
+    .article-wrap { max-width: 1320px; margin: 0 auto; padding: 64px 5vw 100px 5vw; }
+    .article-head { max-width: 820px; margin: 0 auto 48px auto; }
     .article-kicker { font-size: 0.8rem; letter-spacing: 0.16em; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
     .article-title { font-family: var(--font-serif); font-size: clamp(1.85rem, 3.4vw, 2.6rem); font-weight: 400; line-height: 1.38; letter-spacing: -0.02em; margin-bottom: 18px; }
     .article-subtitle { font-size: 1.04rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 28px; }
     .article-meta-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); font-size: 0.84rem; color: var(--text-muted); }
     .share-btn { background: none; border: 1px solid var(--line-strong); padding: 5px 14px; font-family: var(--font-sans); font-size: 0.8rem; color: var(--text-dark); cursor: pointer; transition: all 0.2s ease; }
     .share-btn:hover { background-color: var(--band-dark); color: var(--text-light); border-color: var(--band-dark); }
-    .hero-figure { margin-bottom: 56px; background-color: var(--bg-paper); box-shadow: 0 16px 36px rgba(27, 26, 24, 0.07); }
-    .hero-figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; cursor: zoom-in; }
+    .hero-figure { margin-bottom: 56px; background-color: #FFFFFF; box-shadow: 0 14px 36px rgba(27, 26, 24, 0.06); }
+    .hero-figure img { width: auto; max-width: 100%; height: auto; max-height: 85vh; margin: 0 auto; display: block; cursor: zoom-in; }
     .hero-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 13px 18px; font-size: 0.8rem; color: var(--text-muted); }
-    .article-body { max-width: 720px; margin: 0 auto; font-size: 1.03rem; line-height: 1.98; color: var(--text-dark); }
+    .article-body { max-width: 820px; margin: 0 auto; font-size: 1.04rem; line-height: 1.98; color: var(--text-dark); }
     .article-body p { margin-bottom: 26px; transition: background-color 0.25s ease; border-radius: 2px; }
     .article-body p.is-highlighted { background-image: linear-gradient(transparent 62%, rgba(140, 59, 43, 0.16) 62%); padding: 2px 4px; margin-left: -4px; margin-right: -4px; }
     .article-body h2.sub-accent { font-family: var(--font-serif); font-size: 1.48rem; font-weight: 600; color: var(--accent); line-height: 1.45; margin: 56px 0 20px 0; padding-top: 16px; position: relative; }
     .article-body h2.sub-accent::before { content: ""; position: absolute; top: 0; left: 0; width: 36px; height: 2.5px; background-color: var(--accent); }
     .article-body h2.sub-mix { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; color: var(--text-dark); line-height: 1.5; margin: 56px 0 20px 0; }
     .article-body h2 .hl { color: var(--accent); font-size: 1.6rem; font-weight: 700; }
+    .article-body .inline-hl { color: var(--accent); font-weight: 700; }
     .article-body h2.sub-q { font-family: var(--font-serif); font-size: 1.38rem; font-weight: 600; color: var(--text-dark); line-height: 1.5; margin: 54px 0 18px 0; }
     .article-body h2.sub-q span { font-size: 1.65rem; color: var(--accent); margin-right: 8px; font-weight: 700; }
     .pull-quote { background-color: var(--bg-paper); border-left: 3px solid var(--accent); padding: 28px 32px; margin: 40px 0; font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.68; color: var(--text-dark); }
-    .inline-figure { margin: 44px 0; }
-    .inline-figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; cursor: zoom-in; }
-    .inline-figure figcaption { margin-top: 10px; font-size: 0.82rem; color: var(--text-muted); }
+    .inline-figure { margin: 52px calc(50% - min(580px, 45vw)); text-align: center; }
+    .inline-figure img { width: auto; max-width: 100%; height: auto; max-height: 85vh; margin: 0 auto; display: block; cursor: zoom-in; }
+    .inline-figure figcaption { margin-top: 12px; font-size: 0.84rem; color: var(--text-muted); text-align: center; }
     .ink-reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.65s ease, transform 0.65s ease; }
     .ink-reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    .info-box { max-width: 720px; margin: 56px auto 0 auto; background-color: var(--bg-paper); padding: 32px 34px; border-left: 3px solid var(--accent); }
+    .info-box { max-width: 820px; margin: 56px auto 0 auto; background-color: var(--bg-paper); padding: 32px 34px; border-left: 3px solid var(--accent); }
     .info-box-title { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
     .info-box p { font-size: 0.92rem; color: var(--text-dark); line-height: 1.8; margin-bottom: 8px; }
     .support-drawer-wrap { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
@@ -125,7 +126,7 @@
     .darkroom-thumb { width: 68px; height: 46px; object-fit: cover; opacity: 0.45; cursor: pointer; border: 2px solid transparent; transition: all 0.2s ease; }
     .darkroom-thumb.active { opacity: 1; border-color: var(--accent); }
 
-    .article-footer-nav { max-width: 720px; margin: 48px auto 0 auto; padding-top: 28px; border-top: 1px solid var(--line-strong); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .article-footer-nav { max-width: 820px; margin: 48px auto 0 auto; padding-top: 28px; border-top: 1px solid var(--line-strong); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
     .nav-btn { font-size: 0.88rem; color: var(--text-dark); border-bottom: 1px solid var(--text-dark); padding-bottom: 3px; }
     .nav-btn:hover { color: var(--accent); border-color: var(--accent); }
     footer { background-color: var(--band-dark); color: var(--text-light-muted); padding: 68px 6vw 48px 6vw; border-top: 3px solid var(--accent); }
@@ -157,7 +158,7 @@
       </div>
       <p class="brand-tagline">춘천의 예술과 사람을 기록하는 웹진</p>
     </div>
-    <a href="index.html" class="back-home">← 창간호 메인으로</a>
+    <a href="index.html" class="back-home">← 메인으로</a>
   </header>
 
   <main class="article-wrap">
@@ -219,7 +220,7 @@
     </aside>
 
     <div class="article-footer-nav">
-      <a href="index.html" class="nav-btn">← 창간호 메인 지면으로 돌아가기</a>
+      <a href="index.html" class="nav-btn">← 메인 화면으로 돌아가기</a>
       <a href="archive.html" class="nav-btn">지난 지면 목록 →</a>
     </div>
   </main>
@@ -365,12 +366,15 @@
         .catch(() => {});
     })();
     document.addEventListener('contextmenu', function (e) {
-      e.preventDefault();
-      showToast('저작권 보호를 위해 마우스 오른쪽 버튼 사용이 제한됩니다.');
+      if (e.target && e.target.tagName === 'IMG') {
+        e.preventDefault();
+        showToast('저작권 보호를 위해 사진의 우클릭 저장이 제한됩니다.');
+      }
     });
     document.addEventListener('dragstart', function (e) {
       if (e.target && e.target.tagName === 'IMG') e.preventDefault();
     });
   </script>
+  <script id="chuncheonin-source" type="application/json">{"category":"cover|INTERVIEW · 춘천in터뷰|siseon|춘천in터뷰","filename":"cover-20261204.html","volText":"Vol.01 · 창간호","metaText":"대담·글 김선순  |  사진 김선순  |  2026. 12","title":"흙에 구름을 담는 사람 전경아","subtitle":"심연의 응어리 구름처럼 사라지니,","heroImg":"cover-20261204-1.jpg","heroCap":"전경아 작업 모습","youtubeUrl":"","bodyText":"> 강조할 핵심 인용문을 입력하세요.\n평소 구름은 힘들 때나 지칠 때\n바라보는 것만으로 편안함과 위로를 주는 고마운 존재다.\n매번 다른 모습으로 어제와 오늘의 나와 함께였다.\n구름이 흘러가며 흔적없이 사라지듯\n나의 기억 또한 시간의 흐름 속에서 점점 희미해져 간다.\n나의 작업 속 구름은 단순한 풍경의 배경이 아니라\n이렇듯 흘러간 나의 기억의 단상이다.\n\n-전경아 작가 노트 중에서\n\n전경아 작가는 사암리의 작은 작업실에서 하루하루의 일상과 자연이 녹아드는 삶의 과정을 흙과 그림으로 표현하며 살고 있다.\n잘 가꾸지 못해 여름이면 풀숲이 된다는 작가의 집 정원으로 들어서는데 고양이 한 마리가 따라 들어와 야옹야옹하며 자꾸 몸을 부빈다. 아는 애냐고 물었더니 “우리집 앤데….” 해서 한참을 웃었다. \n볕이 잘 드는 앞마당엔 다른 고양이 한 마리가 파라솔 의자 아래서 쉬고 있고 저쪽에서 또 다른 고양이가 나타나 주인을 반긴다. \n아름다운 전원에서 고양이 세 마리와 함께 살며 도자기를 굽는 아티스트. 왠지 그럴싸한 예술가의 삶을 떠올리게 하지만 예술이라는 게 다 그렇듯 모든 게 평화롭지만은 않을 터.\n작가의 작품이 여기저기 전시되어 있는, 집 앞마당 작업실 공간에서 인터뷰를 시작했다.\n\n대학에서 패션디자인을 전공한 걸로 아는데 어떻게 도자기를 하게 되었는지.\n아동미술학원을 운영하면서 아이들에게 도자기 수업을 해주기 위해 먼저 배웠다. 그게 계기가 되어 여태 이러고 있다.(웃음).\n\nQ. 인터뷰 질문을 입력하세요\n\n도자기의 어떤 매력에 빠졌는가.\n도자기 작업은 행복해지기 위한 일종이 놀이이자 행위다. 가소성을 가진 흙은 손으로 주물러 의도가 담긴 형태감을 만들 수 있다. 서서히 무에서 유가 되는 과정, 형태가 점점 드러날 때 희열을 느낀다. 가마 안에서 1250도의 뜨거운 열기를 견디고 나온 의도치 않은(?) 결과물에서 느껴지는 당혹감에도. 나중에 시간이 지나면 그 또한 매력적으로 보여져 미치는 거다.\n\n[사진: cover-20261204-2.jpg | 사진맞게 들어갔나]","infoTitle":"지면 안내 · 작가 및 필진 직접 응원","infoLine1":"","infoLine2":"","accountInfo":"농협 111-1110-11939","kakaoPayUrl":"","artInvStart":"","artInvEnd":"","artFilmBadge":"","alsoSetCover":true}</script>
 </body>
 </html>
