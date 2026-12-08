@@ -468,12 +468,12 @@
       <ul>
         <li><a href="archive.html?cat=cover" data-nav="cover">커버스토리</a></li>
         <li><a href="archive.html?cat=siseon" data-nav="siseon">춘천in터뷰</a></li>
-        <li><a href="archive.html?cat=bangdam" data-nav="bangdam">춘천 문화 읽기</a></li>
+        <li><a href="archive.html?cat=bangdam" data-nav="bangdam">춘천 뒷담화</a></li>
+        <li><a href="archive.html?cat=moments" data-nav="moments">춘천 리와인드</a></li>
         <li><a href="archive.html?cat=invitation" data-nav="invitation">초대장의 뒷면</a></li>
         <li><a href="archive.html?cat=gallery" data-nav="gallery">작품이 머무는 자리</a></li>
         <li><a href="archive.html?cat=studio" data-nav="studio">작업실의 불빛</a></li>
         <li><a href="archive.html?cat=writing" data-nav="writing">시와 문장들</a></li>
-        <li><a href="archive.html?cat=moments" data-nav="moments">춘천의 표정</a></li>
         <li><a href="archive.html" data-nav="all">지난 지면</a></li>
       </ul>
     </nav>
@@ -492,12 +492,12 @@
       <button type="button" class="filter-btn active" data-filter="all">전체 보기</button>
       <button type="button" class="filter-btn" data-filter="cover">커버스토리</button>
       <button type="button" class="filter-btn" data-filter="siseon">춘천in터뷰</button>
-      <button type="button" class="filter-btn" data-filter="bangdam">춘천 문화 읽기</button>
+      <button type="button" class="filter-btn" data-filter="bangdam">춘천 뒷담화</button>
+      <button type="button" class="filter-btn" data-filter="moments">춘천 리와인드</button>
       <button type="button" class="filter-btn" data-filter="invitation">초대장의 뒷면</button>
       <button type="button" class="filter-btn" data-filter="gallery">작품이 머무는 자리</button>
       <button type="button" class="filter-btn" data-filter="studio">작업실의 불빛</button>
       <button type="button" class="filter-btn" data-filter="writing">시와 문장들</button>
-      <button type="button" class="filter-btn" data-filter="moments">춘천의 표정</button>
     </div>
 
     <ul class="archive-grid" id="archiveList"></ul>
@@ -570,52 +570,52 @@
         desc: '자기 자리를 지켜온 춘천 예술가와 사람들의 깊이 있는 대담'
       },
       bangdam: {
-        vol: '02 · 춘천 문화 읽기',
-        kicker: '02 · COLUMN',
-        title: '춘천 문화 읽기',
-        desc: '칼럼과 문화비평, 춘천 문화 현장의 깊은 관찰과 기록'
+        vol: '02 · 춘천 뒷담화',
+        kicker: '02 · TALK',
+        title: '춘천 뒷담화',
+        desc: '선술집 술자리 야사처럼 풀어내는 춘천 문화 현장의 솔직한 뒷이야기'
+      },
+      moments: {
+        vol: '03 · 춘천 리와인드',
+        kicker: '03 · REWIND',
+        title: '춘천 리와인드',
+        desc: '사라진 옛 춘천의 풍경과 오늘의 시간을 나란히 비추는 아카이브 화보'
       },
       invitation: {
-        vol: '03 · 초대장의 뒷면',
-        kicker: '03 · INVITATION',
+        vol: '04 · 초대장의 뒷면',
+        kicker: '04 · INVITATION',
         title: '초대장의 뒷면',
         desc: '팸플릿 너머, 창작자가 건네는 사적인 초대 편지'
       },
       gallery: {
-        vol: '04 · 작품이 머무는 자리',
-        kicker: '04 · GALLERY',
+        vol: '05 · 작품이 머무는 자리',
+        kicker: '05 · GALLERY',
         title: '작품이 머무는 자리',
         desc: '춘천 예술가들의 지면 전시관'
       },
       studio: {
-        vol: '05 · 작업실의 불빛',
-        kicker: '05 · STUDIO FILM',
+        vol: '06 · 작업실의 불빛',
+        kicker: '06 · STUDIO',
         title: '작업실의 불빛',
-        desc: '예술가의 공간과 목소리를 담은 4K 영상 기록'
+        desc: '작가의 책상과 오래 손때 묻은 도구, 창작 공간의 기록'
       },
       writing: {
-        vol: '06 · 시와 문장들',
-        kicker: '06 · POETRY & ESSAY',
+        vol: '07 · 시와 문장들',
+        kicker: '07 · POETRY & ESSAY',
         title: '시와 문장들',
         desc: '춘천의 시인과 필진이 건네는 한 편의 문학'
-      },
-      moments: {
-        vol: '07 · 춘천의 표정',
-        kicker: '07 · PHOTO ESSAY',
-        title: '춘천의 표정',
-        desc: '예술이 숨 쉬는 현장과 사람들의 순간'
       }
     };
 
     const FALLBACK_ARTICLES = [
       { file: 'cover-20261204.html', date: '2026. 12. 04', cat: 'siseon', catName: '춘천in터뷰', title: '흙에 구름을 담는 사람 전경아', meta: '대담·글 김선순', img: 'images/cover-20261204-1.jpg', summary: '심연의 응어리 구름처럼 사라지니', isCover: true },
       { file: 'cover-20261201.html', date: '2026. 12. 01', cat: 'siseon', catName: '춘천in터뷰', title: '“물감이 마르는 시간만큼 춘천의 계절도 깊어집니다”', meta: '대담·글 필진 ○○○', img: '', summary: '삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 작가의 작업실과 미발표 신작을 창간호 첫 지면에 펼칩니다.', isCover: true },
-      { file: 'bangdam-20261201.html', date: '2026. 12. 01', cat: 'bangdam', catName: '춘천 문화 읽기', title: '“축제 예산 수백억 시대에 정작 춘천 골목의 작은 불빛은 왜 하나둘 꺼져가는가”', meta: '글 필진 ○○○', img: '', summary: '일회성 행사가 지나간 자리에 남는 것은 무엇인지, 이 동네에서 숨 쉬며 작업하는 예술가와 공간이 버틸 수 있는 조건을 짚습니다.' },
+      { file: 'bangdam-20261201.html', date: '2026. 12. 01', cat: 'bangdam', catName: '춘천 뒷담화', title: '“축제 예산 수백억 시대에 정작 춘천 골목의 작은 불빛은 왜 하나둘 꺼져가는가”', meta: '글 필진 ○○○', img: '', summary: '일회성 행사가 지나간 자리에 남는 것은 무엇인지, 이 동네에서 숨 쉬며 작업하는 예술가와 공간이 버틸 수 있는 조건을 짚습니다.' },
       { file: 'invitation-20261201.html', date: '2026. 12. 01', cat: 'invitation', catName: '초대장의 뒷면', title: '사진전 《물의 기억》 — 소양강 물안개 너머의 시간', meta: '전시 초대', img: '', summary: '오래된 춘천의 물길을 기억하시는 분들과 조용히 인사를 나누고 싶습니다.' },
       { file: 'gallery-20261201.html', date: '2026. 12. 01', cat: 'gallery', catName: '작품이 머무는 자리', title: '북한강의 새벽빛, 2026', meta: '서양화 · ○○○ 작가', img: '', summary: '캔버스 위에 겹겹이 쌓아 올린 한지 질감으로 의암호의 새벽 공기를 담아낸 연작입니다.' },
       { file: 'film-20261201.html', date: '2026. 12. 01', cat: 'studio', catName: '작업실의 불빛', title: '“작은 연습실 방음벽 너머로, 오늘도 우리만의 노래를 씁니다.”', meta: '4K 영상 기록', img: '', summary: '지역에서 자기 음악을 만들고 무대를 지켜가는 춘천 음악가들의 연습실을 4K 화면으로 전합니다.' },
       { file: 'essay-20261201.html', date: '2026. 12. 01', cat: 'writing', catName: '시와 문장들', title: '소양강 아침 안개', meta: '시 · ○○○ 시인', img: '', summary: '새벽 강변을 걸으며 건져 올린 춘천의 문장과 짧은 시작 노트를 함께 전합니다.' },
-      { file: 'photo-20261201.html', date: '2026. 12. 01', cat: 'moments', catName: '춘천의 표정', title: '공연이 시작되기 십 분 전, 조용히 숨을 고르는 시간', meta: '포토 에세이', img: '', summary: '글로는 다 담기지 않는 예술가들의 표정, 물감 묻은 앞치마, 악기를 고르는 손끝을 사진으로 엮었습니다.' }
+      { file: 'photo-20261201.html', date: '2026. 12. 01', cat: 'moments', catName: '춘천 리와인드', title: '공연이 시작되기 십 분 전, 조용히 숨을 고르는 시간', meta: '포토 에세이', img: '', summary: '글로는 다 담기지 않는 예술가들의 표정, 물감 묻은 앞치마, 악기를 고르는 손끝을 사진으로 엮었습니다.' }
     ];
 
     function esc(str) {
