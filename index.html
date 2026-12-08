@@ -717,7 +717,7 @@
   <div id="toast" class="toast" role="status"></div>
 
   <!-- 통합 편집기에서 저장한 기사 목록(articles.js) 자동 연동 -->
-  <script src="articles.js"></script>
+  <script>document.write('<script src="articles.js?v=' + Date.now() + '"><\/script>');</script>
   <script>
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -761,9 +761,21 @@
     ];
 
     (function () {
-      const list = (Array.isArray(window.CHUNCHEONIN_ARTICLES) && window.CHUNCHEONIN_ARTICLES.length > 0)
+      const CAT_NAME_MAP = {
+        siseon: '춘천in터뷰',
+        bangdam: '춘천 뒷담화',
+        moments: '춘천 리와인드',
+        invitation: '초대장의 뒷면',
+        gallery: '작품이 머무는 자리',
+        studio: '작업실의 불빛',
+        writing: '시와 문장들'
+      };
+      const rawList = (Array.isArray(window.CHUNCHEONIN_ARTICLES) && window.CHUNCHEONIN_ARTICLES.length > 0)
         ? window.CHUNCHEONIN_ARTICLES
         : FALLBACK_ARTICLES;
+      const list = rawList.map(item => Object.assign({}, item, {
+        catName: CAT_NAME_MAP[item.cat] || item.catName
+      }));
 
       const heroEl = document.getElementById('heroCover');
       const feedTopEl = document.getElementById('latestFeedTop');

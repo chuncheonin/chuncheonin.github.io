@@ -539,7 +539,7 @@
   <div id="toast" class="toast" role="status"></div>
 
   <!-- 에디터에서 저장한 기사 목록 데이터(articles.js) 자동 로드 -->
-  <script src="articles.js"></script>
+  <script>document.write('<script src="articles.js?v=' + Date.now() + '"><\/script>');</script>
   <script>
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -643,9 +643,21 @@
     }
 
     (function () {
-      const articles = (Array.isArray(window.CHUNCHEONIN_ARTICLES) && window.CHUNCHEONIN_ARTICLES.length > 0)
+      const CAT_NAME_MAP = {
+        siseon: '춘천in터뷰',
+        bangdam: '춘천 뒷담화',
+        moments: '춘천 리와인드',
+        invitation: '초대장의 뒷면',
+        gallery: '작품이 머무는 자리',
+        studio: '작업실의 불빛',
+        writing: '시와 문장들'
+      };
+      const rawArticles = (Array.isArray(window.CHUNCHEONIN_ARTICLES) && window.CHUNCHEONIN_ARTICLES.length > 0)
         ? window.CHUNCHEONIN_ARTICLES
         : FALLBACK_ARTICLES;
+      const articles = rawArticles.map(item => Object.assign({}, item, {
+        catName: CAT_NAME_MAP[item.cat] || item.catName
+      }));
 
       const ITEMS_PER_PAGE = 10;
       const listEl = document.getElementById('archiveList');
