@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TR3CTJML"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
   <title>흙에 구름을 담는 사람 전경아 — 춘천IN</title>
   <meta name="description" content="심연의 응어리 구름처럼 사라지니,">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161616'/%3E%3Cpolygon points='17,12 22,17 17,22 12,17' fill='%23FFFFFF'/%3E%3Cpolygon points='13,27 21,24 21,52 13,52' fill='%238C3B2B'/%3E%3Cpath d='M28 52V20h7l12 20V20h7v32h-7L35 32v20h-7z' fill='%23F3F0E8'/%3E%3C/svg%3E">
@@ -44,57 +52,90 @@
     a { color: inherit; text-decoration: none; }
     img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
     header {
-      background-color: var(--band-dark);
-      color: var(--text-light);
-      padding: 20px 6vw;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #111111;
+      color: #FFFFFF;
+      padding: 16px 5vw;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 24px;
+      flex-wrap: wrap;
+      gap: 12px 24px;
       border-bottom: 3px solid var(--accent);
     }
-    .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-    .brand-top { display: flex; align-items: center; gap: 16px; }
-    .brand-tagline { font-size: 0.78rem; letter-spacing: 0.04em; color: var(--text-light-muted); line-height: 1.3; }
+    .brand { display: flex; align-items: baseline; gap: 14px; flex-shrink: 0; }
     .logo-lockup {
       display: inline-flex; align-items: baseline; font-family: var(--font-sans);
-      font-weight: 900; font-size: 2.05rem; line-height: 1; letter-spacing: -0.03em;
-      color: var(--text-light); user-select: none;
+      font-weight: 900; font-size: 1.9rem; line-height: 1; letter-spacing: -0.04em;
+      color: #FFFFFF; user-select: none;
     }
     .logo-i-wrap { position: relative; display: inline-block; width: 0.34em; height: 0.76em; margin: 0 0.055em; }
     .logo-diamond { position: absolute; top: -0.27em; left: 50%; width: 0.23em; height: 0.23em; background-color: #FFFFFF; transform: translateX(-50%) rotate(45deg); }
     .logo-stem { display: block; width: 100%; height: 100%; background-color: var(--accent); clip-path: polygon(0 14%, 100% 0%, 100% 100%, 0% 100%); }
-    .brand-vol { font-size: 0.76rem; letter-spacing: 0.1em; color: var(--text-light-muted); border-left: 1px solid rgba(243, 240, 232, 0.22); padding-left: 16px; margin-top: 4px; }
-    .back-home { font-size: 0.86rem; color: var(--text-light-muted); transition: color 0.2s ease; }
-    .back-home:hover { color: var(--text-light); }
-    .article-wrap { max-width: 960px; margin: 0 auto; padding: 68px 6vw 100px 6vw; }
-    .article-head { max-width: 720px; margin: 0 auto 48px auto; }
-    .article-kicker { font-size: 0.8rem; letter-spacing: 0.16em; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
-    .article-title { font-family: var(--font-serif); font-size: clamp(1.85rem, 3.4vw, 2.6rem); font-weight: 400; line-height: 1.38; letter-spacing: -0.02em; margin-bottom: 18px; }
-    .article-subtitle { font-size: 1.04rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 28px; }
-    .article-meta-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); font-size: 0.84rem; color: var(--text-muted); }
-    .share-btn { background: none; border: 1px solid var(--line-strong); padding: 5px 14px; font-family: var(--font-sans); font-size: 0.8rem; color: var(--text-dark); cursor: pointer; transition: all 0.2s ease; }
+    .brand-sub { font-size: 0.76rem; letter-spacing: 0.06em; color: #9A9A9A; border-left: 1px solid rgba(255, 255, 255, 0.22); padding-left: 14px; }
+    nav ul { display: flex; list-style: none; gap: 8px 18px; font-size: 0.84rem; font-weight: 500; flex-wrap: wrap; justify-content: flex-end; }
+    nav a { color: #B8B8B8; transition: color 0.2s ease; }
+    nav a:hover, nav a.is-active-nav { color: #FFFFFF; font-weight: 700; }
+    .article-wrap { max-width: 1320px; margin: 0 auto; padding: 64px 5vw 100px 5vw; }
+    .article-head { max-width: 1040px; margin: 0 auto 48px auto; }
+    .article-kicker { font-size: 0.84rem; letter-spacing: 0.16em; color: var(--accent); font-weight: 600; margin-bottom: 16px; }
+    .article-title { font-family: var(--font-serif); font-size: clamp(2.1rem, 3.8vw, 3rem); font-weight: 400; line-height: 1.36; letter-spacing: -0.02em; margin-bottom: 20px; }
+    .article-subtitle { font-size: 1.12rem; color: var(--text-muted); line-height: 1.78; margin-bottom: 30px; }
+    .article-meta-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 18px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); font-size: 0.88rem; color: var(--text-muted); }
+    .share-btn { background: none; border: 1px solid var(--line-strong); padding: 6px 15px; font-family: var(--font-sans); font-size: 0.82rem; color: var(--text-dark); cursor: pointer; transition: all 0.2s ease; }
     .share-btn:hover { background-color: var(--band-dark); color: var(--text-light); border-color: var(--band-dark); }
-    .hero-figure { margin-bottom: 56px; background-color: var(--bg-paper); box-shadow: 0 16px 36px rgba(27, 26, 24, 0.07); }
-    .hero-figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; cursor: zoom-in; }
-    .hero-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 13px 18px; font-size: 0.8rem; color: var(--text-muted); }
-    .article-body { max-width: 720px; margin: 0 auto; font-size: 1.03rem; line-height: 1.98; color: var(--text-dark); }
-    .article-body p { margin-bottom: 26px; transition: background-color 0.25s ease; border-radius: 2px; }
+    .hero-figure { margin-bottom: 60px; background-color: transparent; text-align: center; }
+    .hero-figure img { width: auto; max-width: 100%; height: auto; max-height: 85vh; margin: 0 auto; display: block; cursor: zoom-in; }
+    .hero-caption { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); text-align: center; }
+    .article-body { max-width: 1040px; margin: 0 auto; font-size: 1.1rem; line-height: 1.98; color: var(--text-dark); }
+    .article-body p { margin-bottom: 28px; transition: background-color 0.25s ease; border-radius: 2px; }
     .article-body p.is-highlighted { background-image: linear-gradient(transparent 62%, rgba(140, 59, 43, 0.16) 62%); padding: 2px 4px; margin-left: -4px; margin-right: -4px; }
-    .article-body h2.sub-accent { font-family: var(--font-serif); font-size: 1.48rem; font-weight: 600; color: var(--accent); line-height: 1.45; margin: 56px 0 20px 0; padding-top: 16px; position: relative; }
-    .article-body h2.sub-accent::before { content: ""; position: absolute; top: 0; left: 0; width: 36px; height: 2.5px; background-color: var(--accent); }
-    .article-body h2.sub-mix { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; color: var(--text-dark); line-height: 1.5; margin: 56px 0 20px 0; }
-    .article-body h2 .hl { color: var(--accent); font-size: 1.6rem; font-weight: 700; }
-    .article-body h2.sub-q { font-family: var(--font-serif); font-size: 1.38rem; font-weight: 600; color: var(--text-dark); line-height: 1.5; margin: 54px 0 18px 0; }
-    .article-body h2.sub-q span { font-size: 1.65rem; color: var(--accent); margin-right: 8px; font-weight: 700; }
-    .pull-quote { background-color: var(--bg-paper); border-left: 3px solid var(--accent); padding: 28px 32px; margin: 40px 0; font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.68; color: var(--text-dark); }
-    .inline-figure { margin: 44px 0; }
-    .inline-figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; cursor: zoom-in; }
-    .inline-figure figcaption { margin-top: 10px; font-size: 0.82rem; color: var(--text-muted); }
+    .article-body h2.sub-accent { font-family: var(--font-serif); font-size: 1.62rem; font-weight: 600; color: var(--accent); line-height: 1.45; margin: 60px 0 22px 0; padding-top: 16px; position: relative; }
+    .article-body h2.sub-accent::before { content: ""; position: absolute; top: 0; left: 0; width: 40px; height: 2.5px; background-color: var(--accent); }
+    .article-body h2.sub-mix { font-family: var(--font-serif); font-size: 1.54rem; font-weight: 600; color: var(--text-dark); line-height: 1.5; margin: 60px 0 22px 0; }
+    .article-body h2 .hl { color: var(--accent); font-size: 1.75rem; font-weight: 700; }
+    .article-body .inline-hl { color: var(--accent); font-weight: 700; }
+    .article-body h2.sub-q { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; color: var(--text-dark); line-height: 1.5; margin: 58px 0 20px 0; }
+    .article-body h2.sub-q span { font-size: 1.78rem; color: var(--accent); margin-right: 8px; font-weight: 700; }
+    .pull-quote { background-color: var(--bg-paper); border-left: 3px solid var(--accent); padding: 30px 36px; margin: 44px 0; font-family: var(--font-serif); font-size: 1.32rem; line-height: 1.72; color: var(--text-dark); }
+    .inline-figure { margin: 56px calc(50% - min(580px, 45vw)); text-align: center; }
+    .inline-figure img { width: auto; max-width: 100%; height: auto; max-height: 85vh; margin: 0 auto; display: block; cursor: zoom-in; }
+    .inline-figure figcaption { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); text-align: center; }
+    .ba-slider-wrap { margin: 56px calc(50% - min(540px, 45vw)); }
+    .ba-slider { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: ew-resize; background-color: #161616; box-shadow: 0 12px 32px rgba(27, 26, 24, 0.14); }
+    .ba-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba-before-wrap { position: absolute; inset: 0; clip-path: inset(0 50% 0 0); will-change: clip-path; }
+    .ba-label { position: absolute; top: 16px; padding: 6px 14px; background: rgba(22, 22, 22, 0.72); backdrop-filter: blur(4px); color: #F3F0E8; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; border: 1px solid rgba(243, 240, 232, 0.22); pointer-events: none; z-index: 2; }
+    .ba-label.before { left: 16px; }
+    .ba-label.after { right: 16px; }
+    .ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #FFFFFF; box-shadow: 0 0 10px rgba(0, 0, 0, 0.6); transform: translateX(-50%); pointer-events: none; z-index: 3; will-change: left; }
+    .ba-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(22, 22, 22, 0.86); border: 2px solid #FFFFFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); transition: transform 0.15s ease, background-color 0.15s ease; }
+    .ba-slider.dragging .ba-knob { transform: translate(-50%, -50%) scale(1.1); background: var(--accent); color: #FFFFFF; }
+    .ba-caption { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); text-align: center; }
+    .inline-video { margin: 52px auto; max-width: 880px; }
+    .inline-video .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #161616; box-shadow: 0 12px 32px rgba(27, 26, 24, 0.14); }
+    .inline-video .video-frame.is-vertical { max-width: 400px; aspect-ratio: 9 / 16; margin: 0 auto; }
+    .inline-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .inline-video figcaption { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); text-align: center; }
     .ink-reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.65s ease, transform 0.65s ease; }
     .ink-reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    .info-box { max-width: 720px; margin: 56px auto 0 auto; background-color: var(--bg-paper); padding: 32px 34px; border-left: 3px solid var(--accent); }
+    .subscribe-cta-box { max-width: 1040px; margin: 44px auto 0 auto; background-color: var(--bg-paper); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .subscribe-cta-text h3 { font-family: var(--font-serif); font-size: 1.18rem; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+    .subscribe-cta-text p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+    .subscribe-cta-btn { display: inline-block; background-color: var(--accent); color: #FFFFFF; padding: 12px 22px; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.03em; transition: background-color 0.2s ease; flex-shrink: 0; }
+    .subscribe-cta-btn:hover { background-color: var(--band-dark); }
+    .mobile-sub-float { display: none; }
+    @media (max-width: 768px) {
+      .subscribe-cta-box { padding: 22px 20px; }
+      .mobile-sub-float { position: fixed; right: 16px; bottom: 18px; z-index: 1500; display: inline-flex; align-items: center; gap: 8px; background-color: var(--band-dark); color: var(--text-light); border: 1px solid var(--accent); border-left: 4px solid var(--accent); padding: 10px 14px; font-size: 0.82rem; font-weight: 700; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); opacity: 0; pointer-events: none; transform: translateY(14px); transition: opacity 0.28s ease, transform 0.28s ease; }
+      .mobile-sub-float.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      .mobile-sub-float a { color: #FFFFFF; }
+      .mobile-sub-close { background: none; border: none; color: var(--text-light-muted); font-size: 1rem; line-height: 1; cursor: pointer; padding-left: 4px; }
+    }
+    .info-box { max-width: 1040px; margin: 56px auto 0 auto; background-color: var(--bg-paper); padding: 32px 34px; border-left: 3px solid var(--accent); }
     .info-box-title { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
     .info-box p { font-size: 0.92rem; color: var(--text-dark); line-height: 1.8; margin-bottom: 8px; }
     .support-drawer-wrap { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
@@ -125,7 +166,7 @@
     .darkroom-thumb { width: 68px; height: 46px; object-fit: cover; opacity: 0.45; cursor: pointer; border: 2px solid transparent; transition: all 0.2s ease; }
     .darkroom-thumb.active { opacity: 1; border-color: var(--accent); }
 
-    .article-footer-nav { max-width: 720px; margin: 48px auto 0 auto; padding-top: 28px; border-top: 1px solid var(--line-strong); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .article-footer-nav { max-width: 1040px; margin: 48px auto 0 auto; padding-top: 28px; border-top: 1px solid var(--line-strong); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
     .nav-btn { font-size: 0.88rem; color: var(--text-dark); border-bottom: 1px solid var(--text-dark); padding-bottom: 3px; }
     .nav-btn:hover { color: var(--accent); border-color: var(--accent); }
     footer { background-color: var(--band-dark); color: var(--text-light-muted); padding: 68px 6vw 48px 6vw; border-top: 3px solid var(--accent); }
@@ -139,25 +180,43 @@
     .footer-bottom { padding-top: 16px; display: flex; justify-content: space-between; font-size: 0.78rem; letter-spacing: 0.04em; flex-wrap: wrap; gap: 10px; }
     .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background-color: var(--band-dark); color: var(--text-light); padding: 12px 24px; font-size: 0.86rem; border-left: 3px solid var(--accent); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 2500; }
     .toast.show { opacity: 1; }
+    @media (max-width: 1180px) {
+      header { padding: 16px 5vw; }
+      nav { width: 100%; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+      nav ul { justify-content: flex-start; gap: 8px 14px; font-size: 0.82rem; }
+    }
     @media (max-width: 768px) {
       .article-wrap { padding: 44px 6vw 76px 6vw; }
+      .article-body { font-size: 1.04rem; }
       .pull-quote, .info-box { padding: 22px 20px; }
       .footer-info { text-align: left; }
+      .brand { gap: 10px; flex-wrap: wrap; }
+      .logo-lockup { font-size: 1.65rem; }
+      .brand-sub { font-size: 0.72rem; padding-left: 10px; letter-spacing: 0.02em; }
     }
   </style>
 </head>
 <body id="top">
   <header>
     <div class="brand">
-      <div class="brand-top">
-        <a href="index.html" class="logo-lockup" aria-label="춘천IN">
-          <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
-        </a>
-        <span class="brand-vol">Vol.01 · 창간호</span>
-      </div>
-      <p class="brand-tagline">춘천의 예술과 사람을 기록하는 웹진</p>
+      <a href="index.html" class="logo-lockup" aria-label="춘천IN">
+        <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
+      </a>
+      <span class="brand-sub">춘천의 예술과 사람을 기록하는 웹진</span>
     </div>
-    <a href="index.html" class="back-home">← 창간호 메인으로</a>
+    <nav aria-label="주요 지면 메뉴">
+      <ul>
+        <li><a href="archive.html?cat=cover">커버스토리</a></li>
+        <li><a href="archive.html?cat=siseon" class="is-active-nav">춘천in터뷰</a></li>
+        <li><a href="archive.html?cat=bangdam">춘천 뒷담화</a></li>
+        <li><a href="archive.html?cat=moments">춘천 리와인드</a></li>
+        <li><a href="archive.html?cat=invitation">초대장의 뒷면</a></li>
+        <li><a href="archive.html?cat=gallery">작품이 머무는 자리</a></li>
+        <li><a href="archive.html?cat=studio">작업실의 불빛</a></li>
+        <li><a href="archive.html?cat=writing">시와 문장들</a></li>
+        <li><a href="archive.html">지난 지면</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main class="article-wrap">
@@ -173,7 +232,7 @@
 
     <figure class="hero-figure">
       <img src="images/cover-20261204-1.jpg" alt="전경아 작업 모습" class="darkroom-trigger" data-caption="전경아 작업 모습">
-      <figcaption class="hero-caption"><span>전경아 작업 모습</span><span>사진 클릭 시 크게 보기 · 무단 전재 금지</span></figcaption>
+      <figcaption class="hero-caption">전경아 작업 모습</figcaption>
     </figure>
 
     <article class="article-body">
@@ -194,6 +253,14 @@
         <figcaption>사진맞게 들어갔나</figcaption>
       </figure>
     </article>
+
+    <aside class="subscribe-cta-box" aria-label="뉴스레터 구독 안내">
+      <div class="subscribe-cta-text">
+        <h3>춘천의 골목과 예술가의 기록을 이메일로 받아보세요</h3>
+        <p>새 지면이 열릴 때마다 〈춘천in터뷰〉와 〈이번 주 춘천 문화 캘린더〉를 무료 뉴스레터로 전해드립니다.</p>
+      </div>
+      <a href="https://page.stibee.com/subscriptions/534992" target="_blank" rel="noopener" class="subscribe-cta-btn">《춘천IN》 무료 뉴스레터 구독하기 ↗</a>
+    </aside>
 
     <aside class="info-box">
       <p class="info-box-title">지면 안내 · 작가 및 필진 직접 응원</p>
@@ -219,8 +286,11 @@
     </aside>
 
     <div class="article-footer-nav">
-      <a href="index.html" class="nav-btn">← 창간호 메인 지면으로 돌아가기</a>
-      <a href="archive.html" class="nav-btn">지난 지면 목록 →</a>
+      <a href="index.html" class="nav-btn">← 메인 화면으로 돌아가기</a>
+      <div style="display:flex; gap:20px; flex-wrap:wrap;">
+        <a href="archive.html?cat=siseon" class="nav-btn">춘천in터뷰 다른 글 보기 →</a>
+        <a href="archive.html" class="nav-btn">지난 지면 전체 →</a>
+      </div>
     </div>
   </main>
 
@@ -243,6 +313,9 @@
         <p>
           《춘천IN》은 춘천 지역 예술인의 작품과 작업실, 문학을 기록합니다. 각 지면 하단에 안내된 작가·필자의 계좌를 통해 창작과 집필을 직접 응원하실 수 있습니다.
         </p>
+        <div style="margin-top: 18px;">
+          <a href="https://page.stibee.com/subscriptions/534992" target="_blank" rel="noopener" style="display: inline-block; background-color: #8C3B2B; color: #FFFFFF; padding: 10px 20px; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.03em; border: 1px solid #8C3B2B; text-decoration: none;">《춘천IN》 뉴스레터 구독하기 ↗</a>
+        </div>
       </div>
       <div class="footer-info">
         <div class="logo-lockup footer-logo" aria-label="춘천IN">
@@ -261,6 +334,11 @@
       <span>춘천 예술인 아카이브 웹진</span>
     </div>
   </footer>
+
+  <div class="mobile-sub-float" id="mobileSubFloat" role="region" aria-label="모바일 뉴스레터 구독">
+    <a href="https://page.stibee.com/subscriptions/534992" target="_blank" rel="noopener">✉ 뉴스레터 무료 구독 ↗</a>
+    <button type="button" class="mobile-sub-close" onclick="dismissMobileSubFloat()" aria-label="닫기">×</button>
+  </div>
 
   <div id="toast" class="toast" role="status"></div>
 
@@ -364,13 +442,68 @@
         })
         .catch(() => {});
     })();
+    var mobileSubDismissed = false;
+    function dismissMobileSubFloat() {
+      mobileSubDismissed = true;
+      var el = document.getElementById('mobileSubFloat');
+      if (el) el.classList.remove('is-visible');
+    }
+    window.addEventListener('scroll', function () {
+      if (mobileSubDismissed) return;
+      var el = document.getElementById('mobileSubFloat');
+      if (!el) return;
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      if (docH <= 0) return;
+      var ratio = window.scrollY / docH;
+      if (ratio > 0.45 && ratio < 0.88) {
+        el.classList.add('is-visible');
+      } else {
+        el.classList.remove('is-visible');
+      }
+    }, { passive: true });
     document.addEventListener('contextmenu', function (e) {
-      e.preventDefault();
-      showToast('저작권 보호를 위해 마우스 오른쪽 버튼 사용이 제한됩니다.');
+      if (e.target && e.target.tagName === 'IMG') {
+        e.preventDefault();
+        showToast('저작권 보호를 위해 사진의 우클릭 저장이 제한됩니다.');
+      }
     });
     document.addEventListener('dragstart', function (e) {
       if (e.target && e.target.tagName === 'IMG') e.preventDefault();
     });
+    document.querySelectorAll('.ba-slider').forEach(function (slider) {
+      var beforeWrap = slider.querySelector('.ba-before-wrap');
+      var handle = slider.querySelector('.ba-handle');
+      var isDragging = false;
+      function updatePosition(clientX) {
+        var rect = slider.getBoundingClientRect();
+        var percent = ((clientX - rect.left) / rect.width) * 100;
+        percent = Math.max(0, Math.min(100, percent));
+        beforeWrap.style.clipPath = 'inset(0 ' + (100 - percent) + '% 0 0)';
+        handle.style.left = percent + '%';
+      }
+      var startPercent = parseFloat(slider.dataset.start) || 50;
+      beforeWrap.style.clipPath = 'inset(0 ' + (100 - startPercent) + '% 0 0)';
+      handle.style.left = startPercent + '%';
+      slider.addEventListener('pointerdown', function (e) {
+        isDragging = true;
+        slider.classList.add('dragging');
+        slider.setPointerCapture(e.pointerId);
+        updatePosition(e.clientX);
+      });
+      slider.addEventListener('pointermove', function (e) {
+        if (!isDragging) return;
+        updatePosition(e.clientX);
+      });
+      function stopDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        slider.classList.remove('dragging');
+        if (slider.hasPointerCapture(e.pointerId)) slider.releasePointerCapture(e.pointerId);
+      }
+      slider.addEventListener('pointerup', stopDrag);
+      slider.addEventListener('pointercancel', stopDrag);
+    });
   </script>
+  <script id="chuncheonin-source" type="application/json">{"category":"cover|INTERVIEW · 춘천in터뷰|siseon|춘천in터뷰","filename":"cover-20261204.html","volText":"Vol.01 · 창간호","metaText":"대담·글 김선순  |  사진 김선순  |  2026. 12","title":"흙에 구름을 담는 사람 전경아","subtitle":"심연의 응어리 구름처럼 사라지니,","heroImg":"cover-20261204-1.jpg","heroCap":"전경아 작업 모습","youtubeUrl":"","bodyText":"> 강조할 핵심 인용문을 입력하세요.\n평소 구름은 힘들 때나 지칠 때\n바라보는 것만으로 편안함과 위로를 주는 고마운 존재다.\n매번 다른 모습으로 어제와 오늘의 나와 함께였다.\n구름이 흘러가며 흔적없이 사라지듯\n나의 기억 또한 시간의 흐름 속에서 점점 희미해져 간다.\n나의 작업 속 구름은 단순한 풍경의 배경이 아니라\n이렇듯 흘러간 나의 기억의 단상이다.\n\n-전경아 작가 노트 중에서\n\n전경아 작가는 사암리의 작은 작업실에서 하루하루의 일상과 자연이 녹아드는 삶의 과정을 흙과 그림으로 표현하며 살고 있다.\n잘 가꾸지 못해 여름이면 풀숲이 된다는 작가의 집 정원으로 들어서는데 고양이 한 마리가 따라 들어와 야옹야옹하며 자꾸 몸을 부빈다. 아는 애냐고 물었더니 “우리집 앤데….” 해서 한참을 웃었다. \n볕이 잘 드는 앞마당엔 다른 고양이 한 마리가 파라솔 의자 아래서 쉬고 있고 저쪽에서 또 다른 고양이가 나타나 주인을 반긴다. \n아름다운 전원에서 고양이 세 마리와 함께 살며 도자기를 굽는 아티스트. 왠지 그럴싸한 예술가의 삶을 떠올리게 하지만 예술이라는 게 다 그렇듯 모든 게 평화롭지만은 않을 터.\n작가의 작품이 여기저기 전시되어 있는, 집 앞마당 작업실 공간에서 인터뷰를 시작했다.\n\n대학에서 패션디자인을 전공한 걸로 아는데 어떻게 도자기를 하게 되었는지.\n아동미술학원을 운영하면서 아이들에게 도자기 수업을 해주기 위해 먼저 배웠다. 그게 계기가 되어 여태 이러고 있다.(웃음).\n\nQ. 인터뷰 질문을 입력하세요\n\n도자기의 어떤 매력에 빠졌는가.\n도자기 작업은 행복해지기 위한 일종이 놀이이자 행위다. 가소성을 가진 흙은 손으로 주물러 의도가 담긴 형태감을 만들 수 있다. 서서히 무에서 유가 되는 과정, 형태가 점점 드러날 때 희열을 느낀다. 가마 안에서 1250도의 뜨거운 열기를 견디고 나온 의도치 않은(?) 결과물에서 느껴지는 당혹감에도. 나중에 시간이 지나면 그 또한 매력적으로 보여져 미치는 거다.\n\n[사진: cover-20261204-2.jpg | 사진맞게 들어갔나]","infoTitle":"지면 안내 · 작가 및 필진 직접 응원","infoLine1":"","infoLine2":"","accountInfo":"농협 111-1110-11939","kakaoPayUrl":"","artInvStart":"","artInvEnd":"","artFilmBadge":"","alsoSetCover":true}</script>
 </body>
 </html>
