@@ -209,6 +209,154 @@
       opacity: 0.88;
     }
 
+    /* ==================== 1-1. 이번 주 춘천 문화 캘린더 ==================== */
+    .cal-strip-section {
+      margin-bottom: 52px;
+      background-color: #EFECE4;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      padding: 26px 28px;
+    }
+    .cal-strip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 18px;
+    }
+    .cal-strip-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .cal-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .cal-pills::-webkit-scrollbar { display: none; }
+    .cal-pill {
+      flex: 0 0 auto;
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-width: 72px;
+      transition: all 0.18s ease;
+    }
+    .cal-pill:hover {
+      border-color: var(--accent);
+    }
+    .cal-pill.is-today {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .cal-pill.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .cal-pill-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      opacity: 0;
+    }
+    .cal-pill.has-event .cal-pill-dot { opacity: 1; }
+    .cal-pill.active .cal-pill-dot { background-color: #FFFFFF; }
+    .cal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .cal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 18px;
+      padding: 11px 4px;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+      flex-wrap: wrap;
+    }
+    .cal-item:last-child { border-bottom: none; }
+    .cal-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1;
+    }
+    .cal-genre {
+      display: inline-block;
+      background-color: var(--dark);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .cal-genre.is-exhibit { background-color: var(--accent); }
+    .cal-item-title {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .cal-item-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .cal-item-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .cal-item-link {
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 1px;
+    }
+    .cal-item-link:hover { opacity: 0.8; }
+    .cal-more-btn {
+      margin-top: 12px;
+      background: none;
+      border: 1px solid var(--line-strong);
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .cal-more-btn:hover {
+      background-color: var(--dark);
+      color: #FFFFFF;
+    }
+    @media (max-width: 720px) {
+      .cal-strip-section { padding: 20px 18px; margin-bottom: 40px; }
+    }
+
     /* ==================== 1-2. 초대장의 뒷면 전용 가로 띠 (슬라이드) ==================== */
     .invite-strip-section {
       margin-bottom: 56px;
@@ -667,6 +815,19 @@
     <!-- 1. 커버스토리 (가로 꽉 참 · 3:2 비율 · 하단 섹션이름+제목만) -->
     <section class="hero-cover" id="heroCover"></section>
 
+    <!-- 1-1. 이번 주 춘천 문화 캘린더 (커버스토리 바로 아래) -->
+    <section class="cal-strip-section" id="chuncheonCalSection" aria-label="이번 주 춘천 문화 캘린더">
+      <div class="cal-strip-head">
+        <h2 class="feed-heading"><span>■</span>CHUNCHEON CALENDAR · 이번 주 춘천 문화 캘린더</h2>
+        <span class="cal-strip-sub" id="calTodayLabel">날짜를 누르면 해당 일자의 전시·공연이 펼쳐집니다</span>
+      </div>
+      <div class="cal-pills" id="calPills" role="tablist" aria-label="날짜 선택"></div>
+      <ul class="cal-list" id="calList"></ul>
+      <div id="calMoreWrap" style="text-align:center; display:none;">
+        <button type="button" class="cal-more-btn" id="calMoreBtn">일정 더 보기 +</button>
+      </div>
+    </section>
+
     <!-- 1-2. 초대장의 뒷면 전용 가로 띠 (전시·공연 초대장 분리 노출) -->
     <section class="invite-strip-section scroll-reveal" id="inviteStripSection" aria-label="초대장의 뒷면">
       <div class="invite-strip-header">
@@ -726,6 +887,142 @@
   </footer>
 
   <div id="toast" class="toast" role="status"></div>
+
+  <script>document.write('<script src="calendar.js?v=' + Date.now() + '"><\/script>');</script>
+  <script>
+    (function () {
+      var sectionEl = document.getElementById('chuncheonCalSection');
+      var pillsEl = document.getElementById('calPills');
+      var listEl = document.getElementById('calList');
+      var todayLabelEl = document.getElementById('calTodayLabel');
+      var moreWrap = document.getElementById('calMoreWrap');
+      var moreBtn = document.getElementById('calMoreBtn');
+      if (!sectionEl || !pillsEl || !listEl) return;
+
+      var rawEvents = Array.isArray(window.CHUNCHEONIN_CALENDAR) ? window.CHUNCHEONIN_CALENDAR : [];
+      var now = new Date();
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+      var toIso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+      var todayIso = toIso(now);
+      var dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+
+      // 종료일(없으면 시작일)이 오늘 이상인 유효 일정만 남기고 시작일순 정렬
+      var activeEvents = rawEvents.filter(function (ev) {
+        if (!ev || !ev.title || !ev.start) return false;
+        var endStr = ev.end || ev.start;
+        return endStr >= todayIso;
+      }).sort(function (a, b) {
+        return a.start.localeCompare(b.start);
+      });
+
+      if (todayLabelEl) {
+        todayLabelEl.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일(' + dayNames[now.getDay()] + ') 기준 · 춘천 전시·공연·문화 일정';
+      }
+
+      // 오늘부터 14일 날짜 배열 생성
+      var days = [];
+      for (var i = 0; i < 14; i++) {
+        var dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+        days.push({
+          iso: toIso(dt),
+          label: (dt.getMonth() + 1) + '.' + dt.getDate() + '(' + dayNames[dt.getDay()] + ')',
+          isToday: i === 0
+        });
+      }
+
+      var selectedDate = 'all';
+      var showAllRows = false;
+
+      function hasEventOn(iso) {
+        return activeEvents.some(function (ev) {
+          var endStr = ev.end || ev.start;
+          return ev.start <= iso && endStr >= iso;
+        });
+      }
+
+      function renderPills() {
+        var allBtn = '<button type="button" class="cal-pill ' + (selectedDate === 'all' ? 'active' : '') + '" data-date="all"><span>전체 일정</span><span class="cal-pill-dot"></span></button>';
+        var dayBtns = days.map(function (d) {
+          var cls = 'cal-pill';
+          if (d.isToday) cls += ' is-today';
+          if (hasEventOn(d.iso)) cls += ' has-event';
+          if (selectedDate === d.iso) cls += ' active';
+          var topTxt = d.isToday ? d.label + ' 오늘' : d.label;
+          return '<button type="button" class="' + cls + '" data-date="' + d.iso + '"><span>' + topTxt + '</span><span class="cal-pill-dot"></span></button>';
+        }).join('');
+        pillsEl.innerHTML = allBtn + dayBtns;
+
+        pillsEl.querySelectorAll('.cal-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-date');
+            selectedDate = (selectedDate === target && target !== 'all') ? 'all' : target;
+            showAllRows = false;
+            renderPills();
+            renderList();
+          });
+        });
+      }
+
+      function fmtRange(s, e) {
+        var sShort = s.slice(5).replace('-', '.');
+        if (!e || e === s) return sShort;
+        return sShort + ' ~ ' + e.slice(5).replace('-', '.');
+      }
+
+      function renderList() {
+        var filtered = selectedDate === 'all'
+          ? activeEvents
+          : activeEvents.filter(function (ev) {
+              var endStr = ev.end || ev.start;
+              return ev.start <= selectedDate && endStr >= selectedDate;
+            });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<li class="cal-item"><span class="cal-item-meta">선택하신 날짜에는 등록된 행사가 없습니다. [전체 일정]을 눌러 이번 주 일정을 확인해 보세요.</span></li>';
+          if (moreWrap) moreWrap.style.display = 'none';
+          return;
+        }
+
+        var visible = showAllRows ? filtered : filtered.slice(0, 5);
+        listEl.innerHTML = visible.map(function (ev) {
+          var isEx = (ev.genre || '').indexOf('전시') !== -1;
+          var linkHtml = ev.link
+            ? '<a href="' + esc(ev.link) + '"' + (ev.link.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + ' class="cal-item-link">' + esc(ev.linkLabel || '자세히 보기') + ' ↗</a>'
+            : '';
+          return '<li class="cal-item">' +
+            '<div class="cal-item-left">' +
+              '<span class="cal-genre' + (isEx ? ' is-exhibit' : '') + '">' + esc(ev.genre || '문화') + '</span>' +
+              '<span class="cal-item-title">' + esc(ev.title) + '</span>' +
+              (ev.venue ? '<span class="cal-item-meta">· ' + esc(ev.venue) + '</span>' : '') +
+            '</div>' +
+            '<div class="cal-item-right">' +
+              '<span>' + esc(fmtRange(ev.start, ev.end)) + '</span>' +
+              linkHtml +
+            '</div>' +
+          '</li>';
+        }).join('');
+
+        if (moreWrap && moreBtn) {
+          if (filtered.length > 5) {
+            moreWrap.style.display = 'block';
+            moreBtn.textContent = showAllRows ? '일정 접기 −' : '일정 더 보기 (' + filtered.length + '건 전체) +';
+          } else {
+            moreWrap.style.display = 'none';
+          }
+        }
+      }
+
+      if (moreBtn) {
+        moreBtn.addEventListener('click', function () {
+          showAllRows = !showAllRows;
+          renderList();
+        });
+      }
+
+      renderPills();
+      renderList();
+    })();
+  </script>
 
   <!-- 통합 편집기에서 저장한 기사 목록(articles.js) 자동 연동 -->
   <script>document.write('<script src="articles.js?v=' + Date.now() + '"><\/script>');</script>
