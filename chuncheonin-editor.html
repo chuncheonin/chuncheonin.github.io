@@ -269,9 +269,11 @@
     }
     .preview-scroll .inline-figure { margin: 26px 0; }
     .preview-scroll .inline-figure img {
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      object-fit: cover;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 440px;
+      margin: 0 auto;
       display: block;
       background: #EFECE4;
     }
@@ -287,6 +289,96 @@
       margin-top: 8px;
       font-size: 0.8rem;
       color: #68645D;
+    }
+    .preview-scroll .ba-slider-wrap { margin: 26px 0; }
+    .preview-scroll .ba-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      background-color: #161616;
+    }
+    .preview-scroll .ba-img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .preview-scroll .ba-before-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 50% 0 0);
+    }
+    .preview-scroll .ba-label {
+      position: absolute;
+      top: 12px;
+      padding: 4px 11px;
+      background: rgba(22, 22, 22, 0.75);
+      color: #F3F0E8;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .preview-scroll .ba-label.before { left: 12px; }
+    .preview-scroll .ba-label.after { right: 12px; }
+    .preview-scroll .ba-handle {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 2px;
+      background: #FFFFFF;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .preview-scroll .ba-knob {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(22, 22, 22, 0.88);
+      border: 2px solid #FFFFFF;
+      color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .preview-scroll .ba-caption {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #68645D;
+      text-align: center;
+    }
+    .preview-scroll .inline-video { margin: 26px 0; }
+    .preview-scroll .inline-video .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #161616;
+      overflow: hidden;
+    }
+    .preview-scroll .inline-video .video-frame.is-vertical {
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+    }
+    .preview-scroll .inline-video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .preview-scroll .inline-video figcaption {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #68645D;
+      text-align: center;
     }
     @media (max-width: 920px) {
       .body-split { grid-template-columns: 1fr; }
@@ -433,7 +525,7 @@
     }
     .floating-bar.active { display: flex; }
 
-    /* 3번 탭: 메뉴·지난 지면 목록 관리 */
+    /* 2번 탭: 메뉴·지난 지면 목록 관리 */
     .article-mgr-list {
       list-style: none;
       border-top: 1px solid var(--line);
@@ -506,6 +598,73 @@
     }
     .toast.show { opacity: 1; }
 
+
+    /* 파일 선택 버튼 결합 입력칸 */
+    .input-with-pick { display: flex; gap: 6px; align-items: stretch; }
+    .input-with-pick input[type="text"] { flex: 1; min-width: 0; }
+    .pick-file-btn {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 0 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      border-radius: 2px;
+      transition: all 0.15s;
+    }
+    .pick-file-btn:hover { background: var(--dark); color: #FFFFFF; border-color: var(--dark); }
+
+    /* 코너별 추가 입력칸 (초대장 날짜 / 영상 배지) */
+    .cat-extra-box {
+      display: none;
+      background: #FAF9F6;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .cat-extra-box.show { display: block; }
+    .cat-extra-box small { color: var(--muted); }
+
+    /* 임시저장 상태 뱃지 */
+    .draft-status {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-left: 8px;
+    }
+
+    /* 깃허브 업로드 체크리스트 안내 박스 */
+    .upload-checklist {
+      display: none;
+      margin-top: 24px;
+      background: #FFFFFF;
+      border: 2px solid var(--accent);
+      padding: 20px 24px;
+    }
+    .upload-checklist.show { display: block; }
+    .upload-checklist h3 { font-size: 0.98rem; color: var(--accent); margin-bottom: 10px; }
+    .upload-checklist ul { list-style: none; margin: 10px 0 12px 0; }
+    .upload-checklist li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .upload-checklist code {
+      font-family: Consolas, monospace;
+      background: var(--paper);
+      padding: 2px 6px;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+
     @media (max-width: 680px) {
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
@@ -516,12 +675,12 @@
   <header>
     <div class="header-top">
       <h1>춘천IN — 통합 편집기 (로컬 전용)</h1>
-      <span>기사 작성 시 파일명·사진·제목이 메인화면(index.html)에 자동 연동됩니다</span>
+      <span>기사 HTML + articles.js 2개만 올리면 메인화면(index.html)과 아카이브가 자동 갱신됩니다</span>
     </div>
     <div class="tab-bar" role="tablist">
       <button type="button" class="tab-btn active" id="tabBtnEdit" onclick="switchTab('edit')">1. 기사 작성 (상세페이지)</button>
-      <button type="button" class="tab-btn" id="tabBtnMain" onclick="switchTab('main')">2. 메인화면 구성 (index.html)</button>
-      <button type="button" class="tab-btn" id="tabBtnArticles" onclick="switchTab('articles')">3. 메뉴·지난 지면 목록 (articles.js)</button>
+      <button type="button" class="tab-btn" id="tabBtnArticles" onclick="switchTab('articles')">2. 메뉴·지난 지면 목록 (articles.js)</button>
+      <button type="button" class="tab-btn" id="tabBtnCalendar" onclick="switchTab('calendar')">3. 문화 캘린더 (calendar.js)</button>
     </div>
   </header>
 
@@ -530,9 +689,16 @@
     <div class="wrap">
       <div class="guide-banner">
         <div>
-          <strong>사용법:</strong> 기사를 쓰고 <strong>[기사 HTML 저장 + 메인·메뉴 목록 자동 반영]</strong>을 누르면 상세 HTML 파일이 저장되면서, <strong>2번 탭(메인화면)</strong>과 <strong>3번 탭(메뉴·지난 지면 목록)</strong>에 파일명·사진·제목·필자가 자동으로 채워집니다.
+          <strong>사용법:</strong> 작성 중인 원고는 자동 임시저장됩니다.<span id="draftStatus" class="draft-status"></span><br>
+          이미 발행한 기사를 고치려면 오른쪽 <strong>[기존 기사(.html) 불러오기]</strong>를 누르세요.
         </div>
-        <button type="button" class="reset-btn" onclick="clearArticleForm()">기사 입력칸 비우기</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <label class="reset-btn" style="margin:0; cursor:pointer; border-color:var(--accent); color:var(--accent); font-weight:700;">
+            기존 기사(.html) 불러오기
+            <input type="file" accept=".html,.htm" style="display:none;" onchange="importArticleHtml(this)">
+          </label>
+          <button type="button" class="reset-btn" onclick="clearArticleForm()">기사 입력칸 비우기</button>
+        </div>
       </div>
 
       <div class="row-2 form-group">
@@ -540,18 +706,38 @@
           <label for="category">1. 코너 선택</label>
           <select id="category" onchange="updateFilename()">
             <option value="cover|INTERVIEW · 춘천in터뷰|siseon|춘천in터뷰">01. 춘천in터뷰 (커버스토리 겸용)</option>
-            <option value="bangdam|02 · COLUMN · 춘천 문화 읽기|bangdam|춘천 문화 읽기">02. 춘천 문화 읽기</option>
-            <option value="invitation|03 · INVITATION · 초대장의 뒷면|invitation|초대장의 뒷면">03. 초대장의 뒷면</option>
-            <option value="gallery|04 · GALLERY · 작품이 머무는 자리|gallery|작품이 머무는 자리">04. 작품이 머무는 자리</option>
-            <option value="film|05 · STUDIO FILM · 작업실의 불빛|studio|작업실의 불빛">05. 작업실의 불빛</option>
-            <option value="essay|06 · POETRY & ESSAY · 시와 문장들|writing|시와 문장들">06. 시와 문장들</option>
-            <option value="photo|07 · PHOTO ESSAY · 춘천의 표정|moments|춘천의 표정">07. 춘천의 표정</option>
+            <option value="bangdam|02 · TALK · 춘천 뒷담화|bangdam|춘천 뒷담화">02. 춘천 뒷담화</option>
+            <option value="photo|03 · REWIND · 춘천 리와인드|moments|춘천 리와인드">03. 춘천 리와인드</option>
+            <option value="invitation|04 · INVITATION · 초대장의 뒷면|invitation|초대장의 뒷면">04. 초대장의 뒷면</option>
+            <option value="gallery|05 · GALLERY · 작품이 머무는 자리|gallery|작품이 머무는 자리">05. 작품이 머무는 자리</option>
+            <option value="film|06 · STUDIO · 작업실의 불빛|studio|작업실의 불빛">06. 작업실의 불빛</option>
+            <option value="essay|07 · POETRY & ESSAY · 시와 문장들|writing|시와 문장들">07. 시와 문장들</option>
           </select>
         </div>
         <div>
           <label for="filename">2. 저장될 파일 이름 <small>(오늘 날짜 자동 생성 · 수정 가능)</small></label>
           <input type="text" id="filename" value="">
         </div>
+      </div>
+
+      <!-- 초대장의 뒷면 전용 날짜 입력칸 -->
+      <div class="cat-extra-box" id="extraInviteBox">
+        <div class="row-2">
+          <div>
+            <label for="artInvStart">초대 행사 시작일 <small>(하단 안내 및 목록 자동 연동 · 예: 2026-12-15)</small></label>
+            <input type="text" id="artInvStart" placeholder="YYYY-MM-DD">
+          </div>
+          <div>
+            <label for="artInvEnd">초대 행사 종료일 <small>(하루짜리 행사는 비워두세요)</small></label>
+            <input type="text" id="artInvEnd" placeholder="YYYY-MM-DD">
+          </div>
+        </div>
+      </div>
+
+      <!-- 작업실의 불빛 전용 영상 배지 입력칸 -->
+      <div class="cat-extra-box" id="extraFilmBox">
+        <label for="artFilmBadge">영상 길이 배지 <small>(영상 캡션 및 목록에 함께 표시)</small></label>
+        <input type="text" id="artFilmBadge" placeholder="예: 4K DOCUMENTARY · 05:40">
       </div>
 
       <div class="row-2 form-group">
@@ -577,8 +763,11 @@
 
       <div class="row-2 form-group">
         <div>
-          <label for="heroImg">7. 대표 사진 파일명 <small>(images 폴더 안 파일명 · .jpg 등 확장자 포함)</small></label>
-          <input type="text" id="heroImg" placeholder="예: cover-20261204-1.jpg">
+          <label for="heroImg">7. 대표 사진 파일명 <small>(파일 선택 시 이름 자동 입력)</small></label>
+          <div class="input-with-pick">
+            <input type="text" id="heroImg" placeholder="예: cover-20261204-1.jpg">
+            <label class="pick-file-btn">파일 선택<input type="file" accept="image/*" style="display:none;" onchange="pickImageName(this, 'heroImg')"></label>
+          </div>
         </div>
         <div>
           <label for="heroCap">8. 대표 사진 설명 (캡션)</label>
@@ -603,6 +792,8 @@
                 <button type="button" class="tool-btn" onclick="applyLinePrefix('Q. ')" title="드래그한 문장 또는 현재 줄을 인터뷰 질문(Q.)으로 변환">질문(Q.)</button>
                 <button type="button" class="tool-btn" onclick="applyLinePrefix('> ')" title="드래그한 문장을 강조 인용구 상자로 변환">강조 인용구</button>
                 <button type="button" class="tool-btn" onclick="togglePhotoBar()" title="본문 중간에 사진 넣기">+ 중간 사진</button>
+                <button type="button" class="tool-btn" onclick="toggleCompareBar()" title="과거·현재 비교 슬라이더 넣기">+ 비교 슬라이더</button>
+                <button type="button" class="tool-btn" onclick="toggleVideoBar()" title="본문 중간에 유튜브·숏츠 영상 넣기">+ 중간 영상</button>
                 <button type="button" class="tool-btn is-clear" onclick="clearSelectionFormat()" title="드래그한 구간의 서식 기호를 모두 제거">서식 지우기</button>
               </div>
               <button type="button" class="tool-btn is-toggle-preview" id="togglePreviewBtn" onclick="toggleLivePreview()">미리보기 숨기기</button>
@@ -611,7 +802,10 @@
             <div class="photo-insert-bar" id="photoInsertBar">
               <div class="photo-insert-field">
                 <label for="inlinePhotoFile">사진 파일명 (images 폴더 안)</label>
-                <input type="text" id="inlinePhotoFile" placeholder="예: cover-20261204-2.jpg">
+                <div class="input-with-pick">
+                  <input type="text" id="inlinePhotoFile" placeholder="예: cover-20261204-2.jpg">
+                  <label class="pick-file-btn">선택<input type="file" accept="image/*" style="display:none;" onchange="pickImageName(this, 'inlinePhotoFile')"></label>
+                </div>
               </div>
               <div class="photo-insert-field">
                 <label for="inlinePhotoCap">사진 설명 (캡션 · 선택)</label>
@@ -620,6 +814,54 @@
               <div class="photo-insert-actions">
                 <button type="button" class="btn-primary" style="padding:8px 14px; font-size:0.82rem;" onclick="insertPhotoFromBar()">본문에 넣기</button>
                 <button type="button" class="tool-btn" onclick="togglePhotoBar(false)">닫기</button>
+              </div>
+            </div>
+
+            <div class="photo-insert-bar" id="compareInsertBar">
+              <div class="photo-insert-field">
+                <label for="cmpBeforeFile">과거 사진 (왼쪽)</label>
+                <div class="input-with-pick">
+                  <input type="text" id="cmpBeforeFile" placeholder="예: rewind-1993.jpg">
+                  <label class="pick-file-btn">선택<input type="file" accept="image/*" style="display:none;" onchange="pickImageName(this, 'cmpBeforeFile')"></label>
+                </div>
+              </div>
+              <div class="photo-insert-field">
+                <label for="cmpAfterFile">현재 사진 (오른쪽)</label>
+                <div class="input-with-pick">
+                  <input type="text" id="cmpAfterFile" placeholder="예: rewind-2026.jpg">
+                  <label class="pick-file-btn">선택<input type="file" accept="image/*" style="display:none;" onchange="pickImageName(this, 'cmpAfterFile')"></label>
+                </div>
+              </div>
+              <div class="photo-insert-field" style="max-width:130px;">
+                <label for="cmpBeforeLabel">과거 배지</label>
+                <input type="text" id="cmpBeforeLabel" value="1993년 기록">
+              </div>
+              <div class="photo-insert-field" style="max-width:130px;">
+                <label for="cmpAfterLabel">현재 배지</label>
+                <input type="text" id="cmpAfterLabel" value="2026년 현재">
+              </div>
+              <div class="photo-insert-field">
+                <label for="cmpCaption">비교 사진 설명 (선택)</label>
+                <input type="text" id="cmpCaption" placeholder="예: 중앙선을 좌우로 밀어 비교해 보세요">
+              </div>
+              <div class="photo-insert-actions">
+                <button type="button" class="btn-primary" style="padding:8px 14px; font-size:0.82rem;" onclick="insertCompareFromBar()">본문에 넣기</button>
+                <button type="button" class="tool-btn" onclick="toggleCompareBar(false)">닫기</button>
+              </div>
+            </div>
+
+            <div class="photo-insert-bar" id="videoInsertBar">
+              <div class="photo-insert-field">
+                <label for="inlineVideoUrl">유튜브 · 숏츠 주소</label>
+                <input type="text" id="inlineVideoUrl" placeholder="예: https://youtube.com/shorts/영상아이디 또는 https://youtu.be/...">
+              </div>
+              <div class="photo-insert-field">
+                <label for="inlineVideoCap">영상 설명 (캡션 · 선택)</label>
+                <input type="text" id="inlineVideoCap" placeholder="예: 전시 준비 중인 작업실 스케치 (45초)">
+              </div>
+              <div class="photo-insert-actions">
+                <button type="button" class="btn-primary" style="padding:8px 14px; font-size:0.82rem;" onclick="insertVideoFromBar()">본문에 넣기</button>
+                <button type="button" class="tool-btn" onclick="toggleVideoBar(false)">닫기</button>
               </div>
             </div>
 
@@ -673,283 +915,35 @@
         </div>
       </div>
 
-      <!-- 메인화면 자동 연동 옵션 -->
+      <!-- 커버스토리 지정 옵션 (articles.js의 표지 플래그로 저장) -->
       <div class="sync-box">
         <label class="sync-check">
-          <input type="checkbox" id="alsoSetCover" checked>
-          이 기사를 메인화면 맨 위 커버스토리(표지)에도 함께 반영하기
+          <input type="checkbox" id="alsoSetCover">
+          이 기사를 메인화면 맨 위 커버스토리(표지)로 지정하기 <small style="font-weight:400; color:var(--muted);">(체크 시 articles.js에 표지로 기록되어 메인 상단에 노출)</small>
         </label>
-        <button type="button" class="btn-outline" style="padding:9px 16px; font-size:0.86rem;" onclick="syncToMain(true)">메인화면 탭으로만 보내기 →</button>
       </div>
 
       <div class="actions">
         <button type="button" class="btn-secondary" onclick="previewPage()">기사 미리보기</button>
-        <button type="button" class="btn-primary" onclick="downloadPageAndSync()">기사 HTML 저장 + 메인·메뉴 목록 자동 반영</button>
+        <button type="button" class="btn-outline" onclick="downloadPageAndSync()">기사 HTML만 저장</button>
+        <button type="button" class="btn-primary" onclick="downloadAllBundle()">한 번에 모두 저장 (기사 HTML + articles.js)</button>
+      </div>
+
+      <div class="upload-checklist" id="uploadChecklist">
+        <h3>깃허브에 올릴 파일 체크리스트</h3>
+        <p style="font-size:0.84rem; color:var(--muted);">다운로드 폴더에 저장된 아래 파일들을 깃허브에 올리면 발행이 완료됩니다.</p>
+        <ul id="uploadChecklistItems"></ul>
+        <p style="font-size:0.8rem; color:var(--muted);">* 사진 파일은 반드시 깃허브의 <strong>images</strong> 폴더 안에 올려주세요.</p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 탭 2: 메인화면 구성 ==================== -->
-  <section id="tab-main" class="tab-panel">
-    <div class="wrap">
-      <div class="guide-banner">
-        <div>
-          <strong>사용법:</strong> 1번 탭에서 보낸 기사 내용이 자동으로 들어와 있습니다. 필요한 부분만 다듬은 뒤 아래 <strong>[완성된 index.html 파일 저장]</strong>을 누르세요. (입력 내용은 자동 기억됩니다)
-        </div>
-        <button type="button" class="reset-btn" onclick="resetToDefaults()">창간호 기본값으로 초기화</button>
-      </div>
-
-      <!-- 00. 호수 및 커버스토리 -->
-      <details class="card" id="card-cover" open>
-        <summary>00. 호수 표기 및 맨 위 커버스토리(표지) 설정</summary>
-        <div class="card-body">
-          <div class="row-2 form-group">
-            <div>
-              <label for="mainVolText">상단 호수 표기</label>
-              <input type="text" id="mainVolText">
-            </div>
-            <div>
-              <label for="coverSection">커버스토리로 올릴 코너 <small>(선택한 코너는 아래 목록에서 자동 제외)</small></label>
-              <select id="coverSection">
-                <option value="siseon">춘천in터뷰</option>
-                <option value="bangdam">춘천 문화 읽기</option>
-                <option value="invitation">초대장의 뒷면</option>
-                <option value="gallery">작품이 머무는 자리</option>
-                <option value="studio">작업실의 불빛</option>
-                <option value="writing">시와 문장들</option>
-                <option value="moments">춘천의 표정</option>
-              </select>
-            </div>
-          </div>
-          <div class="row-2 form-group">
-            <div>
-              <label for="coverUrl">연결할 상세 파일명</label>
-              <input type="text" id="coverUrl">
-            </div>
-            <div>
-              <label for="coverImg">대표 사진 파일명 <small>(images 폴더 안 파일명 · 비우면 기본 일러스트)</small></label>
-              <input type="text" id="coverImg" placeholder="예: cover-20261204-1.jpg">
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="coverTitle">커버스토리 대제목 <small>(줄바꿈은 / 로 표시)</small></label>
-            <input type="text" id="coverTitle">
-          </div>
-          <div class="form-group">
-            <label for="coverLead">커버스토리 요약 소개글</label>
-            <textarea id="coverLead"></textarea>
-          </div>
-          <div class="form-group">
-            <label for="coverMeta">필자 · 편집실 표기</label>
-            <input type="text" id="coverMeta">
-          </div>
-        </div>
-      </details>
-
-      <!-- 01. 춘천in터뷰 -->
-      <details class="card" id="card-siseon">
-        <summary>01. 춘천in터뷰</summary>
-        <div class="card-body">
-          <div class="row-2 form-group">
-            <div>
-              <label for="siseonUrl">연결할 상세 파일명</label>
-              <input type="text" id="siseonUrl">
-            </div>
-            <div>
-              <label for="siseonImg">사진 파일명 <small>(images 폴더 안 파일명)</small></label>
-              <input type="text" id="siseonImg" placeholder="예: cover-20261204-1.jpg">
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="siseonTitle">인터뷰 제목</label>
-            <input type="text" id="siseonTitle">
-          </div>
-          <div class="form-group">
-            <label for="siseonDesc">요약 설명</label>
-            <textarea id="siseonDesc"></textarea>
-          </div>
-          <div class="form-group">
-            <label for="siseonCredit">필자 표기</label>
-            <input type="text" id="siseonCredit">
-          </div>
-        </div>
-      </details>
-
-      <!-- 02. 춘천 문화 읽기 -->
-      <details class="card" id="card-bangdam">
-        <summary>02. 춘천 문화 읽기</summary>
-        <div class="card-body">
-          <div class="row-2 form-group">
-            <div>
-              <label for="bangdamUrl">연결할 상세 파일명</label>
-              <input type="text" id="bangdamUrl">
-            </div>
-            <div>
-              <label for="bangdamCredit">필자 표기</label>
-              <input type="text" id="bangdamCredit">
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="bangdamTitle">핵심 문장 (왼쪽 붉은 선 박스 제목)</label>
-            <input type="text" id="bangdamTitle">
-          </div>
-          <div class="form-group">
-            <label for="bangdamBody">요약 설명</label>
-            <textarea id="bangdamBody"></textarea>
-          </div>
-        </div>
-      </details>
-
-      <!-- 03. 초대장의 뒷면 -->
-      <details class="card" id="card-invitation">
-        <summary>03. 초대장의 뒷면 (날짜순 슬라이드 최대 3개)</summary>
-        <div class="card-body">
-          <div class="sub-slide-box">
-            <h3>[초대장 1]</h3>
-            <div class="row-3 form-group">
-              <div><label for="inv1Badge">구분 문구</label><input type="text" id="inv1Badge"></div>
-              <div><label for="inv1Start">시작일 (YYYY-MM-DD)</label><input type="text" id="inv1Start"></div>
-              <div><label for="inv1End">종료일 (선택)</label><input type="text" id="inv1End"></div>
-            </div>
-            <div class="row-2 form-group">
-              <div><label for="inv1Title">행사 제목</label><input type="text" id="inv1Title"></div>
-              <div><label for="inv1Url">연결 주소 (파일명 또는 유튜브 URL)</label><input type="text" id="inv1Url"></div>
-            </div>
-            <div class="form-group"><label for="inv1Quote">작가 초대 인용문</label><textarea id="inv1Quote"></textarea></div>
-            <div class="row-2 form-group">
-              <div><label for="inv1DateText">일시 안내</label><input type="text" id="inv1DateText"></div>
-              <div><label for="inv1Place">장소 안내</label><input type="text" id="inv1Place"></div>
-            </div>
-            <div class="row-2 form-group">
-              <div><label for="inv1WalkTitle">하단 안내 소제목</label><input type="text" id="inv1WalkTitle"></div>
-              <div><label for="inv1BtnText">링크 버튼 문구</label><input type="text" id="inv1BtnText"></div>
-            </div>
-            <div class="form-group"><label for="inv1Walk">산책길 또는 관람 안내 두 줄</label><textarea id="inv1Walk"></textarea></div>
-          </div>
-
-          <div class="sub-slide-box">
-            <h3>[초대장 2] <small style="font-weight:400; color:var(--muted);">(제목 비우면 자동 숨김)</small></h3>
-            <div class="row-3 form-group">
-              <div><label for="inv2Badge">구분 문구</label><input type="text" id="inv2Badge"></div>
-              <div><label for="inv2Start">시작일 (YYYY-MM-DD)</label><input type="text" id="inv2Start"></div>
-              <div><label for="inv2End">종료일 (선택)</label><input type="text" id="inv2End"></div>
-            </div>
-            <div class="row-2 form-group">
-              <div><label for="inv2Title">행사 제목</label><input type="text" id="inv2Title"></div>
-              <div><label for="inv2Url">연결 주소 (파일명 또는 유튜브 URL)</label><input type="text" id="inv2Url"></div>
-            </div>
-            <div class="form-group"><label for="inv2Quote">작가 초대 인용문</label><textarea id="inv2Quote"></textarea></div>
-            <div class="row-2 form-group">
-              <div><label for="inv2DateText">일시 안내</label><input type="text" id="inv2DateText"></div>
-              <div><label for="inv2Place">장소 안내</label><input type="text" id="inv2Place"></div>
-            </div>
-            <div class="row-2 form-group">
-              <div><label for="inv2WalkTitle">하단 안내 소제목</label><input type="text" id="inv2WalkTitle"></div>
-              <div><label for="inv2BtnText">링크 버튼 문구</label><input type="text" id="inv2BtnText"></div>
-            </div>
-            <div class="form-group"><label for="inv2Walk">산책길 또는 관람 안내 두 줄</label><textarea id="inv2Walk"></textarea></div>
-          </div>
-
-          <div class="sub-slide-box" style="margin-bottom:0;">
-            <h3>[초대장 3] <small style="font-weight:400; color:var(--muted);">(제목 비우면 자동 숨김)</small></h3>
-            <div class="row-3 form-group">
-              <div><label for="inv3Badge">구분 문구</label><input type="text" id="inv3Badge"></div>
-              <div><label for="inv3Start">시작일 (YYYY-MM-DD)</label><input type="text" id="inv3Start"></div>
-              <div><label for="inv3End">종료일 (선택)</label><input type="text" id="inv3End"></div>
-            </div>
-            <div class="row-2 form-group">
-              <div><label for="inv3Title">행사 제목</label><input type="text" id="inv3Title"></div>
-              <div><label for="inv3Url">연결 주소 (파일명 또는 유튜브 URL)</label><input type="text" id="inv3Url"></div>
-            </div>
-            <div class="form-group"><label for="inv3Quote">작가 초대 인용문</label><textarea id="inv3Quote"></textarea></div>
-            <div class="row-2 form-group">
-              <div><label for="inv3DateText">일시 안내</label><input type="text" id="inv3DateText"></div>
-              <div><label for="inv3Place">장소 안내</label><input type="text" id="inv3Place"></div>
-            </div>
-            <div class="row-2 form-group">
-              <div><label for="inv3WalkTitle">하단 안내 소제목</label><input type="text" id="inv3WalkTitle"></div>
-              <div><label for="inv3BtnText">링크 버튼 문구</label><input type="text" id="inv3BtnText"></div>
-            </div>
-            <div class="form-group"><label for="inv3Walk">산책길 또는 관람 안내 두 줄</label><textarea id="inv3Walk"></textarea></div>
-          </div>
-        </div>
-      </details>
-
-      <!-- 04. 작품이 머무는 자리 -->
-      <details class="card" id="card-gallery">
-        <summary>04. 작품이 머무는 자리</summary>
-        <div class="card-body">
-          <div class="row-2 form-group">
-            <div><label for="galUrl">연결할 상세 파일명</label><input type="text" id="galUrl"></div>
-            <div><label for="galImg">작품 사진 파일명</label><input type="text" id="galImg" placeholder="예: gallery-20261204-1.jpg"></div>
-          </div>
-          <div class="row-2 form-group">
-            <div><label for="galArtist">분야 · 작가명</label><input type="text" id="galArtist"></div>
-            <div><label for="galSpec">재료 · 크기 규격</label><input type="text" id="galSpec"></div>
-          </div>
-          <div class="form-group"><label for="galTitle">작품 제목</label><input type="text" id="galTitle"></div>
-          <div class="form-group"><label for="galNote">작품 설명</label><textarea id="galNote"></textarea></div>
-        </div>
-      </details>
-
-      <!-- 05. 작업실의 불빛 -->
-      <details class="card" id="card-studio">
-        <summary>05. 작업실의 불빛</summary>
-        <div class="card-body">
-          <div class="row-2 form-group">
-            <div><label for="filmUrl">연결할 상세 파일명</label><input type="text" id="filmUrl"></div>
-            <div><label for="filmImg">스틸컷 사진 파일명</label><input type="text" id="filmImg" placeholder="예: film-20261204-1.jpg"></div>
-          </div>
-          <div class="row-2 form-group">
-            <div><label for="filmTag">상단 분류 태그</label><input type="text" id="filmTag"></div>
-            <div><label for="filmBadge">영상 길이 배지</label><input type="text" id="filmBadge"></div>
-          </div>
-          <div class="form-group"><label for="filmQuote">영상 핵심 제목</label><input type="text" id="filmQuote"></div>
-          <div class="form-group"><label for="filmText">요약 설명</label><textarea id="filmText"></textarea></div>
-          <div class="form-group"><label for="filmCredit">출연 · 제작 표기</label><input type="text" id="filmCredit"></div>
-        </div>
-      </details>
-
-      <!-- 06. 시와 문장들 -->
-      <details class="card" id="card-writing">
-        <summary>06. 시와 문장들</summary>
-        <div class="card-body">
-          <div class="row-2 form-group">
-            <div><label for="writeUrl">연결할 상세 파일명</label><input type="text" id="writeUrl"></div>
-            <div><label for="poemPoet">시인 · 필자 표기</label><input type="text" id="poemPoet"></div>
-          </div>
-          <div class="form-group"><label for="poemTitle">시(문학) 제목</label><input type="text" id="poemTitle"></div>
-          <div class="form-group"><label for="poemBody">메인 카드에 실릴 시 본문</label><textarea id="poemBody"></textarea></div>
-          <div class="form-group"><label for="writeNoteTitle">오른쪽 시작(詩作) 메모 제목</label><input type="text" id="writeNoteTitle"></div>
-          <div class="form-group"><label for="writeNoteText">오른쪽 시작 메모 요약글</label><textarea id="writeNoteText"></textarea></div>
-        </div>
-      </details>
-
-      <!-- 07. 춘천의 표정 -->
-      <details class="card" id="card-moments">
-        <summary>07. 춘천의 표정</summary>
-        <div class="card-body">
-          <div class="row-2 form-group">
-            <div><label for="momentUrl">연결할 상세 파일명</label><input type="text" id="momentUrl"></div>
-            <div><label for="momentImg">대표 사진 파일명</label><input type="text" id="momentImg" placeholder="예: photo-20261204-1.jpg"></div>
-          </div>
-          <div class="row-2 form-group">
-            <div><label for="momentKicker">상단 분류 표기</label><input type="text" id="momentKicker"></div>
-            <div><label for="momentCredit">사진 기록 표기</label><input type="text" id="momentCredit"></div>
-          </div>
-          <div class="form-group"><label for="momentTitle">포토 에세이 제목</label><input type="text" id="momentTitle"></div>
-          <div class="form-group"><label for="momentDesc">요약 설명</label><textarea id="momentDesc"></textarea></div>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- ==================== 탭 3: 메뉴·지난 지면 목록 (articles.js) ==================== -->
+  <!-- ==================== 탭 2: 메뉴·지난 지면 목록 (articles.js) ==================== -->
   <section id="tab-articles" class="tab-panel">
     <div class="wrap">
       <div class="guide-banner">
         <div>
-          <strong>사용법:</strong> 1번 탭에서 기사를 저장하면 이곳에 자동으로 추가됩니다. 아래 <strong>[목록 파일(articles.js) 저장]</strong>을 눌러 깃허브에 올리면 <strong>상단 7개 메뉴 세부 페이지와 지난 지면(archive.html)</strong>에 즉시 반영됩니다.
+          <strong>사용법:</strong> 1번 탭에서 기사를 저장하면 이곳에 자동으로 추가됩니다. 아래 <strong>[목록 파일(articles.js) 저장]</strong>을 눌러 깃허브에 올리면 <strong>메인화면(index.html)과 상단 메뉴·지난 지면(archive.html)</strong>에 즉시 반영됩니다.
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <label class="reset-btn" style="margin:0; cursor:pointer;">
@@ -969,16 +963,85 @@
     </div>
   </section>
 
-  <!-- 메인화면 탭 전용 하단 고정 바 -->
-  <div class="floating-bar" id="mainFloatingBar">
-    <button type="button" class="btn-secondary" onclick="previewIndex()">메인 새 탭 미리보기</button>
-    <button type="button" class="btn-primary" onclick="downloadIndex()">완성된 index.html 파일 저장</button>
-  </div>
-
-  <!-- 3번 탭 전용 하단 고정 바 -->
+  <!-- 2번 탭 전용 하단 고정 바 -->
   <div class="floating-bar" id="articlesFloatingBar">
     <button type="button" class="btn-primary" onclick="downloadArticlesJs()">목록 파일(articles.js) 저장</button>
   </div>
+
+  <!-- ==================== 탭 3: 문화 캘린더 (calendar.js) ==================== -->
+  <section id="tab-calendar" class="tab-panel">
+    <div class="wrap">
+      <div class="guide-banner">
+        <div>
+          <strong>사용법:</strong> 매주 월요일 아침 제미나이 예약 브리핑으로 받은 춘천 전시·공연 일정을 아래에 추가한 뒤 <strong>[캘린더 파일(calendar.js) 저장]</strong>을 눌러 깃허브에 올리세요. (종료일이 지난 일정은 메인화면에서 자동으로 숨겨집니다.)
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <label class="reset-btn" style="margin:0; cursor:pointer;">
+            기존 calendar.js 불러오기
+            <input type="file" accept=".js" style="display:none;" onchange="importCalendarJs(this)">
+          </label>
+          <button type="button" class="reset-btn" onclick="resetCalendarList()">기본 샘플로 초기화</button>
+        </div>
+      </div>
+
+      <div class="section-box" style="margin-top:0; margin-bottom:24px;">
+        <h2>새 문화 일정 등록하기</h2>
+        <div class="row-3 form-group">
+          <div>
+            <label for="calGenre">장르</label>
+            <select id="calGenre">
+              <option value="전시">전시</option>
+              <option value="공연">공연</option>
+              <option value="문학·강연">문학·강연</option>
+              <option value="마켓·축제">마켓·축제</option>
+            </select>
+          </div>
+          <div>
+            <label for="calStart">시작일 (YYYY-MM-DD)</label>
+            <input type="text" id="calStart" placeholder="예: 2026-12-12">
+          </div>
+          <div>
+            <label for="calEnd">종료일 <small>(하루짜리는 비워두세요)</small></label>
+            <input type="text" id="calEnd" placeholder="예: 2026-12-20">
+          </div>
+        </div>
+        <div class="row-2 form-group">
+          <div>
+            <label for="calTitle">행사 · 전시 · 공연명</label>
+            <input type="text" id="calTitle" placeholder="예: 춘천시립국악단 송년 특별 연주회">
+          </div>
+          <div>
+            <label for="calVenue">장소</label>
+            <input type="text" id="calVenue" placeholder="예: 춘천문화예술회관">
+          </div>
+        </div>
+        <div class="row-2 form-group" style="margin-bottom:14px;">
+          <div>
+            <label for="calLink">연결 링크 <small>(초대장 파일명 또는 외부 안내 주소 · 선택)</small></label>
+            <input type="text" id="calLink" placeholder="예: invitation-20261212.html 또는 https://...">
+          </div>
+          <div>
+            <label for="calLinkLabel">링크 버튼 문구 <small>(기본: 초대장 읽기 / 자세히 보기)</small></label>
+            <input type="text" id="calLinkLabel" placeholder="예: 초대장 읽기">
+          </div>
+        </div>
+        <button type="button" class="btn-primary" style="padding:10px 20px; font-size:0.88rem;" onclick="addCalendarEvent()">+ 캘린더 목록에 추가</button>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+        <strong style="font-size:0.95rem;">등록된 문화 캘린더 일정 (<span id="calMgrCount">0</span>건)</strong>
+        <span style="font-size:0.82rem; color:var(--muted);">메인화면에서는 오늘 이후 일정만 시작일순으로 자동 정렬됩니다.</span>
+      </div>
+
+      <ul class="article-mgr-list" id="calMgrList"></ul>
+    </div>
+  </section>
+
+  <!-- 3번 탭 전용 하단 고정 바 -->
+  <div class="floating-bar" id="calendarFloatingBar">
+    <button type="button" class="btn-primary" onclick="downloadCalendarJs()">캘린더 파일(calendar.js) 저장</button>
+  </div>
+
 
   <div id="toast" class="toast" role="status"></div>
 
@@ -986,109 +1049,6 @@
     const FAVICON_HREF = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161616'/%3E%3Cpolygon points='17,12 22,17 17,22 12,17' fill='%23FFFFFF'/%3E%3Cpolygon points='13,27 21,24 21,52 13,52' fill='%238C3B2B'/%3E%3Cpath d='M28 52V20h7l12 20V20h7v32h-7L35 32v20h-7z' fill='%23F3F0E8'/%3E%3C/svg%3E";
     const DEFAULT_META_DESC = "춘천의 예술과 사람, 문화와 일상을 기록하는 웹진 춘천IN. 지역 예술가와 시민, 공간과 도시의 이야기를 사진과 글로 담습니다.";
     const OG_DESC_CONTENT = "춘천의 예술과 사람, 문화와 일상을 기록하는 웹진 춘천IN.";
-    const STORAGE_KEY = 'chuncheonin_main_v2';
-
-    const SECTION_NAMES = {
-      siseon: '춘천in터뷰',
-      bangdam: '춘천 문화 읽기',
-      invitation: '초대장의 뒷면',
-      gallery: '작품이 머무는 자리',
-      studio: '작업실의 불빛',
-      writing: '시와 문장들',
-      moments: '춘천의 표정'
-    };
-
-    const SVG_COVER = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 800'><defs><linearGradient id='g0' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23453e35'/><stop offset='55%' stop-color='%237d7263'/><stop offset='100%' stop-color='%23292520'/></linearGradient></defs><rect width='1280' height='800' fill='url(%23g0)'/><rect x='220' y='160' width='420' height='480' fill='%23dcd6c8' opacity='0.85'/><path d='M260 540 Q 410 320, 590 480' fill='none' stroke='%238c3b2b' stroke-width='14'/><circle cx='880' cy='380' r='85' fill='%231f1c18' opacity='0.75'/></svg>";
-    const SVG_GAL = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='%23d8d2c5'/><path d='M80 460 Q 320 220, 680 410' fill='none' stroke='%232e353b' stroke-width='22' opacity='0.7'/><circle cx='560' cy='180' r='55' fill='%238c3b2b' opacity='0.65'/></svg>";
-    const SVG_FILM = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><defs><radialGradient id='st' cx='40%' cy='45%' r='65%'><stop offset='0%' stop-color='%23786a58'/><stop offset='60%' stop-color='%23332e27'/><stop offset='100%' stop-color='%23191714'/></radialGradient></defs><rect width='1280' height='720' fill='url(%23st)'/><circle cx='460' cy='310' r='78' fill='%23171513'/><path d='M300 660 C 300 470, 620 470, 620 660 Z' fill='%23171513'/></svg>";
-    const SVG_PHOTO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 750'><defs><linearGradient id='ph' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%232b2927'/><stop offset='55%' stop-color='%23615c54'/><stop offset='100%' stop-color='%231c1b19'/></linearGradient></defs><rect width='1200' height='750' fill='url(%23ph)'/><circle cx='600' cy='375' r='160' fill='none' stroke='%23e8e2d5' stroke-width='2' opacity='0.35'/></svg>";
-
-    const DEFAULTS = {
-      mainVolText: 'Vol.01 · 창간호',
-      coverSection: 'siseon',
-      coverUrl: 'cover-20261201.html',
-      coverImg: '',
-      coverTitle: '“물감이 마르는 시간만큼 / 춘천의 계절도 깊어집니다”',
-      coverLead: '삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 ○○○ 작가의 작업실을 찾았습니다. 화려한 수사 대신 묵묵히 붓을 쥐어 온 그의 작업 세계와 미발표 신작을 창간호 첫 지면에 펼칩니다.',
-      coverMeta: '대담 · 글  필진 ○○○  |  춘천IN 편집실',
-
-      siseonUrl: 'cover-20261201.html',
-      siseonImg: '',
-      siseonTitle: '“물감이 마르는 시간만큼 춘천의 계절도 깊어집니다”',
-      siseonDesc: '삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 ○○○ 작가의 작업실을 찾았습니다. 화려한 수사 대신 묵묵히 붓을 쥐어 온 그의 작업 세계와 미발표 신작을 전합니다.',
-      siseonCredit: '대담 · 글  필진 ○○○  |  춘천IN 편집실',
-
-      bangdamUrl: 'bangdam-20261201.html',
-      bangdamCredit: '글 · 춘천 토박이 필진 ○○○',
-      bangdamTitle: '“축제 예산 수백억 시대에 정작 춘천 골목의 작은 불빛은 왜 하나둘 꺼져가는가”',
-      bangdamBody: '외지 관광객 숫자를 세는 행정 보고서에는 춘천 사람이 보이지 않습니다. 일회성 행사가 지나간 자리에 남는 것은 무엇인지, 1년 내내 이 동네에서 숨 쉬며 작업하는 예술가와 동네 책방, 소극장이 버틸 수 있는 진짜 문화도시의 조건을 짚습니다.',
-
-      inv1Badge: '[초대 중]',
-      inv1Start: '2026-12-04',
-      inv1End: '2026-12-13',
-      inv1Title: '사진전 《물의 기억》 — 소양강 물안개 너머의 시간',
-      inv1Url: 'invitation-20261201.html',
-      inv1Quote: '“거창한 개막식은 없습니다. 전시장 한켠에 따뜻한 차를 준비해 두었습니다. 오래된 춘천의 물길을 기억하시는 분들과 조용히 인사를 나누고 싶습니다.”',
-      inv1DateText: '2026년 12월 4일(금) – 12월 13일(일), 10:00–18:00',
-      inv1Place: '춘천 원도심 전시공간 (무료 관람)',
-      inv1WalkTitle: '작가의 춘천 산책길 두 줄',
-      inv1BtnText: '초대장 자세히 보기 →',
-      inv1Walk: '전시를 보신 뒤 도보 5분 거리의 옛 약사천 골목길을 따라 걸어보세요. 해 질 녘 붉게 물드는 봉의산 능선이 가장 잘 보이는 자리입니다.',
-
-      inv2Badge: '[초대 중 · 홍보 영상]',
-      inv2Start: '2026-12-10',
-      inv2End: '',
-      inv2Title: '겨울밤 어쿠스틱 낭독 공연 《강변의 노래》',
-      inv2Url: 'https://www.youtube.com',
-      inv2Quote: '“추운 겨울밤, 작은 소극장에 모여 시 한 편과 통기타 선율을 나눕니다. 연습실 리허설 현장과 초대 인사말을 짧은 영상에 먼저 담았습니다.”',
-      inv2DateText: '2026년 12월 10일(목) 오후 7시',
-      inv2Place: '춘천 소극장 무대 (선착순 자유 입장)',
-      inv2WalkTitle: '공연 안내 한 줄',
-      inv2BtnText: '공연 홍보 동영상 보러가기 ▶',
-      inv2Walk: '춘천에서 활동하는 시인과 지역 음악인이 함께 꾸미는 소규모 겨울 밤 무대입니다. 아래 링크를 누르시면 홍보 동영상으로 바로 이동합니다.',
-
-      inv3Badge: '[초대 중]',
-      inv3Start: '2026-12-18',
-      inv3End: '2026-12-20',
-      inv3Title: '오픈 스튜디오 — 흙과 나무가 만나는 겨울 작업실',
-      inv3Url: 'invitation-20261201.html',
-      inv3Quote: '“한 해 동안 가마에서 꺼낸 그릇과 깎아둔 나무 소품을 작업실 선반 그대로 펼쳐놓습니다. 지나가는 길에 들러 따뜻한 차 한 잔 드시고 가세요.”',
-      inv3DateText: '2026년 12월 18일(금) – 12월 20일(일), 13:00–18:00',
-      inv3Place: '춘천시 서면 작업실',
-      inv3WalkTitle: '작업실 오시는 길 두 줄',
-      inv3BtnText: '초대장 자세히 보기 →',
-      inv3Walk: '의암호 강변도로를 따라 서면으로 접어들면 겨울 강바람이 한결 고요해집니다. 작업실 마당에 주차하실 수 있습니다.',
-
-      galUrl: 'gallery-20261201.html',
-      galImg: '',
-      galArtist: '서양화 · ○○○ 작가',
-      galSpec: '캔버스에 한지 배접 후 유채 · 90.9 × 72.7cm',
-      galTitle: '북한강의 새벽빛, 2026',
-      galNote: '캔버스 위에 겹겹이 쌓아 올린 한지 질감으로 의암호의 새벽 공기를 담아낸 연작입니다. 물안개가 걷히기 직전의 고요한 푸른빛을 화폭에 붙들었습니다.',
-
-      filmUrl: 'film-20261201.html',
-      filmImg: '',
-      filmTag: '작업실 기록 #01 · 음악 · 춘천 밴드',
-      filmBadge: '4K DOCUMENTARY · 05:40',
-      filmQuote: '“작은 연습실 방음벽 너머로, 오늘도 우리만의 노래를 씁니다.”',
-      filmText: '지역에서 자기 음악을 만들고 무대를 지켜가는 춘천 음악가들의 연습실을 찾았습니다. 악기를 조율하는 손끝과 담담한 인터뷰를 4K 화면으로 전합니다.',
-      filmCredit: '출연 · 춘천 음악인 ○○○  |  촬영·편집 춘천IN',
-
-      writeUrl: 'essay-20261201.html',
-      poemPoet: '시 · ○○○ 시인',
-      poemTitle: '소양강 아침 안개',
-      poemBody: '물 위로 먼저 깨어난 빛이\n밤새 잠든 돌다리를 건넌다\n\n말없이 오래 머문 자리마다\n낮은 숨결이 피어오르고\n\n누군가 밤새 깎아낸 문장 하나가\n강물 끝에 조용히 닿는다',
-      writeNoteTitle: '새벽 강변을 걸으며 건져 올린 춘천의 문장',
-      writeNoteText: '바쁘게 스쳐 지나가는 일상 속에서 잠시 걸음을 멈추고 숨을 고르게 하는 시 한 편과 산문을 격주로 싣습니다. 이번 호에는 소양강 물안개 속에서 길어 올린 ○○○ 시인의 신작과 짧은 시작 노트를 함께 전합니다.',
-
-      momentUrl: 'photo-20261201.html',
-      momentImg: '',
-      momentKicker: '현장 포토 에세이 · 무대 뒤의 손길',
-      momentCredit: '사진 기록 · 춘천IN',
-      momentTitle: '공연이 시작되기 십 분 전, 조용히 숨을 고르는 시간',
-      momentDesc: '글로는 다 담기지 않는 예술가들의 표정, 물감 묻은 앞치마, 악기를 고르는 손끝을 사진으로 엮었습니다. 매호 필진들의 글과 나란히 호흡하는 시각 기록입니다.'
-    };
-
     function showToast(msg) {
       const el = document.getElementById('toast');
       if (!el) return;
@@ -1100,17 +1060,18 @@
 
     function switchTab(tab) {
       const isEdit = tab === 'edit';
-      const isMain = tab === 'main';
       const isArticles = tab === 'articles';
+      const isCalendar = tab === 'calendar';
       document.getElementById('tab-edit').classList.toggle('active', isEdit);
-      document.getElementById('tab-main').classList.toggle('active', isMain);
       document.getElementById('tab-articles').classList.toggle('active', isArticles);
+      document.getElementById('tab-calendar').classList.toggle('active', isCalendar);
       document.getElementById('tabBtnEdit').classList.toggle('active', isEdit);
-      document.getElementById('tabBtnMain').classList.toggle('active', isMain);
       document.getElementById('tabBtnArticles').classList.toggle('active', isArticles);
-      document.getElementById('mainFloatingBar').classList.toggle('active', isMain);
+      document.getElementById('tabBtnCalendar').classList.toggle('active', isCalendar);
       document.getElementById('articlesFloatingBar').classList.toggle('active', isArticles);
+      document.getElementById('calendarFloatingBar').classList.toggle('active', isCalendar);
       if (isArticles) renderArticlesManager();
+      if (isCalendar) renderCalendarManager();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1146,7 +1107,7 @@
     }
 
     function clearArticleForm() {
-      if (!confirm('1번 탭의 기사 입력 내용을 비울까요? (2번 탭 메인화면 데이터는 유지됩니다)')) return;
+      if (!confirm('1번 탭의 기사 입력 내용을 비울까요? (2번 탭 기사 목록 데이터는 유지됩니다)')) return;
       ['title', 'subtitle', 'heroImg', 'heroCap', 'youtubeUrl', 'bodyText', 'infoLine1', 'infoLine2', 'accountInfo', 'kakaoPayUrl'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
@@ -1297,9 +1258,185 @@
       const willShow = (typeof forceState === 'boolean') ? forceState : !bar.classList.contains('show');
       bar.classList.toggle('show', willShow);
       if (willShow) {
+        toggleCompareBar(false);
+        toggleVideoBar(false);
         const input = document.getElementById('inlinePhotoFile');
         if (input) input.focus();
       }
+    }
+
+    function toggleCompareBar(forceState) {
+      const bar = document.getElementById('compareInsertBar');
+      if (!bar) return;
+      const willShow = (typeof forceState === 'boolean') ? forceState : !bar.classList.contains('show');
+      bar.classList.toggle('show', willShow);
+      if (willShow) {
+        const pBar = document.getElementById('photoInsertBar');
+        if (pBar) pBar.classList.remove('show');
+        const vBar = document.getElementById('videoInsertBar');
+        if (vBar) vBar.classList.remove('show');
+        const input = document.getElementById('cmpBeforeFile');
+        if (input) input.focus();
+      }
+    }
+
+    function toggleVideoBar(forceState) {
+      const bar = document.getElementById('videoInsertBar');
+      if (!bar) return;
+      const willShow = (typeof forceState === 'boolean') ? forceState : !bar.classList.contains('show');
+      bar.classList.toggle('show', willShow);
+      if (willShow) {
+        const pBar = document.getElementById('photoInsertBar');
+        if (pBar) pBar.classList.remove('show');
+        const cBar = document.getElementById('compareInsertBar');
+        if (cBar) cBar.classList.remove('show');
+        const input = document.getElementById('inlineVideoUrl');
+        if (input) input.focus();
+      }
+    }
+
+    function insertVideoFromBar() {
+      const urlVal = val('inlineVideoUrl');
+      const capVal = val('inlineVideoCap');
+      const ytId = extractYoutubeId(urlVal);
+      if (!ytId) {
+        showToast('올바른 유튜브 또는 유튜브 숏츠 주소를 입력해 주세요.');
+        const input = document.getElementById('inlineVideoUrl');
+        if (input) input.focus();
+        return;
+      }
+      const tag = capVal ? `[영상: ${urlVal} | ${capVal}]` : `[영상: ${urlVal}]`;
+      const ta = document.getElementById('bodyText');
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      let before = ta.value.slice(0, start);
+      let after = ta.value.slice(end);
+      if (before.length > 0) before = before.replace(/\n*$/, '\n\n');
+      if (after.length > 0) after = after.replace(/^\n*/, '\n\n');
+      ta.value = before + tag + after;
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = before.length + tag.length;
+
+      document.getElementById('inlineVideoUrl').value = '';
+      document.getElementById('inlineVideoCap').value = '';
+      toggleVideoBar(false);
+      updateLivePreview();
+      showToast('본문에 영상이 삽입되었습니다.');
+    }
+
+    function buildInlineVideoHtml(inner) {
+      const parts = inner.split('|').map(s => s.trim());
+      const rawUrl = parts[0] || '';
+      const ytId = extractYoutubeId(rawUrl);
+      const cap = parts[1] ? escapeHtml(parts[1]) : '';
+      const isShorts = /youtube\.com\/shorts\//i.test(rawUrl);
+      if (!ytId) {
+        return `<p>[영상 주소를 확인해 주세요: ${escapeHtml(rawUrl)}]</p>`;
+      }
+      return `<figure class="inline-video" data-video-url="${escapeHtml(rawUrl)}">
+        <div class="video-frame${isShorts ? ' is-vertical' : ''}">
+          <iframe src="https://www.youtube.com/embed/${ytId}?rel=0" title="${cap || '춘천IN 현장 영상'}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        ${cap ? `<figcaption>${cap}</figcaption>` : ''}
+      </figure>`;
+    }
+
+    function insertCompareFromBar() {
+      const bFile = val('cmpBeforeFile');
+      const aFile = val('cmpAfterFile');
+      const bLabel = val('cmpBeforeLabel') || '과거 기록';
+      const aLabel = val('cmpAfterLabel') || '2026년 현재';
+      const cap = val('cmpCaption');
+      if (!bFile || !aFile) {
+        showToast('과거 사진과 현재 사진 파일명을 모두 입력해 주세요.');
+        return;
+      }
+      const tag = cap
+        ? `[비교: ${bFile} | ${aFile} | ${bLabel} | ${aLabel} | ${cap}]`
+        : `[비교: ${bFile} | ${aFile} | ${bLabel} | ${aLabel}]`;
+      const ta = document.getElementById('bodyText');
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      let before = ta.value.slice(0, start);
+      let after = ta.value.slice(end);
+      if (before.length > 0) before = before.replace(/\n*$/, '\n\n');
+      if (after.length > 0) after = after.replace(/^\n*/, '\n\n');
+      ta.value = before + tag + after;
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = before.length + tag.length;
+
+      document.getElementById('cmpBeforeFile').value = '';
+      document.getElementById('cmpAfterFile').value = '';
+      document.getElementById('cmpCaption').value = '';
+      toggleCompareBar(false);
+      updateLivePreview();
+      showToast('본문에 비교 슬라이더가 삽입되었습니다.');
+    }
+
+    function buildCompareSliderHtml(inner) {
+      const parts = inner.split('|').map(s => s.trim());
+      let bImg = parts[0] || '';
+      let aImg = parts[1] || '';
+      if (bImg && !bImg.startsWith('images/') && !bImg.startsWith('http')) bImg = 'images/' + bImg;
+      if (aImg && !aImg.startsWith('images/') && !aImg.startsWith('http')) aImg = 'images/' + aImg;
+      const bLabel = escapeHtml(parts[2] || '과거 기록');
+      const aLabel = escapeHtml(parts[3] || '2026년 현재');
+      const cap = parts[4] ? escapeHtml(parts[4]) : '';
+      return `<figure class="ba-slider-wrap">
+        <div class="ba-slider" data-start="50">
+          <img class="ba-img" src="${escapeHtml(aImg)}" alt="${aLabel}">
+          <span class="ba-label after">${aLabel}</span>
+          <div class="ba-before-wrap">
+            <img class="ba-img" src="${escapeHtml(bImg)}" alt="${bLabel}">
+          </div>
+          <span class="ba-label before">${bLabel}</span>
+          <div class="ba-handle" aria-hidden="true">
+            <div class="ba-knob">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-7px;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+        </div>
+        ${cap ? `<figcaption class="ba-caption">${cap}</figcaption>` : ''}
+      </figure>`;
+    }
+
+    function initBaSliders(root) {
+      (root || document).querySelectorAll('.ba-slider').forEach((slider) => {
+        if (slider.dataset.baInit) return;
+        slider.dataset.baInit = '1';
+        const beforeWrap = slider.querySelector('.ba-before-wrap');
+        const handle = slider.querySelector('.ba-handle');
+        let isDragging = false;
+        const updatePosition = (clientX) => {
+          const rect = slider.getBoundingClientRect();
+          let percent = ((clientX - rect.left) / rect.width) * 100;
+          percent = Math.max(0, Math.min(100, percent));
+          beforeWrap.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+          handle.style.left = `${percent}%`;
+        };
+        const startPercent = parseFloat(slider.dataset.start) || 50;
+        beforeWrap.style.clipPath = `inset(0 ${100 - startPercent}% 0 0)`;
+        handle.style.left = `${startPercent}%`;
+        slider.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          slider.classList.add('dragging');
+          slider.setPointerCapture(e.pointerId);
+          updatePosition(e.clientX);
+        });
+        slider.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          updatePosition(e.clientX);
+        });
+        const stopDrag = (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          slider.classList.remove('dragging');
+          if (slider.hasPointerCapture(e.pointerId)) slider.releasePointerCapture(e.pointerId);
+        };
+        slider.addEventListener('pointerup', stopDrag);
+        slider.addEventListener('pointercancel', stopDrag);
+      });
     }
 
     function insertPhotoFromBar() {
@@ -1373,6 +1510,12 @@
           const quoteText = escapeHtml(line.slice(2).trim()).replace(/\n/g, '<br>');
           return `<blockquote class="pull-quote">${quoteText}</blockquote>`;
         }
+        if (line.startsWith('[영상:') && line.endsWith(']')) {
+          return buildInlineVideoHtml(line.slice(4, -1).trim());
+        }
+        if (line.startsWith('[비교:') && line.endsWith(']')) {
+          return buildCompareSliderHtml(line.slice(4, -1).trim());
+        }
         if (line.startsWith('[사진:') && line.endsWith(']')) {
           const inner = line.slice(4, -1).trim();
           const parts = inner.split('|');
@@ -1394,106 +1537,13 @@
       }).filter(Boolean).join('\n');
 
       previewEl.innerHTML = html;
+      initBaSliders(previewEl);
     }
 
     function extractYoutubeId(url) {
       if (!url) return '';
       const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       return m ? m[1] : '';
-    }
-
-    /* ==================== 핵심: 기사 작성 → 메인화면 자동 연동 ==================== */
-    function syncToMain(moveTab) {
-      const catParts = document.getElementById('category').value.split('|');
-      const secId = catParts[2];
-      const secName = catParts[3];
-
-      const filename = val('filename') || 'article.html';
-      const vol = val('volText') || 'Vol.01 · 창간호';
-      const meta = val('metaText');
-      const rawTitle = val('title');
-      const plainTitle = rawTitle.replace(/\s*\/\s*/g, ' ');
-      const subtitle = val('subtitle');
-      const heroImg = val('heroImg');
-      const infoLine1 = val('infoLine1');
-      const infoLine2 = val('infoLine2');
-      const alsoCover = document.getElementById('alsoSetCover').checked;
-
-      if (!rawTitle) {
-        showToast('먼저 5번 기사 대제목을 입력해 주세요.');
-        return false;
-      }
-
-      document.getElementById('mainVolText').value = vol;
-
-      // 해당 코너 칸에 자동 입력
-      if (secId === 'siseon') {
-        document.getElementById('siseonUrl').value = filename;
-        if (heroImg) document.getElementById('siseonImg').value = heroImg;
-        document.getElementById('siseonTitle').value = plainTitle;
-        if (subtitle) document.getElementById('siseonDesc').value = subtitle;
-        if (meta) document.getElementById('siseonCredit').value = meta;
-      } else if (secId === 'bangdam') {
-        document.getElementById('bangdamUrl').value = filename;
-        document.getElementById('bangdamTitle').value = plainTitle;
-        if (subtitle) document.getElementById('bangdamBody').value = subtitle;
-        if (meta) document.getElementById('bangdamCredit').value = meta;
-      } else if (secId === 'invitation') {
-        document.getElementById('inv1Url').value = filename;
-        document.getElementById('inv1Title').value = plainTitle;
-        if (subtitle) document.getElementById('inv1Quote').value = subtitle;
-        if (infoLine1) document.getElementById('inv1DateText').value = infoLine1;
-        if (infoLine2) document.getElementById('inv1Place').value = infoLine2;
-      } else if (secId === 'gallery') {
-        document.getElementById('galUrl').value = filename;
-        if (heroImg) document.getElementById('galImg').value = heroImg;
-        document.getElementById('galTitle').value = plainTitle;
-        if (subtitle) document.getElementById('galNote').value = subtitle;
-        if (infoLine1) document.getElementById('galArtist').value = infoLine1;
-        if (infoLine2) document.getElementById('galSpec').value = infoLine2;
-      } else if (secId === 'studio') {
-        document.getElementById('filmUrl').value = filename;
-        if (heroImg) document.getElementById('filmImg').value = heroImg;
-        document.getElementById('filmQuote').value = plainTitle;
-        if (subtitle) document.getElementById('filmText').value = subtitle;
-        if (meta) document.getElementById('filmCredit').value = meta;
-      } else if (secId === 'writing') {
-        document.getElementById('writeUrl').value = filename;
-        document.getElementById('poemTitle').value = plainTitle;
-        document.getElementById('writeNoteTitle').value = plainTitle;
-        if (subtitle) document.getElementById('writeNoteText').value = subtitle;
-        if (meta) document.getElementById('poemPoet').value = meta.split('|')[0].trim();
-      } else if (secId === 'moments') {
-        document.getElementById('momentUrl').value = filename;
-        if (heroImg) document.getElementById('momentImg').value = heroImg;
-        document.getElementById('momentTitle').value = plainTitle;
-        if (subtitle) document.getElementById('momentDesc').value = subtitle;
-        if (meta) document.getElementById('momentCredit').value = meta;
-      }
-
-      // 커버스토리 동시 반영 체크 시
-      if (alsoCover) {
-        document.getElementById('coverSection').value = secId;
-        document.getElementById('coverUrl').value = filename;
-        if (heroImg) document.getElementById('coverImg').value = heroImg;
-        document.getElementById('coverTitle').value = rawTitle;
-        if (subtitle) document.getElementById('coverLead').value = subtitle;
-        if (meta) document.getElementById('coverMeta').value = meta;
-      }
-
-      saveMainForm();
-
-      // 해당 카드 열어두기
-      const cardEl = document.getElementById('card-' + secId);
-      if (cardEl) cardEl.open = true;
-
-      if (moveTab) {
-        switchTab('main');
-      }
-      showToast(alsoCover
-        ? `[${secName}] 및 커버스토리에 자동 반영되었습니다! 2번 탭에서 index.html을 저장하세요.`
-        : `[${secName}] 코너에 자동 반영되었습니다! 2번 탭에서 index.html을 저장하세요.`);
-      return true;
     }
 
     /* ==================== 1번 탭: 상세 기사 생성 ==================== */
@@ -1517,6 +1567,12 @@
           const quoteText = escapeHtml(line.slice(2).trim()).replace(/\n/g, '<br>');
           return `<blockquote class="pull-quote">${quoteText}</blockquote>`;
         }
+        if (line.startsWith('[영상:') && line.endsWith(']')) {
+          return buildInlineVideoHtml(line.slice(4, -1).trim());
+        }
+        if (line.startsWith('[비교:') && line.endsWith(']')) {
+          return buildCompareSliderHtml(line.slice(4, -1).trim());
+        }
         if (line.startsWith('[사진:') && line.endsWith(']')) {
           const inner = line.slice(4, -1).trim();
           const parts = inner.split('|');
@@ -1533,9 +1589,37 @@
       }).filter(Boolean).join('\n\n      ');
     }
 
+    function collectArticleDraft() {
+      return {
+        category: val('category'),
+        filename: val('filename'),
+        volText: val('volText'),
+        metaText: val('metaText'),
+        title: val('title'),
+        subtitle: val('subtitle'),
+        heroImg: val('heroImg'),
+        heroCap: val('heroCap'),
+        youtubeUrl: val('youtubeUrl'),
+        bodyText: document.getElementById('bodyText') ? document.getElementById('bodyText').value : '',
+        infoTitle: val('infoTitle'),
+        infoLine1: val('infoLine1'),
+        infoLine2: val('infoLine2'),
+        accountInfo: val('accountInfo'),
+        kakaoPayUrl: val('kakaoPayUrl'),
+        artInvStart: val('artInvStart'),
+        artInvEnd: val('artInvEnd'),
+        artFilmBadge: val('artFilmBadge'),
+        alsoSetCover: document.getElementById('alsoSetCover') ? document.getElementById('alsoSetCover').checked : false
+      };
+    }
+
     function buildArticleHtml() {
+      const sourceObj = collectArticleDraft();
+      const safeSourceJson = JSON.stringify(sourceObj).replace(/<\//g, '<\\/');
       const catParts = document.getElementById('category').value.split('|');
       const kicker = catParts[1];
+      const catId = catParts[2] || 'siseon';
+      const catName = catParts[3] || '춘천in터뷰';
       const volText = escapeHtml(val('volText') || 'Vol.01 · 창간호');
       const metaText = escapeHtml(val('metaText'));
 
@@ -1549,6 +1633,9 @@
       const subtitle = escapeHtml(val('subtitle'));
       const metaDesc = subtitle || DEFAULT_META_DESC;
       const heroCap = escapeHtml(val('heroCap'));
+      const artInvStart = escapeHtml(val('artInvStart'));
+      const artInvEnd = escapeHtml(val('artInvEnd'));
+      const artFilmBadge = escapeHtml(val('artFilmBadge'));
 
       let heroImg = val('heroImg');
       if (heroImg && !heroImg.startsWith('images/') && !heroImg.startsWith('http') && !heroImg.startsWith('data:')) {
@@ -1568,23 +1655,26 @@
 
       let mediaHtml = '';
       if (ytId) {
-        mediaHtml = `<figure class="hero-figure">
+        const badgePrefix = artFilmBadge ? `<span style="display:inline-block; margin-right:8px; color:var(--accent); font-weight:700;">[${artFilmBadge}]</span>` : '';
+        const videoCapHtml = (badgePrefix || heroCap) ? `<figcaption class="hero-caption">${badgePrefix}${heroCap}</figcaption>` : '';
+        mediaHtml = `<figure class="hero-figure"${artFilmBadge ? ` data-film-badge="${artFilmBadge}"` : ''}>
       <div style="position:relative; aspect-ratio:16/9; background:#161616;">
         <iframe src="https://www.youtube.com/embed/${ytId}?rel=0" title="${pageTitle}" style="position:absolute; inset:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
-      <figcaption class="hero-caption"><span>${heroCap || pageTitle}</span><span>영상 · 춘천IN (무단 전재·복제 금지)</span></figcaption>
+      ${videoCapHtml}
     </figure>`;
       } else if (heroImg) {
         mediaHtml = `<figure class="hero-figure">
       <img src="${escapeHtml(heroImg)}" alt="${heroCap || pageTitle}" class="darkroom-trigger" data-caption="${heroCap || pageTitle}">
-      <figcaption class="hero-caption"><span>${heroCap || pageTitle}</span><span>사진 클릭 시 크게 보기 · 무단 전재 금지</span></figcaption>
+      ${heroCap ? `<figcaption class="hero-caption">${heroCap}</figcaption>` : ''}
     </figure>`;
       }
 
       const bodyHtml = formatBody(document.getElementById('bodyText').value);
 
       const infoTitle = escapeHtml(val('infoTitle'));
-      const infoLine1 = escapeHtml(val('infoLine1'));
+      const rawInfoLine1 = escapeHtml(val('infoLine1'));
+      const effectiveInfoLine1 = rawInfoLine1 || ((catId === 'invitation' && artInvStart) ? `일시 : ${artInvStart}${artInvEnd ? ' ~ ' + artInvEnd : ''}` : '');
       const infoLine2 = escapeHtml(val('infoLine2'));
       const accountInfo = escapeHtml(val('accountInfo'));
       const kakaoPayUrl = escapeHtml(val('kakaoPayUrl'));
@@ -1618,10 +1708,10 @@
       }
 
       let infoBoxHtml = '';
-      if (infoLine1 || infoLine2 || hasSupport) {
+      if (effectiveInfoLine1 || infoLine2 || hasSupport) {
         infoBoxHtml = `<aside class="info-box">
       <p class="info-box-title">${infoTitle}</p>
-      ${infoLine1 ? `<p>${infoLine1}</p>` : ''}
+      ${effectiveInfoLine1 ? `<p>${effectiveInfoLine1}</p>` : ''}
       ${infoLine2 ? `<p>${infoLine2}</p>` : ''}
       ${supportDrawerHtml}
     </aside>`;
@@ -1632,6 +1722,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TR3CTJML"><\/script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  <\/script>
+  <!-- End Google Tag Manager -->
   <title>${pageTitle} — 춘천IN</title>
   <meta name="description" content="${metaDesc}">
   <link rel="icon" type="image/svg+xml" href="${FAVICON_HREF}">
@@ -1673,58 +1771,77 @@
     a { color: inherit; text-decoration: none; }
     img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
     header {
-      background-color: var(--band-dark);
-      color: var(--text-light);
-      padding: 20px 6vw;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #111111;
+      color: #FFFFFF;
+      padding: 16px 5vw;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 24px;
+      flex-wrap: wrap;
+      gap: 12px 24px;
       border-bottom: 3px solid var(--accent);
     }
-    .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-    .brand-top { display: flex; align-items: center; gap: 16px; }
-    .brand-tagline { font-size: 0.78rem; letter-spacing: 0.04em; color: var(--text-light-muted); line-height: 1.3; }
+    .brand { display: flex; align-items: baseline; gap: 14px; flex-shrink: 0; }
     .logo-lockup {
       display: inline-flex; align-items: baseline; font-family: var(--font-sans);
-      font-weight: 900; font-size: 2.05rem; line-height: 1; letter-spacing: -0.03em;
-      color: var(--text-light); user-select: none;
+      font-weight: 900; font-size: 1.9rem; line-height: 1; letter-spacing: -0.04em;
+      color: #FFFFFF; user-select: none;
     }
     .logo-i-wrap { position: relative; display: inline-block; width: 0.34em; height: 0.76em; margin: 0 0.055em; }
     .logo-diamond { position: absolute; top: -0.27em; left: 50%; width: 0.23em; height: 0.23em; background-color: #FFFFFF; transform: translateX(-50%) rotate(45deg); }
     .logo-stem { display: block; width: 100%; height: 100%; background-color: var(--accent); clip-path: polygon(0 14%, 100% 0%, 100% 100%, 0% 100%); }
-    .brand-vol { font-size: 0.76rem; letter-spacing: 0.1em; color: var(--text-light-muted); border-left: 1px solid rgba(243, 240, 232, 0.22); padding-left: 16px; margin-top: 4px; }
-    .back-home { font-size: 0.86rem; color: var(--text-light-muted); transition: color 0.2s ease; }
-    .back-home:hover { color: var(--text-light); }
-    .article-wrap { max-width: 960px; margin: 0 auto; padding: 68px 6vw 100px 6vw; }
-    .article-head { max-width: 720px; margin: 0 auto 48px auto; }
-    .article-kicker { font-size: 0.8rem; letter-spacing: 0.16em; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
-    .article-title { font-family: var(--font-serif); font-size: clamp(1.85rem, 3.4vw, 2.6rem); font-weight: 400; line-height: 1.38; letter-spacing: -0.02em; margin-bottom: 18px; }
-    .article-subtitle { font-size: 1.04rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 28px; }
-    .article-meta-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); font-size: 0.84rem; color: var(--text-muted); }
-    .share-btn { background: none; border: 1px solid var(--line-strong); padding: 5px 14px; font-family: var(--font-sans); font-size: 0.8rem; color: var(--text-dark); cursor: pointer; transition: all 0.2s ease; }
+    .brand-sub { font-size: 0.76rem; letter-spacing: 0.06em; color: #9A9A9A; border-left: 1px solid rgba(255, 255, 255, 0.22); padding-left: 14px; }
+    nav ul { display: flex; list-style: none; gap: 8px 18px; font-size: 0.84rem; font-weight: 500; flex-wrap: wrap; justify-content: flex-end; }
+    nav a { color: #B8B8B8; transition: color 0.2s ease; }
+    nav a:hover, nav a.is-active-nav { color: #FFFFFF; font-weight: 700; }
+    .article-wrap { max-width: 1320px; margin: 0 auto; padding: 64px 5vw 100px 5vw; }
+    .article-head { max-width: 1040px; margin: 0 auto 48px auto; }
+    .article-kicker { font-size: 0.84rem; letter-spacing: 0.16em; color: var(--accent); font-weight: 600; margin-bottom: 16px; }
+    .article-title { font-family: var(--font-serif); font-size: clamp(2.1rem, 3.8vw, 3rem); font-weight: 400; line-height: 1.36; letter-spacing: -0.02em; margin-bottom: 20px; }
+    .article-subtitle { font-size: 1.12rem; color: var(--text-muted); line-height: 1.78; margin-bottom: 30px; }
+    .article-meta-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 18px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); font-size: 0.88rem; color: var(--text-muted); }
+    .share-btn { background: none; border: 1px solid var(--line-strong); padding: 6px 15px; font-family: var(--font-sans); font-size: 0.82rem; color: var(--text-dark); cursor: pointer; transition: all 0.2s ease; }
     .share-btn:hover { background-color: var(--band-dark); color: var(--text-light); border-color: var(--band-dark); }
-    .hero-figure { margin-bottom: 56px; background-color: var(--bg-paper); box-shadow: 0 16px 36px rgba(27, 26, 24, 0.07); }
-    .hero-figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; cursor: zoom-in; }
-    .hero-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 13px 18px; font-size: 0.8rem; color: var(--text-muted); }
-    .article-body { max-width: 720px; margin: 0 auto; font-size: 1.03rem; line-height: 1.98; color: var(--text-dark); }
-    .article-body p { margin-bottom: 26px; transition: background-color 0.25s ease; border-radius: 2px; }
+    .hero-figure { margin-bottom: 60px; background-color: transparent; text-align: center; }
+    .hero-figure img { width: auto; max-width: 100%; height: auto; max-height: 85vh; margin: 0 auto; display: block; cursor: zoom-in; }
+    .hero-caption { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); text-align: center; }
+    .article-body { max-width: 1040px; margin: 0 auto; font-size: 1.1rem; line-height: 1.98; color: var(--text-dark); }
+    .article-body p { margin-bottom: 28px; transition: background-color 0.25s ease; border-radius: 2px; }
     .article-body p.is-highlighted { background-image: linear-gradient(transparent 62%, rgba(140, 59, 43, 0.16) 62%); padding: 2px 4px; margin-left: -4px; margin-right: -4px; }
-    .article-body h2.sub-accent { font-family: var(--font-serif); font-size: 1.48rem; font-weight: 600; color: var(--accent); line-height: 1.45; margin: 56px 0 20px 0; padding-top: 16px; position: relative; }
-    .article-body h2.sub-accent::before { content: ""; position: absolute; top: 0; left: 0; width: 36px; height: 2.5px; background-color: var(--accent); }
-    .article-body h2.sub-mix { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; color: var(--text-dark); line-height: 1.5; margin: 56px 0 20px 0; }
-    .article-body h2 .hl { color: var(--accent); font-size: 1.6rem; font-weight: 700; }
+    .article-body h2.sub-accent { font-family: var(--font-serif); font-size: 1.62rem; font-weight: 600; color: var(--accent); line-height: 1.45; margin: 60px 0 22px 0; padding-top: 16px; position: relative; }
+    .article-body h2.sub-accent::before { content: ""; position: absolute; top: 0; left: 0; width: 40px; height: 2.5px; background-color: var(--accent); }
+    .article-body h2.sub-mix { font-family: var(--font-serif); font-size: 1.54rem; font-weight: 600; color: var(--text-dark); line-height: 1.5; margin: 60px 0 22px 0; }
+    .article-body h2 .hl { color: var(--accent); font-size: 1.75rem; font-weight: 700; }
     .article-body .inline-hl { color: var(--accent); font-weight: 700; }
-    .article-body h2.sub-q { font-family: var(--font-serif); font-size: 1.38rem; font-weight: 600; color: var(--text-dark); line-height: 1.5; margin: 54px 0 18px 0; }
-    .article-body h2.sub-q span { font-size: 1.65rem; color: var(--accent); margin-right: 8px; font-weight: 700; }
-    .pull-quote { background-color: var(--bg-paper); border-left: 3px solid var(--accent); padding: 28px 32px; margin: 40px 0; font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.68; color: var(--text-dark); }
-    .inline-figure { margin: 44px 0; }
-    .inline-figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; cursor: zoom-in; }
-    .inline-figure figcaption { margin-top: 10px; font-size: 0.82rem; color: var(--text-muted); }
+    .article-body h2.sub-q { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; color: var(--text-dark); line-height: 1.5; margin: 58px 0 20px 0; }
+    .article-body h2.sub-q span { font-size: 1.78rem; color: var(--accent); margin-right: 8px; font-weight: 700; }
+    .pull-quote { background-color: var(--bg-paper); border-left: 3px solid var(--accent); padding: 30px 36px; margin: 44px 0; font-family: var(--font-serif); font-size: 1.32rem; line-height: 1.72; color: var(--text-dark); }
+    .inline-figure { margin: 56px calc(50% - min(580px, 45vw)); text-align: center; }
+    .inline-figure img { width: auto; max-width: 100%; height: auto; max-height: 85vh; margin: 0 auto; display: block; cursor: zoom-in; }
+    .inline-figure figcaption { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); text-align: center; }
+    .ba-slider-wrap { margin: 56px calc(50% - min(540px, 45vw)); }
+    .ba-slider { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: ew-resize; background-color: #161616; box-shadow: 0 12px 32px rgba(27, 26, 24, 0.14); }
+    .ba-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba-before-wrap { position: absolute; inset: 0; clip-path: inset(0 50% 0 0); will-change: clip-path; }
+    .ba-label { position: absolute; top: 16px; padding: 6px 14px; background: rgba(22, 22, 22, 0.72); backdrop-filter: blur(4px); color: #F3F0E8; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; border: 1px solid rgba(243, 240, 232, 0.22); pointer-events: none; z-index: 2; }
+    .ba-label.before { left: 16px; }
+    .ba-label.after { right: 16px; }
+    .ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #FFFFFF; box-shadow: 0 0 10px rgba(0, 0, 0, 0.6); transform: translateX(-50%); pointer-events: none; z-index: 3; will-change: left; }
+    .ba-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(22, 22, 22, 0.86); border: 2px solid #FFFFFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); transition: transform 0.15s ease, background-color 0.15s ease; }
+    .ba-slider.dragging .ba-knob { transform: translate(-50%, -50%) scale(1.1); background: var(--accent); color: #FFFFFF; }
+    .ba-caption { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); text-align: center; }
+    .inline-video { margin: 52px auto; max-width: 880px; }
+    .inline-video .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #161616; box-shadow: 0 12px 32px rgba(27, 26, 24, 0.14); }
+    .inline-video .video-frame.is-vertical { max-width: 400px; aspect-ratio: 9 / 16; margin: 0 auto; }
+    .inline-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .inline-video figcaption { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); text-align: center; }
     .ink-reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.65s ease, transform 0.65s ease; }
     .ink-reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    .info-box { max-width: 720px; margin: 56px auto 0 auto; background-color: var(--bg-paper); padding: 32px 34px; border-left: 3px solid var(--accent); }
+    .info-box { max-width: 1040px; margin: 56px auto 0 auto; background-color: var(--bg-paper); padding: 32px 34px; border-left: 3px solid var(--accent); }
     .info-box-title { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
     .info-box p { font-size: 0.92rem; color: var(--text-dark); line-height: 1.8; margin-bottom: 8px; }
     .support-drawer-wrap { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
@@ -1755,7 +1872,7 @@
     .darkroom-thumb { width: 68px; height: 46px; object-fit: cover; opacity: 0.45; cursor: pointer; border: 2px solid transparent; transition: all 0.2s ease; }
     .darkroom-thumb.active { opacity: 1; border-color: var(--accent); }
 
-    .article-footer-nav { max-width: 720px; margin: 48px auto 0 auto; padding-top: 28px; border-top: 1px solid var(--line-strong); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .article-footer-nav { max-width: 1040px; margin: 48px auto 0 auto; padding-top: 28px; border-top: 1px solid var(--line-strong); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
     .nav-btn { font-size: 0.88rem; color: var(--text-dark); border-bottom: 1px solid var(--text-dark); padding-bottom: 3px; }
     .nav-btn:hover { color: var(--accent); border-color: var(--accent); }
     footer { background-color: var(--band-dark); color: var(--text-light-muted); padding: 68px 6vw 48px 6vw; border-top: 3px solid var(--accent); }
@@ -1769,25 +1886,43 @@
     .footer-bottom { padding-top: 16px; display: flex; justify-content: space-between; font-size: 0.78rem; letter-spacing: 0.04em; flex-wrap: wrap; gap: 10px; }
     .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background-color: var(--band-dark); color: var(--text-light); padding: 12px 24px; font-size: 0.86rem; border-left: 3px solid var(--accent); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 2500; }
     .toast.show { opacity: 1; }
+    @media (max-width: 1180px) {
+      header { padding: 16px 5vw; }
+      nav { width: 100%; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+      nav ul { justify-content: flex-start; gap: 8px 14px; font-size: 0.82rem; }
+    }
     @media (max-width: 768px) {
       .article-wrap { padding: 44px 6vw 76px 6vw; }
+      .article-body { font-size: 1.04rem; }
       .pull-quote, .info-box { padding: 22px 20px; }
       .footer-info { text-align: left; }
+      .brand { gap: 10px; flex-wrap: wrap; }
+      .logo-lockup { font-size: 1.65rem; }
+      .brand-sub { font-size: 0.72rem; padding-left: 10px; letter-spacing: 0.02em; }
     }
   </style>
 </head>
 <body id="top">
   <header>
     <div class="brand">
-      <div class="brand-top">
-        <a href="index.html" class="logo-lockup" aria-label="춘천IN">
-          <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
-        </a>
-        <span class="brand-vol">${volText}</span>
-      </div>
-      <p class="brand-tagline">춘천의 예술과 사람을 기록하는 웹진</p>
+      <a href="index.html" class="logo-lockup" aria-label="춘천IN">
+        <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
+      </a>
+      <span class="brand-sub">춘천의 예술과 사람을 기록하는 웹진</span>
     </div>
-    <a href="index.html" class="back-home">← 메인으로</a>
+    <nav aria-label="주요 지면 메뉴">
+      <ul>
+        <li><a href="archive.html?cat=cover">커버스토리</a></li>
+        <li><a href="archive.html?cat=siseon"${catId === 'siseon' ? ' class="is-active-nav"' : ''}>춘천in터뷰</a></li>
+        <li><a href="archive.html?cat=bangdam"${catId === 'bangdam' ? ' class="is-active-nav"' : ''}>춘천 뒷담화</a></li>
+        <li><a href="archive.html?cat=moments"${catId === 'moments' ? ' class="is-active-nav"' : ''}>춘천 리와인드</a></li>
+        <li><a href="archive.html?cat=invitation"${catId === 'invitation' ? ' class="is-active-nav"' : ''}>초대장의 뒷면</a></li>
+        <li><a href="archive.html?cat=gallery"${catId === 'gallery' ? ' class="is-active-nav"' : ''}>작품이 머무는 자리</a></li>
+        <li><a href="archive.html?cat=studio"${catId === 'studio' ? ' class="is-active-nav"' : ''}>작업실의 불빛</a></li>
+        <li><a href="archive.html?cat=writing"${catId === 'writing' ? ' class="is-active-nav"' : ''}>시와 문장들</a></li>
+        <li><a href="archive.html">지난 지면</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main class="article-wrap">
@@ -1811,7 +1946,10 @@
 
     <div class="article-footer-nav">
       <a href="index.html" class="nav-btn">← 메인 화면으로 돌아가기</a>
-      <a href="archive.html" class="nav-btn">지난 지면 목록 →</a>
+      <div style="display:flex; gap:20px; flex-wrap:wrap;">
+        <a href="archive.html?cat=${catId}" class="nav-btn">${catName} 다른 글 보기 →</a>
+        <a href="archive.html" class="nav-btn">지난 지면 전체 →</a>
+      </div>
     </div>
   </main>
 
@@ -1834,6 +1972,9 @@
         <p>
           《춘천IN》은 춘천 지역 예술인의 작품과 작업실, 문학을 기록합니다. 각 지면 하단에 안내된 작가·필자의 계좌를 통해 창작과 집필을 직접 응원하실 수 있습니다.
         </p>
+        <div style="margin-top: 18px;">
+          <a href="https://page.stibee.com/subscriptions/534992" target="_blank" rel="noopener" style="display: inline-block; background-color: #8C3B2B; color: #FFFFFF; padding: 10px 20px; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.03em; border: 1px solid #8C3B2B; text-decoration: none;">《춘천IN》 뉴스레터 구독하기 ↗</a>
+        </div>
       </div>
       <div class="footer-info">
         <div class="logo-lockup footer-logo" aria-label="춘천IN">
@@ -1902,7 +2043,7 @@
       });
     });
     (function () {
-      const targets = document.querySelectorAll('.article-body p, .article-body h2, .article-body blockquote, .inline-figure');
+      const targets = document.querySelectorAll('.article-body p, .article-body h2, .article-body blockquote, .inline-figure, .ba-slider-wrap, .inline-video');
       if (!('IntersectionObserver' in window)) return;
       targets.forEach(el => el.classList.add('ink-reveal'));
       const io = new IntersectionObserver(entries => {
@@ -1956,13 +2097,49 @@
         .catch(() => {});
     })();
     document.addEventListener('contextmenu', function (e) {
-      e.preventDefault();
-      showToast('저작권 보호를 위해 마우스 오른쪽 버튼 사용이 제한됩니다.');
+      if (e.target && e.target.tagName === 'IMG') {
+        e.preventDefault();
+        showToast('저작권 보호를 위해 사진의 우클릭 저장이 제한됩니다.');
+      }
     });
     document.addEventListener('dragstart', function (e) {
       if (e.target && e.target.tagName === 'IMG') e.preventDefault();
     });
+    document.querySelectorAll('.ba-slider').forEach(function (slider) {
+      var beforeWrap = slider.querySelector('.ba-before-wrap');
+      var handle = slider.querySelector('.ba-handle');
+      var isDragging = false;
+      function updatePosition(clientX) {
+        var rect = slider.getBoundingClientRect();
+        var percent = ((clientX - rect.left) / rect.width) * 100;
+        percent = Math.max(0, Math.min(100, percent));
+        beforeWrap.style.clipPath = 'inset(0 ' + (100 - percent) + '% 0 0)';
+        handle.style.left = percent + '%';
+      }
+      var startPercent = parseFloat(slider.dataset.start) || 50;
+      beforeWrap.style.clipPath = 'inset(0 ' + (100 - startPercent) + '% 0 0)';
+      handle.style.left = startPercent + '%';
+      slider.addEventListener('pointerdown', function (e) {
+        isDragging = true;
+        slider.classList.add('dragging');
+        slider.setPointerCapture(e.pointerId);
+        updatePosition(e.clientX);
+      });
+      slider.addEventListener('pointermove', function (e) {
+        if (!isDragging) return;
+        updatePosition(e.clientX);
+      });
+      function stopDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        slider.classList.remove('dragging');
+        if (slider.hasPointerCapture(e.pointerId)) slider.releasePointerCapture(e.pointerId);
+      }
+      slider.addEventListener('pointerup', stopDrag);
+      slider.addEventListener('pointercancel', stopDrag);
+    });
   <\/script>
+  <script id="chuncheonin-source" type="application/json">${safeSourceJson}<\/script>
 </body>
 </html>`;
     }
@@ -1987,757 +2164,20 @@
       URL.revokeObjectURL(url);
 
       addCurrentArticleToList();
-      syncToMain(false);
+      showToast(`${filename} 저장 완료 · 2번 탭 기사 목록에도 자동 반영되었습니다.`);
     }
 
-    /* ==================== 2번 탭: 메인화면(index.html) 생성 ==================== */
-    function loadMainForm() {
-      let saved = {};
-      try {
-        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      } catch (e) {}
-      Object.keys(DEFAULTS).forEach(key => {
-        const el = document.getElementById(key);
-        const savedKey = (key === 'mainVolText' && saved.volText !== undefined && saved.mainVolText === undefined) ? 'volText' : key;
-        if (el) el.value = (saved[savedKey] !== undefined) ? saved[savedKey] : DEFAULTS[key];
-      });
-    }
-
-    function saveMainForm() {
-      const data = {};
-      Object.keys(DEFAULTS).forEach(key => {
-        const el = document.getElementById(key);
-        if (el) data[key] = el.value;
-      });
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch (e) {}
-    }
-
-    function resetToDefaults() {
-      if (!confirm('2번 탭 메인화면 내용을 모두 창간호 기본값으로 되돌릴까요?')) return;
-      localStorage.removeItem(STORAGE_KEY);
-      loadMainForm();
-      showToast('창간호 기본값으로 초기화했습니다.');
-    }
-
-    function resolveImg(v, fallbackSvg) {
-      const s = (v || '').trim();
-      if (!s) return fallbackSvg;
-      if (s.startsWith('images/') || s.startsWith('http') || s.startsWith('data:')) return esc(s);
-      return 'images/' + esc(s);
-    }
-
-    function buildSlideHtml(num) {
-      const title = val(`inv${num}Title`);
-      if (!title) return '';
-      const badge = esc(val(`inv${num}Badge`) || '[초대 중]');
-      const start = esc(val(`inv${num}Start`));
-      const end = esc(val(`inv${num}End`));
-      const url = esc(val(`inv${num}Url`) || 'invitation-20261201.html');
-      const isExt = url.startsWith('http');
-      const targetAttr = isExt ? ' target="_blank" rel="noopener"' : '';
-      const quote = esc(val(`inv${num}Quote`)).replace(/\n/g, '<br>');
-      const dateText = esc(val(`inv${num}DateText`));
-      const place = esc(val(`inv${num}Place`));
-      const walkTitle = esc(val(`inv${num}WalkTitle`) || '안내 한 줄');
-      const walk = esc(val(`inv${num}Walk`)).replace(/\n/g, '<br>');
-      const btnText = esc(val(`inv${num}BtnText`) || '초대장 자세히 보기 →');
-      const endAttr = end ? ` data-end="${end}"` : '';
-
-      return `        <div class="invite-slide" data-date="${start}"${endAttr}>
-          <div class="invite-single">
-            <div class="invite-letter-card">
-              <span class="invite-status">${badge}</span>
-              <h3 class="invite-title">
-                <a href="${url}"${targetAttr} class="title-link">${esc(title)}</a>
-              </h3>
-              <p class="invite-quote">${quote}</p>
-            </div>
-
-            <div>
-              <div class="invite-meta-list">
-                <div><strong>일시</strong> &nbsp;${dateText}</div>
-                <div><strong>장소</strong> &nbsp;${place}</div>
-              </div>
-              <div class="invite-walk">
-                <strong>${walkTitle}</strong><br>
-                ${walk}
-              </div>
-              <div class="invite-actions">
-                <a href="${url}"${targetAttr} class="more-link">${btnText}</a>
-                <button type="button" class="more-link" onclick="shareInviteLink('${url}', '${esc(title)} — 춘천IN')">초대장 공유하기 ↗</button>
-              </div>
-            </div>
-          </div>
-        </div>`;
-    }
-
-    function generateIndexHtml() {
-      const volText = esc(val('mainVolText') || 'Vol.01 · 창간호');
-      const coverSec = val('coverSection') || 'siseon';
-      const coverSecName = SECTION_NAMES[coverSec] || '춘천in터뷰';
-      const coverUrl = esc(val('coverUrl') || 'cover-20261201.html');
-      const coverImg = resolveImg(val('coverImg'), SVG_COVER);
-      const rawCoverTitle = val('coverTitle') || '제목을 입력하세요';
-      const coverTitleBr = esc(rawCoverTitle).replace(/\s*\/\s*/g, '<br>');
-      const coverLead = esc(val('coverLead')).replace(/\n/g, '<br>');
-      const coverMeta = esc(val('coverMeta'));
-
-      const ogImg = val('coverImg')
-        ? (val('coverImg').startsWith('http') ? esc(val('coverImg')) : 'https://chuncheonin.com/' + resolveImg(val('coverImg'), ''))
-        : 'https://chuncheonin.com/images/cover-20261201-1.jpg';
-
-      const siseonUrl = esc(val('siseonUrl') || 'cover-20261201.html');
-      const siseonImg = resolveImg(val('siseonImg'), SVG_COVER);
-      const siseonTitle = esc(val('siseonTitle'));
-      const siseonDesc = esc(val('siseonDesc')).replace(/\n/g, '<br>');
-      const siseonCredit = esc(val('siseonCredit'));
-
-      const bangdamUrl = esc(val('bangdamUrl') || 'bangdam-20261201.html');
-      const bangdamTitle = esc(val('bangdamTitle'));
-      const bangdamBody = esc(val('bangdamBody')).replace(/\n/g, '<br>');
-      const bangdamCredit = esc(val('bangdamCredit'));
-
-      const slidesHtml = [buildSlideHtml(1), buildSlideHtml(2), buildSlideHtml(3)].filter(Boolean).join('\n\n');
-
-      const galUrl = esc(val('galUrl') || 'gallery-20261201.html');
-      const galImg = resolveImg(val('galImg'), SVG_GAL);
-      const galArtist = esc(val('galArtist'));
-      const galTitle = esc(val('galTitle'));
-      const galSpec = esc(val('galSpec'));
-      const galNote = esc(val('galNote')).replace(/\n/g, '<br>');
-
-      const filmUrl = esc(val('filmUrl') || 'film-20261201.html');
-      const filmImg = resolveImg(val('filmImg'), SVG_FILM);
-      const filmBadge = esc(val('filmBadge'));
-      const filmTag = esc(val('filmTag'));
-      const filmQuote = esc(val('filmQuote'));
-      const filmText = esc(val('filmText')).replace(/\n/g, '<br>');
-      const filmCredit = esc(val('filmCredit'));
-
-      const writeUrl = esc(val('writeUrl') || 'essay-20261201.html');
-      const poemTitle = esc(val('poemTitle'));
-      const poemPoet = esc(val('poemPoet'));
-      const poemBody = esc(val('poemBody'));
-      const writeNoteTitle = esc(val('writeNoteTitle'));
-      const writeNoteText = esc(val('writeNoteText')).replace(/\n/g, '<br>');
-
-      const momentUrl = esc(val('momentUrl') || 'photo-20261201.html');
-      const momentImg = resolveImg(val('momentImg'), SVG_PHOTO);
-      const momentKicker = esc(val('momentKicker'));
-      const momentTitle = esc(val('momentTitle'));
-      const momentDesc = esc(val('momentDesc')).replace(/\n/g, '<br>');
-      const momentCredit = esc(val('momentCredit'));
-
-      return `<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>춘천IN | 춘천의 예술과 사람 — ${volText}</title>
-  <meta name="description" content="${DEFAULT_META_DESC}">
-  <link rel="icon" type="image/svg+xml" href="${FAVICON_HREF}">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="춘천IN">
-  <meta property="og:title" content="춘천IN | 춘천의 예술과 사람">
-  <meta property="og:description" content="${OG_DESC_CONTENT}">
-  <meta property="og:url" content="https://chuncheonin.com/">
-  <meta property="og:image" content="${ogImg}">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --bg-hanji: #F7F5F0;
-      --bg-paper: #EFECE4;
-      --band-dark: #161616;
-      --text-dark: #1B1A18;
-      --text-muted: #68645D;
-      --text-light: #F3F0E8;
-      --text-light-muted: #A39E93;
-      --accent: #8C3B2B;
-      --line: rgba(27, 26, 24, 0.14);
-      --line-strong: rgba(27, 26, 24, 0.72);
-      --font-serif: 'Noto Serif KR', Georgia, serif;
-      --font-sans: 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      background-color: var(--bg-hanji);
-      color: var(--text-dark);
-      font-family: var(--font-sans);
-      line-height: 1.75;
-      word-break: keep-all;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
-    .title-link { transition: color 0.22s ease; }
-    .title-link:hover { color: var(--accent); }
-    header {
-      background-color: var(--band-dark);
-      color: var(--text-light);
-      padding: 20px 6vw;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px 24px;
-      border-bottom: 3px solid var(--accent);
-    }
-    .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; flex-shrink: 0; }
-    .brand-top { display: flex; align-items: center; gap: 16px; }
-    .brand-tagline { font-size: 0.78rem; letter-spacing: 0.04em; color: var(--text-light-muted); line-height: 1.3; }
-    .logo-lockup { display: inline-flex; align-items: baseline; font-family: var(--font-sans); font-weight: 900; font-size: 2.05rem; line-height: 1; letter-spacing: -0.03em; color: var(--text-light); user-select: none; }
-    .logo-i-wrap { position: relative; display: inline-block; width: 0.34em; height: 0.76em; margin: 0 0.055em; }
-    .logo-diamond { position: absolute; top: -0.27em; left: 50%; width: 0.23em; height: 0.23em; background-color: #FFFFFF; transform: translateX(-50%) rotate(45deg); }
-    .logo-stem { display: block; width: 100%; height: 100%; background-color: var(--accent); clip-path: polygon(0 14%, 100% 0%, 100% 100%, 0% 100%); }
-    .brand-vol { font-size: 0.76rem; letter-spacing: 0.1em; color: var(--text-light-muted); border-left: 1px solid rgba(243, 240, 232, 0.22); padding-left: 16px; margin-top: 4px; }
-    nav { max-width: 100%; }
-    nav ul { display: flex; list-style: none; gap: 8px 16px; font-size: 0.83rem; flex-wrap: wrap; justify-content: flex-end; }
-    nav a { color: var(--text-light-muted); transition: color 0.25s ease; }
-    nav a:hover { color: var(--text-light); }
-    nav a.is-cover-nav { color: var(--text-light); font-weight: 500; }
-
-    .cover-section { padding: 48px 6vw 56px 6vw; border-bottom: 1px solid var(--line); }
-    .cover-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 460px 1fr; gap: 44px; align-items: center; }
-    .cover-visual { display: block; background-color: var(--bg-paper); padding: 14px; box-shadow: 0 14px 32px rgba(27, 26, 24, 0.07); overflow: hidden; }
-    .cover-visual img { width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.55s ease; }
-    .cover-visual:hover img { transform: scale(1.02); }
-    .cover-caption-bar { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 0.78rem; color: var(--text-muted); }
-    .cover-kicker { font-size: 0.8rem; letter-spacing: 0.16em; color: var(--accent); font-weight: 500; margin-bottom: 16px; }
-    .cover-title { font-family: var(--font-serif); font-size: clamp(1.65rem, 2.5vw, 2.25rem); font-weight: 400; line-height: 1.38; letter-spacing: -0.02em; margin-bottom: 16px; }
-    .cover-lead { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 22px; }
-    .cover-meta { font-size: 0.85rem; color: var(--text-dark); padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-
-    .content-section { padding: 52px 6vw; border-bottom: 1px solid var(--line); }
-    .section-header { max-width: 1080px; margin: 0 auto 30px auto; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line-strong); padding-bottom: 12px; gap: 16px; flex-wrap: wrap; }
-    .section-num { font-size: 0.75rem; letter-spacing: 0.16em; color: var(--accent); display: block; margin-bottom: 6px; font-weight: 500; }
-    .section-title { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 400; }
-    .section-desc-right { font-size: 0.88rem; color: var(--text-muted); }
-    .more-link { display: inline-block; font-size: 0.85rem; color: var(--text-dark); border-bottom: 1px solid var(--text-dark); padding-bottom: 3px; transition: color 0.2s, border-color 0.2s; cursor: pointer; background: none; border-top: none; border-left: none; border-right: none; font-family: var(--font-sans); }
-    .more-link:hover { color: var(--accent); border-color: var(--accent); }
-
-    .siseon-single { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 400px 1fr; gap: 40px; align-items: center; }
-    .siseon-visual { display: block; background-color: var(--bg-paper); padding: 14px; box-shadow: 0 14px 32px rgba(27, 26, 24, 0.07); overflow: hidden; }
-    .siseon-visual img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform 0.55s ease; }
-    .siseon-visual:hover img { transform: scale(1.02); }
-    .siseon-kicker { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
-    .siseon-title { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 400; line-height: 1.44; margin-bottom: 16px; }
-    .siseon-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 18px; }
-    .siseon-credit { font-size: 0.84rem; color: var(--text-dark); margin-bottom: 20px; }
-
-    .bangdam-single { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
-    .bangdam-quote-box { background-color: var(--bg-paper); padding: 34px 32px; border-left: 3px solid var(--accent); }
-    .bangdam-kicker { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
-    .bangdam-title { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 400; line-height: 1.48; color: var(--text-dark); }
-    .bangdam-body { font-size: 0.96rem; color: var(--text-muted); line-height: 1.9; margin-bottom: 24px; }
-    .bangdam-credit { font-size: 0.84rem; color: var(--text-dark); margin-bottom: 20px; }
-
-    .invite-header-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .invite-nav-controls { display: inline-flex; align-items: center; gap: 8px; }
-    .invite-counter { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.08em; margin-right: 4px; }
-    .invite-nav-btn { width: 30px; height: 30px; border: 1px solid var(--line-strong); background: transparent; color: var(--text-dark); font-size: 1rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
-    .invite-nav-btn:hover { background-color: var(--band-dark); color: var(--text-light); border-color: var(--band-dark); }
-    .invite-slider-viewport { max-width: 1080px; margin: -14px auto; overflow: hidden; width: 100%; padding: 14px 0; }
-    .invite-slider-track { display: flex; transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1); }
-    .invite-slide { flex: 0 0 100%; width: 100%; min-width: 0; }
-    .invite-single { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
-    .invite-letter-card { background-color: var(--bg-paper); padding: 32px 30px; border-left: 3px solid var(--accent); box-shadow: 0 12px 28px rgba(27, 26, 24, 0.05); }
-    .invite-status { display: inline-block; font-size: 0.76rem; letter-spacing: 0.1em; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
-    .invite-title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 400; line-height: 1.42; margin-bottom: 18px; }
-    .invite-quote { font-family: var(--font-serif); font-size: 0.96rem; color: var(--text-dark); line-height: 1.95; }
-    .invite-meta-list { font-size: 0.9rem; color: var(--text-dark); line-height: 1.9; margin-bottom: 20px; }
-    .invite-walk { font-size: 0.88rem; color: var(--text-muted); padding: 14px 18px; background-color: var(--bg-paper); margin-bottom: 24px; line-height: 1.75; }
-    .invite-actions { display: flex; gap: 24px; flex-wrap: wrap; }
-
-    .gallery-single { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 400px 1fr; gap: 40px; align-items: center; }
-    .work-frame { display: block; background-color: var(--bg-paper); padding: 14px; box-shadow: 0 14px 32px rgba(27, 26, 24, 0.07); overflow: hidden; }
-    .work-frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform 0.55s ease; }
-    .work-frame:hover img { transform: scale(1.02); }
-    .work-artist { font-size: 0.82rem; color: var(--accent); font-weight: 500; margin-bottom: 8px; }
-    .work-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; margin-bottom: 10px; }
-    .work-spec { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 18px; }
-    .work-note { font-size: 0.95rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 24px; }
-
-    .film-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 420px 1fr; gap: 40px; align-items: center; }
-    .video-frame { display: block; background-color: var(--bg-paper); padding: 14px; box-shadow: 0 14px 32px rgba(27, 26, 24, 0.07); }
-    .video-facade { position: relative; display: block; aspect-ratio: 16 / 9; background-color: #1E1D1B; overflow: hidden; cursor: pointer; }
-    .video-facade img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease, opacity 0.3s ease; }
-    .video-facade:hover img { transform: scale(1.02); opacity: 0.88; }
-    .play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 68px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.85); background: rgba(22, 22, 22, 0.55); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; transition: all 0.25s ease; }
-    .play-btn::after { content: ''; margin-left: 5px; border-style: solid; border-width: 9px 0 9px 16px; border-color: transparent transparent transparent #FFFFFF; }
-    .video-facade:hover .play-btn { background: var(--accent); border-color: var(--accent); transform: translate(-50%, -50%) scale(1.07); }
-    .video-badge { position: absolute; bottom: 16px; left: 18px; font-size: 0.72rem; letter-spacing: 0.12em; color: #F3F0E8; background: rgba(22, 22, 22, 0.78); padding: 4px 10px; }
-    .film-tag { font-size: 0.8rem; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
-    .film-quote { font-family: var(--font-serif); font-size: 1.48rem; line-height: 1.55; margin-bottom: 18px; }
-    .film-text { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 24px; }
-    .film-subcredit { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 18px; }
-
-    .writing-single { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
-    .poem-card { background-color: var(--bg-paper); padding: 34px 32px; border-left: 3px solid var(--accent); }
-    .poem-label { font-size: 0.76rem; letter-spacing: 0.16em; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
-    .poem-title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 400; margin-bottom: 6px; }
-    .poem-poet { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 26px; }
-    .poem-body { font-family: var(--font-serif); font-size: 0.98rem; line-height: 2.05; color: var(--text-dark); white-space: pre-line; }
-    .writing-note-kicker { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
-    .writing-note-title { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 400; margin-bottom: 16px; line-height: 1.45; }
-    .writing-note-text { font-size: 0.94rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 24px; }
-
-    .photo-strip { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 400px 1fr; gap: 40px; align-items: center; }
-    .photo-strip-link { display: block; background-color: var(--bg-paper); padding: 14px; box-shadow: 0 14px 32px rgba(27, 26, 24, 0.07); overflow: hidden; }
-    .photo-strip img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform 0.55s ease; }
-    .photo-strip-link:hover img { transform: scale(1.02); }
-    .photo-strip-kicker { font-size: 0.78rem; color: var(--accent); font-weight: 500; margin-bottom: 10px; }
-    .photo-strip-title { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 14px; }
-    .photo-strip-desc { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.85; }
-    .photo-strip-credit { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 20px; }
-
-    footer { background-color: var(--band-dark); color: var(--text-light-muted); padding: 68px 6vw 48px 6vw; border-top: 3px solid var(--accent); }
-    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding-bottom: 44px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); flex-wrap: wrap; }
-    .support-box { max-width: 540px; }
-    .support-box h4 { font-family: var(--font-serif); font-size: 1.15rem; color: var(--text-light); font-weight: 400; margin-bottom: 10px; }
-    .support-box p { font-size: 0.88rem; line-height: 1.75; }
-    .footer-info { text-align: right; font-size: 0.84rem; line-height: 1.9; }
-    .footer-logo { font-size: 1.35rem; margin-bottom: 8px; }
-    .copyright-notice { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.8rem; color: var(--text-light-muted); line-height: 1.7; }
-    .footer-bottom { padding-top: 16px; display: flex; justify-content: space-between; font-size: 0.78rem; letter-spacing: 0.04em; flex-wrap: wrap; gap: 10px; }
-
-    .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background-color: var(--band-dark); color: var(--text-light); padding: 12px 24px; font-size: 0.86rem; border-left: 3px solid var(--accent); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 999; }
-    .toast.show { opacity: 1; }
-
-    @media (max-width: 1260px) {
-      header { padding: 18px 6vw; gap: 14px; }
-      nav { width: 100%; padding-top: 12px; border-top: 1px solid rgba(243, 240, 232, 0.14); }
-      nav ul { justify-content: flex-start; gap: 8px 16px; font-size: 0.82rem; }
-    }
-    @media (max-width: 960px) {
-      .cover-grid, .siseon-single, .bangdam-single, .invite-single, .gallery-single, .film-grid, .writing-single, .photo-strip { grid-template-columns: 1fr; gap: 24px; }
-      .footer-info { text-align: left; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="brand">
-      <div class="brand-top">
-        <a href="index.html" class="logo-lockup" aria-label="춘천IN">
-          <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
-        </a>
-        <span class="brand-vol">${volText}</span>
-      </div>
-      <p class="brand-tagline">춘천의 예술과 사람을 기록하는 웹진</p>
-    </div>
-    <nav aria-label="주요 지면 메뉴">
-      <ul>
-        <li><a href="archive.html?cat=cover" class="is-cover-nav">커버스토리</a></li>
-        <li><a href="archive.html?cat=siseon">춘천in터뷰</a></li>
-        <li><a href="archive.html?cat=bangdam">춘천 문화 읽기</a></li>
-        <li><a href="archive.html?cat=invitation">초대장의 뒷면</a></li>
-        <li><a href="archive.html?cat=gallery">작품이 머무는 자리</a></li>
-        <li><a href="archive.html?cat=studio">작업실의 불빛</a></li>
-        <li><a href="archive.html?cat=writing">시와 문장들</a></li>
-        <li><a href="archive.html?cat=moments">춘천의 표정</a></li>
-        <li><a href="archive.html">지난 지면</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <section class="cover-section" id="cover" data-cover-section="${coverSec}">
-    <div class="cover-grid">
-      <a href="${coverUrl}" class="cover-visual">
-        <img src="${coverImg}" alt="${esc(rawCoverTitle.replace(/\s*\/\s*/g, ' '))}">
-      </a>
-      <div>
-        <p class="cover-kicker">COVER STORY · ${coverSecName}</p>
-        <h1 class="cover-title"><a href="${coverUrl}" class="title-link">${coverTitleBr}</a></h1>
-        <p class="cover-lead">${coverLead}</p>
-        <div class="cover-meta">
-          <span>${coverMeta}</span>
-          <a href="${coverUrl}" class="more-link">전문 읽기 →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="siseon" data-category="INTERVIEW">
-    <div class="section-header">
-      <div>
-        <span class="section-num">01 · INTERVIEW</span>
-        <h2 class="section-title">춘천in터뷰</h2>
-      </div>
-      <span class="section-desc-right">자기 자리를 지켜온 춘천 예술가와 사람들의 깊이 있는 대담</span>
-    </div>
-    <div class="siseon-single">
-      <a href="${siseonUrl}" class="siseon-visual"><img src="${siseonImg}" alt="${siseonTitle}"></a>
-      <div>
-        <p class="siseon-kicker">춘천in터뷰 · 사람과 작업실</p>
-        <h3 class="siseon-title"><a href="${siseonUrl}" class="title-link">${siseonTitle}</a></h3>
-        <p class="siseon-desc">${siseonDesc}</p>
-        <p class="siseon-credit">${siseonCredit}</p>
-        <a href="${siseonUrl}" class="more-link">전문 읽기 →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="bangdam" data-category="COLUMN">
-    <div class="section-header">
-      <div>
-        <span class="section-num">02 · COLUMN</span>
-        <h2 class="section-title">춘천 문화 읽기</h2>
-      </div>
-      <span class="section-desc-right">칼럼과 문화비평, 춘천 문화 현장의 깊은 관찰과 기록</span>
-    </div>
-    <div class="bangdam-single">
-      <div class="bangdam-quote-box">
-        <p class="bangdam-kicker">춘천 문화 읽기 · 비평과 현장 관찰</p>
-        <h3 class="bangdam-title"><a href="${bangdamUrl}" class="title-link">${bangdamTitle}</a></h3>
-      </div>
-      <div>
-        <p class="bangdam-body">${bangdamBody}</p>
-        <p class="bangdam-credit">${bangdamCredit}</p>
-        <a href="${bangdamUrl}" class="more-link">칼럼 전문 읽기 →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="invitation" data-category="INVITATION">
-    <div class="section-header">
-      <div>
-        <span class="section-num">03 · INVITATION</span>
-        <h2 class="section-title">초대장의 뒷면</h2>
-      </div>
-      <div class="invite-header-right">
-        <span class="section-desc-right">팸플릿 너머, 창작자가 건네는 사적인 초대 편지</span>
-        <div class="invite-nav-controls">
-          <span id="inviteCounter" class="invite-counter">1 / 3</span>
-          <button type="button" class="invite-nav-btn" id="invitePrev" aria-label="이전 초대장">‹</button>
-          <button type="button" class="invite-nav-btn" id="inviteNext" aria-label="다음 초대장">›</button>
-        </div>
-      </div>
-    </div>
-    <div class="invite-slider-viewport" id="inviteViewport">
-      <div class="invite-slider-track" id="inviteTrack">
-${slidesHtml}
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="gallery" data-category="GALLERY">
-    <div class="section-header">
-      <div>
-        <span class="section-num">04 · GALLERY</span>
-        <h2 class="section-title">작품이 머무는 자리</h2>
-      </div>
-      <span class="section-desc-right">춘천 예술가들의 지면 전시관</span>
-    </div>
-    <div class="gallery-single">
-      <a href="${galUrl}" class="work-frame"><img src="${galImg}" alt="${galTitle}"></a>
-      <div>
-        <p class="work-artist">${galArtist}</p>
-        <h3 class="work-title"><a href="${galUrl}" class="title-link">${galTitle}</a></h3>
-        <p class="work-spec">${galSpec}</p>
-        <p class="work-note">${galNote}</p>
-        <a href="${galUrl}" class="more-link">작품 도판과 작업 노트 보기 →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="studio" data-category="STUDIO FILM">
-    <div class="section-header">
-      <div>
-        <span class="section-num">05 · STUDIO FILM</span>
-        <h2 class="section-title">작업실의 불빛</h2>
-      </div>
-      <span class="section-desc-right">예술가의 공간과 목소리를 담은 4K 영상 기록</span>
-    </div>
-    <div class="film-grid">
-      <a href="${filmUrl}" class="video-frame">
-        <span class="video-facade">
-          <img src="${filmImg}" alt="${filmQuote}">
-          <span class="play-btn"></span>
-          <span class="video-badge">${filmBadge}</span>
-        </span>
-      </a>
-      <div>
-        <p class="film-tag">${filmTag}</p>
-        <h3 class="film-quote"><a href="${filmUrl}" class="title-link">${filmQuote}</a></h3>
-        <p class="film-text">${filmText}</p>
-        <p class="film-subcredit">${filmCredit}</p>
-        <a href="${filmUrl}" class="more-link">인터뷰 전문과 제작 노트 보기 →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="writing" data-category="POETRY & ESSAY">
-    <div class="section-header">
-      <div>
-        <span class="section-num">06 · POETRY & ESSAY</span>
-        <h2 class="section-title">시와 문장들</h2>
-      </div>
-      <span class="section-desc-right">춘천의 시인과 필진이 건네는 한 편의 문학</span>
-    </div>
-    <div class="writing-single">
-      <article class="poem-card">
-        <p class="poem-label">오늘, 시 한 줄</p>
-        <h3 class="poem-title"><a href="${writeUrl}" class="title-link">${poemTitle}</a></h3>
-        <p class="poem-poet">${poemPoet}</p>
-        <div class="poem-body">${poemBody}</div>
-      </article>
-      <div>
-        <p class="writing-note-kicker">시작(詩作) 메모 · 문학 지면</p>
-        <h3 class="writing-note-title"><a href="${writeUrl}" class="title-link">${writeNoteTitle}</a></h3>
-        <p class="writing-note-text">${writeNoteText}</p>
-        <a href="${writeUrl}" class="more-link">작가의 말 이어서 읽기 →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section" id="moments" data-category="PHOTO ESSAY">
-    <div class="section-header">
-      <div>
-        <span class="section-num">07 · PHOTO ESSAY</span>
-        <h2 class="section-title">춘천의 표정</h2>
-      </div>
-      <span class="section-desc-right">예술이 숨 쉬는 현장과 사람들의 순간</span>
-    </div>
-    <div class="photo-strip">
-      <a href="${momentUrl}" class="photo-strip-link"><img src="${momentImg}" alt="${momentTitle}"></a>
-      <div>
-        <p class="photo-strip-kicker">${momentKicker}</p>
-        <h3 class="photo-strip-title"><a href="${momentUrl}" class="title-link">${momentTitle}</a></h3>
-        <p class="photo-strip-desc">${momentDesc}</p>
-        <p class="photo-strip-credit">${momentCredit}</p>
-        <a href="${momentUrl}" class="more-link">포토 에세이 화보 보기 →</a>
-      </div>
-    </div>
-  </section>
-
-  <footer id="footer">
-    <div class="footer-top">
-      <div class="support-box">
-        <h4>춘천의 예술인과 필진의 창작을 응원해 주세요</h4>
-        <p>
-          《춘천IN》은 춘천 지역 예술인의 작품과 작업실, 문학을 기록합니다. 각 지면 하단에 안내된 작가·필자의 계좌를 통해 창작과 집필을 직접 응원하실 수 있습니다.
-        </p>
-      </div>
-      <div class="footer-info">
-        <div class="logo-lockup footer-logo" aria-label="춘천IN">
-          <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
-        </div><br>
-        발행 · 편집 : 이수환 &nbsp;|&nbsp; 도메인 : chuncheonin.com<br>
-        위치 : 강원특별자치도 춘천시<br>
-        원고 기고 및 작업실 소개 문의 : chuncheonin@naver.com
-      </div>
-    </div>
-    <p class="copyright-notice">
-      ※ 저작권 보호 안내 : 본 웹진에 수록된 모든 사진, 미술 작품, 영상 및 글의 저작권은 각 창작자와 《춘천IN》에 있습니다. 저작권법에 따라 사전 서면 허락 없는 무단 전재, 복제, 캡처, 배포 및 상업적 이용을 엄격히 금합니다.
-    </p>
-    <div class="footer-bottom">
-      <span>© 2026 CHUNCHEONIN. All artworks, photographs, and texts belong to their respective creators.</span>
-      <span>춘천 예술인 아카이브 웹진</span>
-    </div>
-  </footer>
-
-  <div id="toast" class="toast" role="status"></div>
-
-  <script>
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window.__t);
-      window.__t = setTimeout(() => el.classList.remove('show'), 2600);
-    }
-
-    function copyTextFallback(url) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => {
-          showToast('주소가 복사되었습니다. 카카오톡이나 밴드에 붙여넣으세요.');
-        });
-      } else {
-        showToast('상세페이지 주소를 복사해 공유해 주세요.');
-      }
-    }
-
-    function shareInviteLink(path, title) {
-      const baseOrigin = window.location.protocol === 'file:'
-        ? 'https://chuncheonin.com'
-        : window.location.origin;
-      const url = path && path.startsWith('http')
-        ? path
-        : baseOrigin + '/' + (path || 'invitation-20261201.html');
-
-      if (navigator.share) {
-        navigator.share({ title: title || '춘천IN 초대장', url: url }).catch(err => {
-          if (err && err.name !== 'AbortError') copyTextFallback(url);
-        });
-      } else {
-        copyTextFallback(url);
-      }
-    }
-
-    (function () {
-      const coverEl = document.getElementById('cover');
-      const featuredId = coverEl ? coverEl.getAttribute('data-cover-section') : '';
-      const allSections = Array.from(document.querySelectorAll('section.content-section'));
-
-      if (featuredId) {
-        const targetSec = document.getElementById(featuredId);
-        if (targetSec) targetSec.style.display = 'none';
-        const navLink = document.querySelector(\`header nav a[href="#\${featuredId}"]\`);
-        if (navLink) navLink.setAttribute('href', '#cover');
-      }
-
-      const visibleSections = allSections.filter(sec => sec.style.display !== 'none');
-      visibleSections.forEach((sec, idx) => {
-        const numEl = sec.querySelector('.section-num');
-        const cat = sec.getAttribute('data-category');
-        if (numEl && cat) {
-          const numStr = String(idx + 1).padStart(2, '0');
-          numEl.textContent = \`\${numStr} · \${cat}\`;
-        }
-        if (idx === visibleSections.length - 1) sec.style.borderBottom = 'none';
-      });
-    })();
-
-    (function () {
-      const track = document.getElementById('inviteTrack');
-      const viewport = document.getElementById('inviteViewport');
-      const prevBtn = document.getElementById('invitePrev');
-      const nextBtn = document.getElementById('inviteNext');
-      const counterEl = document.getElementById('inviteCounter');
-      if (!track) return;
-
-      const slides = Array.from(track.querySelectorAll('.invite-slide'));
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      function parseLocalDate(str) {
-        if (!str) return null;
-        const p = str.split('-').map(Number);
-        return new Date(p[0], p[1] - 1, p[2]);
-      }
-
-      slides.forEach(slide => {
-        const start = parseLocalDate(slide.getAttribute('data-date'));
-        const end = parseLocalDate(slide.getAttribute('data-end')) || start;
-        const statusEl = slide.querySelector('.invite-status');
-        if (!start) return;
-
-        const diffStart = Math.round((start - today) / 86400000);
-        const diffEnd = Math.round((end - today) / 86400000);
-        slide._diffStart = diffStart;
-        slide._isPast = diffEnd < 0;
-
-        if (statusEl) {
-          const base = statusEl.textContent.replace(/^\\[|\\]$/g, '');
-          if (diffEnd < 0) statusEl.textContent = \`[지난 초대 · \${base}]\`;
-          else if (diffStart <= 0 && diffEnd >= 0) statusEl.textContent = \`[진행 중 · \${base}]\`;
-          else statusEl.textContent = \`[\${base} · D-\${diffStart}]\`;
-        }
-      });
-
-      slides.sort((a, b) => {
-        if (a._isPast !== b._isPast) return a._isPast ? 1 : -1;
-        return (a._diffStart ?? 9999) - (b._diffStart ?? 9999);
-      });
-      slides.forEach(slide => track.appendChild(slide));
-
-      let currentIdx = 0;
-      let timer = null;
-
-      function goToSlide(idx) {
-        const total = slides.length;
-        if (total === 0) return;
-        currentIdx = (idx + total) % total;
-        track.style.transform = \`translateX(-\${currentIdx * 100}%)\`;
-        if (counterEl) counterEl.textContent = \`\${currentIdx + 1} / \${total}\`;
-      }
-
-      function startAuto() {
-        stopAuto();
-        if (slides.length > 1) timer = setInterval(() => goToSlide(currentIdx + 1), 5500);
-      }
-
-      function stopAuto() {
-        if (timer) { clearInterval(timer); timer = null; }
-      }
-
-      if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(currentIdx - 1); startAuto(); });
-      if (nextBtn) nextBtn.addEventListener('click', () => { goToSlide(currentIdx + 1); startAuto(); });
-      if (viewport) {
-        viewport.addEventListener('mouseenter', stopAuto);
-        viewport.addEventListener('mouseleave', startAuto);
-      }
-
-      goToSlide(0);
-      startAuto();
-    })();
-
-    (function () {
-      if (window.location.protocol === 'file:') return;
-      fetch('bottom.html?v=' + Date.now())
-        .then(function (res) { return res.ok ? res.text() : ''; })
-        .then(function (html) {
-          if (html && html.trim()) {
-            var footerEl = document.getElementById('footer');
-            if (footerEl) footerEl.outerHTML = html;
-          }
-        })
-        .catch(function () {});
-    })();
-
-    document.addEventListener('contextmenu', function (e) {
-      e.preventDefault();
-      showToast('저작권 보호를 위해 마우스 오른쪽 버튼 사용이 제한됩니다.');
-    });
-    document.addEventListener('dragstart', function (e) {
-      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
-    });
-  <\/script>
-</body>
-</html>`;
-    }
-
-    function previewIndex() {
-      const html = generateIndexHtml();
-      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-      window.open(URL.createObjectURL(blob), '_blank');
-    }
-
-    function downloadIndex() {
-      const html = generateIndexHtml();
-      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'index.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    /* ==================== 3번 탭: 메뉴·지난 지면 목록(articles.js) 관리 ==================== */
+    /* ==================== 2번 탭: 메뉴·지난 지면 목록(articles.js) 관리 ==================== */
     const ARTICLES_STORAGE_KEY = 'chuncheonin_articles_v2';
     const DEFAULT_ARTICLES_LIST = [
       { file: 'cover-20261204.html', date: '2026. 12. 04', cat: 'siseon', catName: '춘천in터뷰', title: '흙에 구름을 담는 사람 전경아', meta: '대담·글 김선순', img: 'images/cover-20261204-1.jpg', summary: '심연의 응어리 구름처럼 사라지니', isCover: true },
       { file: 'cover-20261201.html', date: '2026. 12. 01', cat: 'siseon', catName: '춘천in터뷰', title: '“물감이 마르는 시간만큼 춘천의 계절도 깊어집니다”', meta: '대담·글 필진 ○○○', img: '', summary: '삼십 년 넘게 춘천의 산과 물빛을 화폭에 담아온 작가의 작업실과 미발표 신작을 창간호 첫 지면에 펼칩니다.', isCover: true },
-      { file: 'bangdam-20261201.html', date: '2026. 12. 01', cat: 'bangdam', catName: '춘천 문화 읽기', title: '“축제 예산 수백억 시대에 정작 춘천 골목의 작은 불빛은 왜 하나둘 꺼져가는가”', meta: '글 필진 ○○○', img: '', summary: '일회성 행사가 지나간 자리에 남는 것은 무엇인지, 이 동네에서 숨 쉬며 작업하는 예술가와 공간이 버틸 수 있는 조건을 짚습니다.' },
+      { file: 'bangdam-20261201.html', date: '2026. 12. 01', cat: 'bangdam', catName: '춘천 뒷담화', title: '“축제 예산 수백억 시대에 정작 춘천 골목의 작은 불빛은 왜 하나둘 꺼져가는가”', meta: '글 필진 ○○○', img: '', summary: '일회성 행사가 지나간 자리에 남는 것은 무엇인지, 이 동네에서 숨 쉬며 작업하는 예술가와 공간이 버틸 수 있는 조건을 짚습니다.' },
       { file: 'invitation-20261201.html', date: '2026. 12. 01', cat: 'invitation', catName: '초대장의 뒷면', title: '사진전 《물의 기억》 — 소양강 물안개 너머의 시간', meta: '전시 초대', img: '', summary: '오래된 춘천의 물길을 기억하시는 분들과 조용히 인사를 나누고 싶습니다.' },
       { file: 'gallery-20261201.html', date: '2026. 12. 01', cat: 'gallery', catName: '작품이 머무는 자리', title: '북한강의 새벽빛, 2026', meta: '서양화 · ○○○ 작가', img: '', summary: '캔버스 위에 겹겹이 쌓아 올린 한지 질감으로 의암호의 새벽 공기를 담아낸 연작입니다.' },
       { file: 'film-20261201.html', date: '2026. 12. 01', cat: 'studio', catName: '작업실의 불빛', title: '“작은 연습실 방음벽 너머로, 오늘도 우리만의 노래를 씁니다.”', meta: '4K 영상 기록', img: '', summary: '지역에서 자기 음악을 만들고 무대를 지켜가는 춘천 음악가들의 연습실을 4K 화면으로 전합니다.' },
       { file: 'essay-20261201.html', date: '2026. 12. 01', cat: 'writing', catName: '시와 문장들', title: '소양강 아침 안개', meta: '시 · ○○○ 시인', img: '', summary: '새벽 강변을 걸으며 건져 올린 춘천의 문장과 짧은 시작 노트를 함께 전합니다.' },
-      { file: 'photo-20261201.html', date: '2026. 12. 01', cat: 'moments', catName: '춘천의 표정', title: '공연이 시작되기 십 분 전, 조용히 숨을 고르는 시간', meta: '포토 에세이', img: '', summary: '글로는 다 담기지 않는 예술가들의 표정, 물감 묻은 앞치마, 악기를 고르는 손끝을 사진으로 엮었습니다.' }
+      { file: 'photo-20261201.html', date: '2026. 12. 01', cat: 'moments', catName: '춘천 리와인드', title: '공연이 시작되기 십 분 전, 조용히 숨을 고르는 시간', meta: '포토 에세이', img: '', summary: '글로는 다 담기지 않는 예술가들의 표정, 물감 묻은 앞치마, 악기를 고르는 손끝을 사진으로 엮었습니다.' }
     ];
 
     function normalizeArticleImg(img) {
@@ -2795,6 +2235,17 @@ ${slidesHtml}
         summary: subtitle,
         isCover: isCoverChecked
       };
+
+      const invStart = val('artInvStart');
+      const invEnd = val('artInvEnd');
+      const filmBadge = val('artFilmBadge');
+      if (secId === 'invitation' && invStart) {
+        newItem.invStart = invStart;
+        if (invEnd) newItem.invEnd = invEnd;
+      }
+      if (secId === 'studio' && filmBadge) {
+        newItem.filmBadge = filmBadge;
+      }
 
       const list = getArticlesList();
       const existIdx = list.findIndex(item => item.file === filename);
@@ -2886,7 +2337,7 @@ ${slidesHtml}
     }
 
     function resetArticlesList() {
-      if (!confirm('3번 탭 목록을 기본 목록으로 초기화할까요?')) return;
+      if (!confirm('2번 탭 목록을 기본 목록으로 초기화할까요?')) return;
       localStorage.removeItem(ARTICLES_STORAGE_KEY);
       renderArticlesManager();
       showToast('기본 목록으로 초기화했습니다.');
@@ -2920,7 +2371,7 @@ ${slidesHtml}
 
     function downloadArticlesJs() {
       const list = getArticlesList();
-      const jsContent = `/* 춘천IN — 각 코너 메뉴 및 지난 지면(archive.html) 기사 목록 데이터\n * 통합 편집기(chuncheonin-editor-v9.html)의 [3. 메뉴·지난 지면 목록] 탭에서 자동 생성됩니다.\n */\nwindow.CHUNCHEONIN_ARTICLES = ${JSON.stringify(list, null, 2)};\n`;
+      const jsContent = `/* 춘천IN — 각 코너 메뉴 및 지난 지면(archive.html) 기사 목록 데이터\n * 통합 편집기(chuncheonin-editor.html)의 [2. 메뉴·지난 지면 목록] 탭에서 자동 생성됩니다.\n */\nwindow.CHUNCHEONIN_ARTICLES = ${JSON.stringify(list, null, 2)};\n`;
       const blob = new Blob([jsContent], { type: 'application/javascript;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2933,18 +2384,526 @@ ${slidesHtml}
       showToast('articles.js가 저장되었습니다. 깃허브에 올려 반영하세요.');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    /* ==================== 3번 탭: 문화 캘린더(calendar.js) 관리 ==================== */
+    const CALENDAR_STORAGE_KEY = 'chuncheonin_calendar_v1';
+    const DEFAULT_CALENDAR_LIST = [
+      { genre: '전시', title: '개나리미술관 기획전 및 원도심 갤러리 산책', venue: '개나리미술관', start: '2026-12-07', end: '2026-12-20', link: 'invitation-20261201.html', linkLabel: '초대장 읽기' },
+      { genre: '공연', title: '춘천시립국악단 송년 특별 연주회', venue: '춘천문화예술회관', start: '2026-12-11', end: '2026-12-11', link: '', linkLabel: '' },
+      { genre: '문학·강연', title: '동네 독립서점 겨울 밤 낭독회 & 북토크', venue: '효자동 독립서점', start: '2026-12-12', end: '2026-12-12', link: '', linkLabel: '' },
+      { genre: '마켓·축제', title: '소양로 겨울 골목 작은 예술장터', venue: '소양로 일대', start: '2026-12-13', end: '2026-12-13', link: '', linkLabel: '' }
+    ];
+
+    function getCalendarList() {
+      try {
+        const raw = localStorage.getItem(CALENDAR_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_CALENDAR_LIST.map(x => Object.assign({}, x));
+    }
+
+    function saveCalendarList(list) {
+      try {
+        localStorage.setItem(CALENDAR_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function addCalendarEvent() {
+      const genre = val('calGenre') || '전시';
+      const title = val('calTitle');
+      const venue = val('calVenue');
+      const start = val('calStart');
+      const end = val('calEnd') || start;
+      const link = val('calLink');
+      const linkLabel = val('calLinkLabel') || (link && !link.startsWith('http') ? '초대장 읽기' : (link ? '자세히 보기' : ''));
+
+      if (!title || !start) {
+        showToast('행사명과 시작일(YYYY-MM-DD)을 입력해 주세요.');
+        return;
+      }
+      const list = getCalendarList();
+      list.unshift({ genre, title, venue, start, end, link, linkLabel });
+      saveCalendarList(list);
+      ['calTitle', 'calVenue', 'calStart', 'calEnd', 'calLink', 'calLinkLabel'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      renderCalendarManager();
+      showToast('문화 캘린더 목록에 추가되었습니다. [calendar.js 저장]을 눌러 반영하세요.');
+    }
+
+    function deleteCalendarEvent(idx) {
+      const list = getCalendarList();
+      if (!list[idx]) return;
+      if (!confirm(`"${list[idx].title}" 일정을 삭제할까요?`)) return;
+      list.splice(idx, 1);
+      saveCalendarList(list);
+      renderCalendarManager();
+      showToast('일정을 삭제했습니다.');
+    }
+
+    function resetCalendarList() {
+      if (!confirm('3번 탭 캘린더를 기본 샘플 목록으로 초기화할까요?')) return;
+      localStorage.removeItem(CALENDAR_STORAGE_KEY);
+      renderCalendarManager();
+      showToast('기본 샘플 목록으로 초기화했습니다.');
+    }
+
+    function importCalendarJs(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const txt = String(e.target.result || '');
+        const m = txt.match(/window\.CHUNCHEONIN_CALENDAR\s*=\s*(\[[\s\S]*\])\s*;?/);
+        if (!m) {
+          showToast('올바른 calendar.js 파일이 아닙니다.');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(m[1]);
+          if (Array.isArray(parsed)) {
+            saveCalendarList(parsed);
+            renderCalendarManager();
+            showToast(`calendar.js에서 ${parsed.length}건의 일정을 불러왔습니다.`);
+          }
+        } catch (err) {
+          showToast('calendar.js 파일을 읽는 중 오류가 발생했습니다.');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+      input.value = '';
+    }
+
+    function renderCalendarManager() {
+      const listEl = document.getElementById('calMgrList');
+      const countEl = document.getElementById('calMgrCount');
+      if (!listEl) return;
+      const list = getCalendarList();
+      if (countEl) countEl.textContent = list.length;
+
+      if (list.length === 0) {
+        listEl.innerHTML = '<li style="padding:32px; text-align:center; color:var(--muted);">등록된 문화 일정이 없습니다.</li>';
+        return;
+      }
+
+      listEl.innerHTML = list.map((ev, idx) => {
+        const rangeTxt = (!ev.end || ev.end === ev.start) ? ev.start : `${ev.start} ~ ${ev.end}`;
+        return `
+        <li class="article-mgr-item" style="grid-template-columns: 150px 88px 1fr auto;">
+          <span class="mgr-date">${esc(rangeTxt)}</span>
+          <span class="mgr-cat">${esc(ev.genre)}</span>
+          <div>
+            <div class="mgr-title">${esc(ev.title)}</div>
+            <div class="mgr-file">${esc(ev.venue || '')}${ev.link ? ' · 링크: ' + esc(ev.link) : ''}</div>
+          </div>
+          <div class="mgr-actions">
+            <button type="button" class="mgr-btn is-del" onclick="deleteCalendarEvent(${idx})">삭제</button>
+          </div>
+        </li>`;
+      }).join('');
+    }
+
+    function downloadCalendarJs() {
+      const list = getCalendarList();
+      const jsContent = `/* 춘천IN — 이번 주 춘천 문화 캘린더 데이터 (calendar.js)\n * 통합 편집기(chuncheonin-editor.html)의 [3. 문화 캘린더] 탭에서 자동 생성됩니다.\n */\nwindow.CHUNCHEONIN_CALENDAR = ${JSON.stringify(list, null, 2)};\n`;
+      const blob = new Blob([jsContent], { type: 'application/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'calendar.js';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('calendar.js가 저장되었습니다. 깃허브에 올려 반영하세요.');
+    }
+
+    /* ==================== 임시저장 · 기존 기사 불러오기 · 한 번에 저장 · 안전장치 ==================== */
+    const DRAFT_STORAGE_KEY = 'chuncheonin_draft_v1';
+    let isDraftDirty = false;
+
+    function pickImageName(input, targetId) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.value = file.name;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      input.value = '';
+      showToast('파일명이 입력되었습니다: ' + file.name + ' (깃허브 images 폴더에도 올려주세요)');
+    }
+
+    function toggleCatExtras() {
+      const cat = document.getElementById('category').value.split('|')[0];
+      const invBox = document.getElementById('extraInviteBox');
+      const filmBox = document.getElementById('extraFilmBox');
+      if (invBox) invBox.classList.toggle('show', cat === 'invitation');
+      if (filmBox) filmBox.classList.toggle('show', cat === 'film');
+    }
+
+    const _origUpdateFilename = updateFilename;
+    updateFilename = function () {
+      _origUpdateFilename();
+      toggleCatExtras();
+    };
+
+    function saveArticleDraft() {
+      const data = collectArticleDraft();
+      try {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(data));
+        const st = document.getElementById('draftStatus');
+        if (st) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          st.textContent = ` · 임시저장됨 (${hh}:${mm})`;
+        }
+        if (data.title || data.bodyText.trim()) isDraftDirty = true;
+      } catch (e) {}
+    }
+
+    function loadArticleDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (!raw) return false;
+        const d = JSON.parse(raw);
+        if (!d || typeof d !== 'object') return false;
+        const textFields = ['category', 'filename', 'volText', 'metaText', 'title', 'subtitle', 'heroImg', 'heroCap', 'youtubeUrl', 'bodyText', 'infoTitle', 'infoLine1', 'infoLine2', 'accountInfo', 'kakaoPayUrl', 'artInvStart', 'artInvEnd', 'artFilmBadge'];
+        textFields.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && d[id] !== undefined && d[id] !== '') el.value = d[id];
+        });
+        if (document.getElementById('alsoSetCover') && typeof d.alsoSetCover === 'boolean') {
+          document.getElementById('alsoSetCover').checked = d.alsoSetCover;
+        }
+        return true;
+      } catch (e) { return false; }
+    }
+
+    clearArticleForm = function () {
+      if (!confirm('1번 탭의 기사 입력 내용과 임시저장 원고를 비울까요? (2번 탭 목록 데이터는 유지됩니다)')) return;
+      ['title', 'subtitle', 'heroImg', 'heroCap', 'youtubeUrl', 'bodyText', 'infoLine1', 'infoLine2', 'accountInfo', 'kakaoPayUrl', 'artInvStart', 'artInvEnd', 'artFilmBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      if (document.getElementById('alsoSetCover')) document.getElementById('alsoSetCover').checked = false;
+      localStorage.removeItem(DRAFT_STORAGE_KEY);
+      isDraftDirty = false;
+      const st = document.getElementById('draftStatus');
+      if (st) st.textContent = '';
       updateFilename();
-      loadMainForm();
+      updateLivePreview();
+      showToast('기사 입력칸과 임시저장 원고를 비웠습니다.');
+    };
+
+    function parseLegacyArticleHtml(html, fileName) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const d = {
+        category: '',
+        filename: fileName || '',
+        volText: 'Vol.01 · 창간호',
+        metaText: '',
+        title: '',
+        subtitle: '',
+        heroImg: '',
+        heroCap: '',
+        youtubeUrl: '',
+        bodyText: '',
+        infoTitle: '지면 안내 · 작가 및 필진 직접 응원',
+        infoLine1: '',
+        infoLine2: '',
+        accountInfo: '',
+        kakaoPayUrl: '',
+        artInvStart: '',
+        artInvEnd: '',
+        artFilmBadge: '',
+        alsoSetCover: false
+      };
+
+      const volEl = doc.querySelector('.brand-vol');
+      if (volEl) d.volText = volEl.textContent.trim();
+
+      const catSelect = document.getElementById('category');
+      const prefix = (fileName || '').split('-')[0].toLowerCase();
+      const kickerEl = doc.querySelector('.article-kicker');
+      const kickerText = kickerEl ? kickerEl.textContent.trim() : '';
+      if (catSelect) {
+        const opts = Array.from(catSelect.options);
+        const byPrefix = opts.find(o => o.value.split('|')[0] === prefix);
+        const byKicker = opts.find(o => kickerText && o.value.split('|')[1] === kickerText);
+        if (byPrefix) d.category = byPrefix.value;
+        else if (byKicker) d.category = byKicker.value;
+        else d.category = catSelect.value;
+      }
+
+      const titleEl = doc.querySelector('.article-title');
+      if (titleEl) {
+        const tmp = doc.createElement('div');
+        tmp.innerHTML = titleEl.innerHTML.replace(/<br\s*\/?>/gi, ' / ');
+        d.title = tmp.textContent.replace(/\s+/g, ' ').trim();
+      }
+
+      const subEl = doc.querySelector('.article-subtitle');
+      if (subEl) d.subtitle = subEl.textContent.trim();
+
+      const metaEl = doc.querySelector('.article-meta-bar > div');
+      if (metaEl) d.metaText = metaEl.textContent.trim();
+
+      const heroFigEl = doc.querySelector('.hero-figure');
+      if (heroFigEl && heroFigEl.getAttribute('data-film-badge')) {
+        d.artFilmBadge = heroFigEl.getAttribute('data-film-badge').trim();
+      }
+      const heroImgEl = doc.querySelector('.hero-figure img');
+      if (heroImgEl) {
+        const src = heroImgEl.getAttribute('src') || '';
+        d.heroImg = src.replace(/^images\//, '');
+      }
+      const heroIframe = doc.querySelector('.hero-figure iframe');
+      if (heroIframe) {
+        const src = heroIframe.getAttribute('src') || '';
+        const ym = src.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
+        if (ym) d.youtubeUrl = 'https://youtu.be/' + ym[1];
+      }
+      const heroCapEl = doc.querySelector('.hero-caption span');
+      if (heroCapEl) d.heroCap = heroCapEl.textContent.trim();
+
+      const bodyEl = doc.querySelector('.article-body');
+      if (bodyEl) {
+        const blocks = [];
+        Array.from(bodyEl.children).forEach(el => {
+          const tag = el.tagName.toLowerCase();
+          if (tag === 'h2') {
+            if (el.classList.contains('sub-accent')) {
+              blocks.push('## ' + el.textContent.trim());
+            } else if (el.classList.contains('sub-mix')) {
+              const tmp = doc.createElement('div');
+              tmp.innerHTML = el.innerHTML.replace(/<span[^>]*class="[^"]*hl[^"]*"[^>]*>([\s\S]*?)<\/span>/gi, '**$1**');
+              blocks.push('### ' + tmp.textContent.trim());
+            } else if (el.classList.contains('sub-q')) {
+              const clone = el.cloneNode(true);
+              const qSpan = clone.querySelector('span');
+              if (qSpan) qSpan.remove();
+              blocks.push('Q. ' + clone.textContent.trim());
+            } else {
+              blocks.push('## ' + el.textContent.trim());
+            }
+          } else if (tag === 'blockquote') {
+            const tmp = doc.createElement('div');
+            tmp.innerHTML = el.innerHTML.replace(/<br\s*\/?>/gi, '\n');
+            blocks.push('> ' + tmp.textContent.trim());
+          } else if (tag === 'figure') {
+            if (el.classList.contains('inline-video')) {
+              const vUrl = el.getAttribute('data-video-url') || '';
+              const iframe = el.querySelector('iframe');
+              const cap = el.querySelector('figcaption');
+              let finalUrl = vUrl;
+              if (!finalUrl && iframe) {
+                const src = iframe.getAttribute('src') || '';
+                const ym = src.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
+                if (ym) finalUrl = 'https://youtu.be/' + ym[1];
+              }
+              const capTxt = cap ? cap.textContent.trim() : '';
+              if (finalUrl) {
+                blocks.push(capTxt ? `[영상: ${finalUrl} | ${capTxt}]` : `[영상: ${finalUrl}]`);
+              }
+              return;
+            }
+            if (el.classList.contains('ba-slider-wrap')) {
+              const afterImg = el.querySelector('.ba-slider > img.ba-img');
+              const beforeImg = el.querySelector('.ba-before-wrap img.ba-img');
+              const bLbl = el.querySelector('.ba-label.before');
+              const aLbl = el.querySelector('.ba-label.after');
+              const cap = el.querySelector('figcaption');
+              const bSrc = beforeImg ? (beforeImg.getAttribute('src') || '').replace(/^images\//, '') : '';
+              const aSrc = afterImg ? (afterImg.getAttribute('src') || '').replace(/^images\//, '') : '';
+              const bTxt = bLbl ? bLbl.textContent.trim() : '과거 기록';
+              const aTxt = aLbl ? aLbl.textContent.trim() : '2026년 현재';
+              const capTxt = cap ? cap.textContent.trim() : '';
+              if (bSrc && aSrc) {
+                blocks.push(capTxt ? `[비교: ${bSrc} | ${aSrc} | ${bTxt} | ${aTxt} | ${capTxt}]` : `[비교: ${bSrc} | ${aSrc} | ${bTxt} | ${aTxt}]`);
+              }
+              return;
+            }
+            const img = el.querySelector('img');
+            const cap = el.querySelector('figcaption');
+            const imgSrc = img ? (img.getAttribute('src') || '').replace(/^images\//, '') : '';
+            const capTxt = cap ? cap.textContent.trim() : '';
+            if (imgSrc) {
+              blocks.push(capTxt ? `[사진: ${imgSrc} | ${capTxt}]` : `[사진: ${imgSrc}]`);
+            }
+          } else if (tag === 'p') {
+            const tmp = doc.createElement('div');
+            tmp.innerHTML = el.innerHTML
+              .replace(/<br\s*\/?>/gi, '\n')
+              .replace(/<strong[^>]*class="[^"]*inline-hl[^"]*"[^>]*>([\s\S]*?)<\/strong>/gi, '**$1**');
+            const txt = tmp.textContent.trim();
+            if (txt) blocks.push(txt);
+          }
+        });
+        d.bodyText = blocks.join('\n\n');
+      }
+
+      const infoBox = doc.querySelector('.info-box');
+      if (infoBox) {
+        const itEl = infoBox.querySelector('.info-box-title');
+        if (itEl) d.infoTitle = itEl.textContent.trim();
+        const lines = Array.from(infoBox.querySelectorAll('p')).filter(
+          p => !p.classList.contains('info-box-title') && !p.classList.contains('direct-note')
+        );
+        if (lines[0]) d.infoLine1 = lines[0].textContent.trim();
+        if (lines[1]) d.infoLine2 = lines[1].textContent.trim();
+        const accEl = infoBox.querySelector('#artistAccount');
+        if (accEl) d.accountInfo = accEl.textContent.trim();
+        const kpEl = infoBox.querySelector('.kakao-pay-btn');
+        if (kpEl) d.kakaoPayUrl = kpEl.getAttribute('href') || '';
+      }
+
+      const existingList = getArticlesList();
+      const found = existingList.find(item => item.file === fileName);
+      if (found && found.isCover) d.alsoSetCover = true;
+      else if (prefix === 'cover') d.alsoSetCover = true;
+
+      return d;
+    }
+
+    function importArticleHtml(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const html = String(e.target.result || '');
+        const m = html.match(/<script id="chuncheonin-source" type="application\/json">([\s\S]*?)<\/script>/);
+        let d = null;
+        let isLegacy = false;
+        try {
+          if (m) {
+            d = JSON.parse(m[1].replace(/<\\\//g, '</'));
+          } else {
+            d = parseLegacyArticleHtml(html, file.name);
+            isLegacy = true;
+          }
+          if (!d || (!d.title && !d.bodyText)) {
+            showToast('춘천IN 기사 형식의 파일이 아닙니다.');
+            return;
+          }
+          const textFields = ['category', 'filename', 'volText', 'metaText', 'title', 'subtitle', 'heroImg', 'heroCap', 'youtubeUrl', 'bodyText', 'infoTitle', 'infoLine1', 'infoLine2', 'accountInfo', 'kakaoPayUrl', 'artInvStart', 'artInvEnd', 'artFilmBadge'];
+          textFields.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = d[id] || '';
+          });
+          if (document.getElementById('alsoSetCover')) {
+            document.getElementById('alsoSetCover').checked = !!d.alsoSetCover;
+          }
+          toggleCatExtras();
+          updateLivePreview();
+          saveArticleDraft();
+          isDraftDirty = false;
+          showToast(isLegacy
+            ? `구버전 기사 "${d.title || file.name}"의 본문·사진을 자동 추출해 불러왔습니다!`
+            : `"${d.title || file.name}" 기사를 불러왔습니다. 수정 후 다시 저장하세요.`);
+        } catch (err) {
+          showToast('기사 원본 데이터를 읽는 중 오류가 발생했습니다.');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+      input.value = '';
+    }
+
+    function showUploadChecklist(articleFile, includeArticles) {
+      const box = document.getElementById('uploadChecklist');
+      const ul = document.getElementById('uploadChecklistItems');
+      if (!box || !ul) return;
+      const items = [];
+      items.push({ file: articleFile, desc: '저장소 맨 바깥에 업로드 (새 기사 상세페이지)' });
+      if (includeArticles) {
+        items.push({
+          file: 'articles.js',
+          desc: '저장소 맨 바깥에 덮어쓰기',
+          extraBtn: '<button type="button" class="mgr-btn" style="margin-left:8px; border-color:var(--accent); color:var(--accent); font-weight:700;" onclick="downloadArticlesJs(true)">articles.js 따로 저장</button>'
+        });
+      }
+
+      const imgs = new Set();
+      const hero = val('heroImg');
+      if (hero && !hero.startsWith('http') && !hero.startsWith('data:')) imgs.add(hero.replace(/^images\//, ''));
+      const bodyTxt = document.getElementById('bodyText') ? document.getElementById('bodyText').value : '';
+      const photoMatches = bodyTxt.match(/\[사진:\s*([^|\]]+)/g) || [];
+      photoMatches.forEach(tag => {
+        const f = tag.replace(/^\[사진:\s*/, '').trim().replace(/^images\//, '');
+        if (f && !f.startsWith('http')) imgs.add(f);
+      });
+      const cmpMatches = bodyTxt.match(/\[비교:\s*([^\]]+)\]/g) || [];
+      cmpMatches.forEach(tag => {
+        const parts = tag.replace(/^\[비교:\s*/, '').replace(/\]$/, '').split('|');
+        [parts[0], parts[1]].forEach(rawF => {
+          const f = (rawF || '').trim().replace(/^images\//, '');
+          if (f && !f.startsWith('http')) imgs.add(f);
+        });
+      });
+      imgs.forEach(imgName => {
+        items.push({ file: 'images/' + imgName, desc: 'images 폴더 안에 업로드' });
+      });
+
+      ul.innerHTML = items.map(it => `<li><code>${esc(it.file)}</code><span>${esc(it.desc)}${it.extraBtn || ''}</span></li>`).join('');
+      box.classList.add('show');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function downloadAllBundle() {
+      if (!val('title')) {
+        showToast('먼저 5번 기사 대제목을 입력해 주세요.');
+        return;
+      }
+      if (!localStorage.getItem(ARTICLES_STORAGE_KEY) && !localStorage.getItem('chuncheonin_articles_v1')) {
+        if (!confirm('이 브라우저에서 처음 목록을 저장합니다.\n다른 PC에서 이미 운영 중인 articles.js가 있다면 먼저 [2번 탭 → 기존 articles.js 불러오기]를 눌러야 기존 목록이 유지됩니다.\n\n그래도 지금 바로 모두 저장할까요?')) {
+          return;
+        }
+      }
+      const articleFile = val('filename') || 'article.html';
+      downloadPageAndSync();
+      downloadArticlesJs(true);
+      isDraftDirty = false;
+      showUploadChecklist(articleFile, true);
+      showToast('기사 HTML과 articles.js 2개 다운로드를 실행했습니다. (창이 하나만 뜨면 체크리스트의 [articles.js 따로 저장]을 눌러주세요)');
+    }
+
+    // 다른 PC에서 빈 목록 덮어쓰기 방지 경고
+    const _origDownloadArticlesJs = downloadArticlesJs;
+    downloadArticlesJs = function (skipConfirm) {
+      if (!skipConfirm && !localStorage.getItem(ARTICLES_STORAGE_KEY) && !localStorage.getItem('chuncheonin_articles_v1')) {
+        if (!confirm('이 브라우저에서 처음 articles.js를 저장합니다.\n다른 PC에서 운영하던 목록이 있다면 먼저 [기존 articles.js 불러오기]를 눌러야 기존 글이 사라지지 않습니다.\n\n계속 저장할까요?')) {
+          return;
+        }
+      }
+      _origDownloadArticlesJs();
+    };
+
+    window.addEventListener('beforeunload', function (e) {
+      if (isDraftDirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hadDraft = loadArticleDraft();
+      if (!hadDraft || !val('filename')) updateFilename();
+      toggleCatExtras();
       updateLivePreview();
       renderArticlesManager();
+
       const bodyTa = document.getElementById('bodyText');
       if (bodyTa) {
         bodyTa.addEventListener('input', updateLivePreview);
       }
-      document.querySelectorAll('#tab-main input, #tab-main select, #tab-main textarea').forEach(el => {
-        el.addEventListener('input', saveMainForm);
-        el.addEventListener('change', saveMainForm);
+      document.querySelectorAll('#tab-edit input, #tab-edit select, #tab-edit textarea').forEach(el => {
+        if (el.type === 'file') return;
+        el.addEventListener('input', saveArticleDraft);
+        el.addEventListener('change', saveArticleDraft);
       });
     });
   </script>

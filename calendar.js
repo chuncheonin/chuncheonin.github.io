@@ -1,5 +1,5 @@
 /* 춘천IN — 이번 주 춘천 문화 캘린더 데이터 (calendar.js)
- * 통합 편집기(chuncheonin-editor-v26.html)의 [3. 문화 캘린더] 탭에서 자동 생성됩니다.
+ * 통합 편집기(chuncheonin-editor.html)의 [3. 문화 캘린더] 탭에서 자동 생성됩니다.
  */
 window.CHUNCHEONIN_CALENDAR = [
   {
