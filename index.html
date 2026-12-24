@@ -214,7 +214,10 @@
       background-color: #EFECE4;
       border: 1px solid var(--line);
       border-top: 3px solid var(--accent);
-      padding: 26px 28px;
+      padding: 24px 28px;
+    }
+    .cal-mobile-bar {
+      display: none;
     }
     .cal-strip-head {
       display: flex;
@@ -222,18 +225,44 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+    }
+    .cal-head-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .cal-strip-sub {
       font-size: 0.82rem;
       color: var(--muted);
+    }
+    .cal-all-toggle {
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .cal-all-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .cal-all-toggle.active {
+      background-color: var(--dark);
+      border-color: var(--dark);
+      color: #FFFFFF;
     }
     .cal-pills {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--line);
       -ms-overflow-style: none;
       scrollbar-width: none;
@@ -289,7 +318,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px 18px;
-      padding: 11px 4px;
+      padding: 10px 4px;
       border-bottom: 1px solid rgba(17, 17, 17, 0.08);
       flex-wrap: wrap;
     }
@@ -322,6 +351,9 @@
       font-size: 0.8rem;
       color: var(--muted);
     }
+    .cal-item-meta-mobile {
+      display: none;
+    }
     .cal-item-right {
       display: flex;
       align-items: center;
@@ -337,6 +369,25 @@
       padding-bottom: 1px;
     }
     .cal-item-link:hover { opacity: 0.8; }
+    .cal-empty-row {
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 12px 4px;
+    }
+    .cal-inline-all-btn {
+      background: var(--white);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cal-inline-all-btn:hover {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
     .cal-more-btn {
       margin-top: 12px;
       background: none;
@@ -353,7 +404,166 @@
       color: #FFFFFF;
     }
     @media (max-width: 720px) {
-      .cal-strip-section { padding: 20px 18px; margin-bottom: 40px; }
+      .cal-strip-section {
+        padding: 0;
+        margin-bottom: 28px;
+      }
+      .cal-mobile-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        padding: 13px 16px;
+        background: transparent;
+        border: none;
+        font-family: inherit;
+        color: var(--ink);
+        cursor: pointer;
+        text-align: left;
+      }
+      .cal-mobile-bar-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        flex: 1;
+      }
+      .cal-mobile-bar-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cal-mobile-bar-title span {
+        color: var(--accent);
+        margin-right: 4px;
+      }
+      .cal-mobile-badge {
+        flex-shrink: 0;
+        background-color: var(--accent);
+        color: #FFFFFF;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        letter-spacing: 0.02em;
+      }
+      .cal-mobile-chevron {
+        flex-shrink: 0;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+      .cal-strip-section.is-collapsed .cal-body {
+        display: none;
+      }
+      .cal-strip-section:not(.is-collapsed) .cal-body {
+        display: block;
+        padding: 10px 14px 14px 14px;
+        border-top: 1px solid var(--line);
+      }
+      .cal-strip-head {
+        margin-bottom: 10px;
+        gap: 6px;
+      }
+      .cal-strip-head .feed-heading {
+        display: none;
+      }
+      .cal-head-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .cal-strip-sub {
+        font-size: 0.76rem;
+      }
+      .cal-all-toggle {
+        padding: 3px 9px;
+        font-size: 0.72rem;
+      }
+      .cal-pills {
+        gap: 6px;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+      }
+      .cal-pill {
+        min-width: 56px;
+        padding: 5px 8px;
+        font-size: 0.74rem;
+        gap: 2px;
+      }
+      .cal-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+        padding: 8px 2px;
+      }
+      .cal-item-left {
+        flex-wrap: nowrap;
+        gap: 6px;
+        width: 100%;
+      }
+      .cal-genre {
+        font-size: 0.67rem;
+        padding: 1px 6px;
+      }
+      .cal-item-title {
+        font-size: 0.86rem;
+        line-height: 1.3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex: 1;
+        min-width: 0;
+        cursor: pointer;
+      }
+      .cal-item.is-title-open .cal-item-title {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+      }
+      .cal-item-meta-pc {
+        display: none;
+      }
+      .cal-item-meta-mobile {
+        display: inline;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+      }
+      .cal-item-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.74rem;
+        padding-left: 2px;
+      }
+      .cal-item-subline {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+      }
+      .cal-item-date {
+        flex-shrink: 0;
+      }
+      .cal-empty-row {
+        flex-direction: row;
+        align-items: center;
+        font-size: 0.78rem;
+      }
+      .cal-more-btn {
+        margin-top: 8px;
+        width: 100%;
+        padding: 7px 12px;
+        font-size: 0.76rem;
+      }
     }
 
     /* ==================== 1-2. 초대장의 뒷면 전용 가로 띠 (슬라이드) ==================== */
@@ -818,15 +1028,27 @@
     <section class="hero-cover" id="heroCover"></section>
 
     <!-- 1-1. 이번 주 춘천 문화 캘린더 (커버스토리 바로 아래) -->
-    <section class="cal-strip-section" id="chuncheonCalSection" aria-label="이번 주 춘천 문화 캘린더">
-      <div class="cal-strip-head">
-        <h2 class="feed-heading"><span>■</span>CHUNCHEON CALENDAR · 이번 주 춘천 문화 캘린더</h2>
-        <span class="cal-strip-sub" id="calTodayLabel">날짜를 누르면 해당 일자의 전시·공연이 펼쳐집니다</span>
-      </div>
-      <div class="cal-pills" id="calPills" role="tablist" aria-label="날짜 선택"></div>
-      <ul class="cal-list" id="calList"></ul>
-      <div id="calMoreWrap" style="text-align:center; display:none;">
-        <button type="button" class="cal-more-btn" id="calMoreBtn">일정 더 보기 +</button>
+    <section class="cal-strip-section is-collapsed" id="chuncheonCalSection" aria-label="이번 주 춘천 문화 캘린더">
+      <button type="button" class="cal-mobile-bar" id="calMobileToggle" aria-expanded="false" aria-controls="calBody">
+        <span class="cal-mobile-bar-left">
+          <span class="cal-mobile-bar-title"><span>■</span>춘천 문화 캘린더</span>
+          <span class="cal-mobile-badge" id="calMobileSummary">오늘 일정</span>
+        </span>
+        <span class="cal-mobile-chevron" id="calMobileChevron">펼치기 ▾</span>
+      </button>
+      <div class="cal-body" id="calBody">
+        <div class="cal-strip-head">
+          <h2 class="feed-heading"><span>■</span>CHUNCHEON CALENDAR · 이번 주 춘천 문화 캘린더</h2>
+          <div class="cal-head-right">
+            <span class="cal-strip-sub" id="calTodayLabel">날짜를 누르면 해당 일자의 전시·공연이 펼쳐집니다</span>
+            <button type="button" class="cal-all-toggle" id="calAllToggle">전체 일정</button>
+          </div>
+        </div>
+        <div class="cal-pills" id="calPills" role="tablist" aria-label="날짜 선택"></div>
+        <ul class="cal-list" id="calList"></ul>
+        <div id="calMoreWrap" style="text-align:center; display:none;">
+          <button type="button" class="cal-more-btn" id="calMoreBtn">일정 더 보기 +</button>
+        </div>
       </div>
     </section>
 
@@ -898,9 +1120,13 @@
         return String(str == null ? '' : str).replace(/[&<>"']/g, function (m) { return map[m]; });
       }
       var sectionEl = document.getElementById('chuncheonCalSection');
+      var mobileToggleBtn = document.getElementById('calMobileToggle');
+      var mobileSummaryEl = document.getElementById('calMobileSummary');
+      var mobileChevronEl = document.getElementById('calMobileChevron');
       var pillsEl = document.getElementById('calPills');
       var listEl = document.getElementById('calList');
       var todayLabelEl = document.getElementById('calTodayLabel');
+      var allToggleBtn = document.getElementById('calAllToggle');
       var moreWrap = document.getElementById('calMoreWrap');
       var moreBtn = document.getElementById('calMoreBtn');
       if (!sectionEl || !pillsEl || !listEl) return;
@@ -911,6 +1137,7 @@
       var toIso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
       var todayIso = toIso(now);
       var dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      var todayShort = (now.getMonth() + 1) + '.' + now.getDate() + '(' + dayNames[now.getDay()] + ')';
 
       // 날짜 문자열(2026.12.5 등 포함)을 YYYY-MM-DD 형식으로 안전 정규화
       function normDate(str) {
@@ -938,8 +1165,33 @@
         return;
       }
 
-      if (todayLabelEl) {
-        todayLabelEl.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일(' + dayNames[now.getDay()] + ') 기준 · 춘천 전시·공연·문화 일정';
+      function eventsOn(iso) {
+        return activeEvents.filter(function (ev) {
+          var endStr = ev.end || ev.start;
+          return ev.start <= iso && endStr >= iso;
+        });
+      }
+
+      var todayCount = eventsOn(todayIso).length;
+      if (mobileSummaryEl) {
+        mobileSummaryEl.textContent = todayCount > 0
+          ? todayShort + ' · ' + todayCount + '건'
+          : todayShort + ' · 예정 ' + activeEvents.length + '건';
+      }
+
+      // 모바일 기본 접기 / 펼치기 제어 (PC에서는 CSS로 항상 펼침)
+      function setMobileExpanded(expanded) {
+        sectionEl.classList.toggle('is-collapsed', !expanded);
+        if (mobileToggleBtn) mobileToggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        if (mobileChevronEl) mobileChevronEl.textContent = expanded ? '접기 ▴' : '펼치기 ▾';
+      }
+      setMobileExpanded(false);
+
+      if (mobileToggleBtn) {
+        mobileToggleBtn.addEventListener('click', function () {
+          var isCurrentlyCollapsed = sectionEl.classList.contains('is-collapsed');
+          setMobileExpanded(isCurrentlyCollapsed);
+        });
       }
 
       // 오늘부터 14일 날짜 배열 생성
@@ -953,18 +1205,39 @@
         });
       }
 
-      var selectedDate = 'all';
+      // 기본 선택을 '오늘 날짜'로 고정
+      var selectedDate = todayIso;
       var showAllRows = false;
+      var mqMobile = window.matchMedia ? window.matchMedia('(max-width: 720px)') : null;
+      function getRowLimit() {
+        return (mqMobile && mqMobile.matches) ? 3 : 5;
+      }
 
       function hasEventOn(iso) {
-        return activeEvents.some(function (ev) {
-          var endStr = ev.end || ev.start;
-          return ev.start <= iso && endStr >= iso;
-        });
+        return eventsOn(iso).length > 0;
+      }
+
+      function formatSelectedLabel(filteredCount) {
+        if (selectedDate === 'all') {
+          return '전체 일정 · ' + filteredCount + '건';
+        }
+        var found = days.filter(function (d) { return d.iso === selectedDate; })[0];
+        var label = found ? (found.isToday ? found.label + ' 오늘' : found.label) : selectedDate;
+        return label + ' · ' + filteredCount + '건';
+      }
+
+      function renderControls(filteredCount) {
+        if (todayLabelEl) {
+          todayLabelEl.textContent = formatSelectedLabel(filteredCount);
+        }
+        if (allToggleBtn) {
+          var isAll = selectedDate === 'all';
+          allToggleBtn.classList.toggle('active', isAll);
+          allToggleBtn.textContent = isAll ? '오늘 일정' : '전체 ' + activeEvents.length + '건';
+        }
       }
 
       function renderPills() {
-        var allBtn = '<button type="button" class="cal-pill ' + (selectedDate === 'all' ? 'active' : '') + '" data-date="all"><span>전체 일정</span><span class="cal-pill-dot"></span></button>';
         var dayBtns = days.map(function (d) {
           var cls = 'cal-pill';
           if (d.isToday) cls += ' is-today';
@@ -973,12 +1246,11 @@
           var topTxt = d.isToday ? d.label + ' 오늘' : d.label;
           return '<button type="button" class="' + cls + '" data-date="' + d.iso + '"><span>' + topTxt + '</span><span class="cal-pill-dot"></span></button>';
         }).join('');
-        pillsEl.innerHTML = allBtn + dayBtns;
+        pillsEl.innerHTML = dayBtns;
 
         pillsEl.querySelectorAll('.cal-pill').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            var target = btn.getAttribute('data-date');
-            selectedDate = (selectedDate === target && target !== 'all') ? 'all' : target;
+            selectedDate = btn.getAttribute('data-date');
             showAllRows = false;
             renderPills();
             renderList();
@@ -993,20 +1265,30 @@
       }
 
       function renderList() {
-        var filtered = selectedDate === 'all'
-          ? activeEvents
-          : activeEvents.filter(function (ev) {
-              var endStr = ev.end || ev.start;
-              return ev.start <= selectedDate && endStr >= selectedDate;
-            });
+        var filtered = selectedDate === 'all' ? activeEvents : eventsOn(selectedDate);
+        renderControls(filtered.length);
 
         if (filtered.length === 0) {
-          listEl.innerHTML = '<li class="cal-item"><span class="cal-item-meta">선택하신 날짜에는 등록된 행사가 없습니다. [전체 일정]을 눌러 이번 주 일정을 확인해 보세요.</span></li>';
+          listEl.innerHTML =
+            '<li class="cal-item cal-empty-row">' +
+              '<span class="cal-item-meta">선택하신 날짜에는 등록된 행사가 없습니다.</span>' +
+              '<button type="button" class="cal-inline-all-btn" id="calEmptyAllBtn">전체 일정 보기 (' + activeEvents.length + '건)</button>' +
+            '</li>';
+          var emptyBtn = document.getElementById('calEmptyAllBtn');
+          if (emptyBtn) {
+            emptyBtn.addEventListener('click', function () {
+              selectedDate = 'all';
+              showAllRows = false;
+              renderPills();
+              renderList();
+            });
+          }
           if (moreWrap) moreWrap.style.display = 'none';
           return;
         }
 
-        var visible = showAllRows ? filtered : filtered.slice(0, 5);
+        var rowLimit = getRowLimit();
+        var visible = showAllRows ? filtered : filtered.slice(0, rowLimit);
         listEl.innerHTML = visible.map(function (ev) {
           var isEx = (ev.genre || '').indexOf('전시') !== -1;
           var resolvedCalLink = ev.link
@@ -1015,27 +1297,51 @@
           var linkHtml = resolvedCalLink
             ? '<a href="' + esc(resolvedCalLink) + '"' + (resolvedCalLink.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + ' class="cal-item-link">' + esc(ev.linkLabel || '자세히 보기') + ' ↗</a>'
             : '';
+          var rangeTxt = fmtRange(ev.start, ev.end);
           return '<li class="cal-item">' +
             '<div class="cal-item-left">' +
               '<span class="cal-genre' + (isEx ? ' is-exhibit' : '') + '">' + esc(ev.genre || '문화') + '</span>' +
-              '<span class="cal-item-title">' + esc(ev.title) + '</span>' +
-              (ev.venue ? '<span class="cal-item-meta">· ' + esc(ev.venue) + '</span>' : '') +
+              '<span class="cal-item-title" title="' + esc(ev.title) + '">' + esc(ev.title) + '</span>' +
+              (ev.venue ? '<span class="cal-item-meta cal-item-meta-pc">· ' + esc(ev.venue) + '</span>' : '') +
             '</div>' +
             '<div class="cal-item-right">' +
-              '<span>' + esc(fmtRange(ev.start, ev.end)) + '</span>' +
+              '<span class="cal-item-subline">' +
+                (ev.venue ? '<span class="cal-item-meta-mobile">' + esc(ev.venue) + '</span><span class="cal-item-meta-mobile" style="flex-shrink:0;">·</span>' : '') +
+                '<span class="cal-item-date">' + esc(rangeTxt) + '</span>' +
+              '</span>' +
               linkHtml +
             '</div>' +
           '</li>';
         }).join('');
 
+        // 모바일에서 말줄임된 긴 제목을 탭하면 전체 제목을 펼쳐 볼 수 있게 토글
+        listEl.querySelectorAll('.cal-item-title').forEach(function (titleEl) {
+          titleEl.addEventListener('click', function () {
+            var item = titleEl.closest('.cal-item');
+            if (item) item.classList.toggle('is-title-open');
+          });
+        });
+
         if (moreWrap && moreBtn) {
-          if (filtered.length > 5) {
+          if (filtered.length > rowLimit) {
             moreWrap.style.display = 'block';
-            moreBtn.textContent = showAllRows ? '일정 접기 −' : '일정 더 보기 (' + filtered.length + '건 전체) +';
+            var remain = filtered.length - rowLimit;
+            moreBtn.textContent = showAllRows
+              ? '일정 접기 −'
+              : '+ ' + remain + '건 더 보기 (총 ' + filtered.length + '건)';
           } else {
             moreWrap.style.display = 'none';
           }
         }
+      }
+
+      if (allToggleBtn) {
+        allToggleBtn.addEventListener('click', function () {
+          selectedDate = (selectedDate === 'all') ? todayIso : 'all';
+          showAllRows = false;
+          renderPills();
+          renderList();
+        });
       }
 
       if (moreBtn) {
@@ -1043,6 +1349,15 @@
           showAllRows = !showAllRows;
           renderList();
         });
+      }
+
+      if (mqMobile) {
+        var onViewportChange = function () { renderList(); };
+        if (mqMobile.addEventListener) {
+          mqMobile.addEventListener('change', onViewportChange);
+        } else if (mqMobile.addListener) {
+          mqMobile.addListener(onViewportChange);
+        }
       }
 
       renderPills();
