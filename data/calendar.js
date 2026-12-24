@@ -1,4 +1,4 @@
-/* 춘천IN — 이번 주 춘천 문화 캘린더 데이터 (calendar.js)
+/* 춘천IN — 이번 주 춘천 문화 캘린더 데이터 (data/calendar.js)
  * 통합 편집기(chuncheonin-editor.html)의 [3. 문화 캘린더] 탭에서 자동 생성됩니다.
  */
 window.CHUNCHEONIN_CALENDAR = [
@@ -8,7 +8,7 @@ window.CHUNCHEONIN_CALENDAR = [
     "venue": "개나리미술관",
     "start": "2026-12-07",
     "end": "2026-12-20",
-    "link": "invitation-20261201.html",
+    "link": "articles/invitation-20261201.html",
     "linkLabel": "초대장 읽기"
   },
   {

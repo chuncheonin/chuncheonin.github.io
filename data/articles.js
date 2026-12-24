@@ -1,9 +1,9 @@
-/* 춘천IN — 각 코너 메뉴 및 지난 지면(archive.html) 기사 목록 데이터
+/* 춘천IN — 각 코너 메뉴 및 지난 지면(archive.html) 기사 목록 데이터 (data/articles.js)
  * 통합 편집기(chuncheonin-editor.html)의 [2. 메뉴·지난 지면 목록] 탭에서 자동 생성됩니다.
  */
 window.CHUNCHEONIN_ARTICLES = [
   {
-    "file": "cover-20261204.html",
+    "file": "articles/cover-20261204.html",
     "date": "2026. 12. 04",
     "cat": "siseon",
     "catName": "춘천in터뷰",
@@ -14,7 +14,7 @@ window.CHUNCHEONIN_ARTICLES = [
     "isCover": true
   },
   {
-    "file": "cover-20261201.html",
+    "file": "articles/cover-20261201.html",
     "date": "2026. 12. 01",
     "cat": "siseon",
     "catName": "춘천in터뷰",
@@ -25,7 +25,7 @@ window.CHUNCHEONIN_ARTICLES = [
     "isCover": true
   },
   {
-    "file": "bangdam-20261201.html",
+    "file": "articles/bangdam-20261201.html",
     "date": "2026. 12. 01",
     "cat": "bangdam",
     "catName": "춘천 뒷담화",
@@ -36,7 +36,7 @@ window.CHUNCHEONIN_ARTICLES = [
     "isCover": false
   },
   {
-    "file": "invitation-20261201.html",
+    "file": "articles/invitation-20261201.html",
     "date": "2026. 12. 01",
     "cat": "invitation",
     "catName": "초대장의 뒷면",
@@ -47,7 +47,7 @@ window.CHUNCHEONIN_ARTICLES = [
     "isCover": false
   },
   {
-    "file": "gallery-20261201.html",
+    "file": "articles/gallery-20261201.html",
     "date": "2026. 12. 01",
     "cat": "gallery",
     "catName": "작품이 머무는 자리",
@@ -58,7 +58,7 @@ window.CHUNCHEONIN_ARTICLES = [
     "isCover": false
   },
   {
-    "file": "film-20261201.html",
+    "file": "articles/film-20261201.html",
     "date": "2026. 12. 01",
     "cat": "studio",
     "catName": "작업실의 불빛",
@@ -69,7 +69,7 @@ window.CHUNCHEONIN_ARTICLES = [
     "isCover": false
   },
   {
-    "file": "essay-20261201.html",
+    "file": "articles/essay-20261201.html",
     "date": "2026. 12. 01",
     "cat": "writing",
     "catName": "시와 문장들",
@@ -80,7 +80,7 @@ window.CHUNCHEONIN_ARTICLES = [
     "isCover": false
   },
   {
-    "file": "photo-20261201.html",
+    "file": "articles/photo-20261201.html",
     "date": "2026. 12. 01",
     "cat": "moments",
     "catName": "춘천 리와인드",

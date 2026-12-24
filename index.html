@@ -4,12 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TR3CTJML"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TR3CTJML');</script>
   <!-- End Google Tag Manager -->
   <title>춘천IN | 춘천의 예술과 사람</title>
   <meta name="description" content="춘천의 예술과 사람, 문화와 일상을 기록하는 독립 웹진 춘천IN.">
@@ -28,7 +27,7 @@
 
   <style>
     :root {
-      --bg: #F4F4F2;
+      --bg: #F7F5F0;
       --white: #FFFFFF;
       --dark: #111111;
       --ink: #111111;
@@ -756,7 +755,7 @@
 
     /* ==================== 반응형 ==================== */
     @media (max-width: 1180px) {
-      header { padding: 16px 5vw; }
+      header { position: static; padding: 16px 5vw; }
       nav { width: 100%; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
       nav ul { justify-content: flex-start; gap: 8px 14px; font-size: 0.82rem; }
     }
@@ -788,6 +787,9 @@
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TR3CTJML" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <header>
     <div class="brand">
@@ -888,7 +890,7 @@
 
   <div id="toast" class="toast" role="status"></div>
 
-  <script>document.write('<script src="calendar.js?v=' + Date.now() + '"><\/script>');</script>
+  <script>document.write('<script src="data/calendar.js?v=' + Date.now() + '"><\/script>');</script>
   <script>
     (function () {
       function esc(str) {
@@ -910,14 +912,31 @@
       var todayIso = toIso(now);
       var dayNames = ['일', '월', '화', '수', '목', '금', '토'];
 
+      // 날짜 문자열(2026.12.5 등 포함)을 YYYY-MM-DD 형식으로 안전 정규화
+      function normDate(str) {
+        var m = String(str || '').trim().match(/^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})$/);
+        if (!m) return '';
+        return m[1] + '-' + pad(Number(m[2])) + '-' + pad(Number(m[3]));
+      }
+
       // 종료일(없으면 시작일)이 오늘 이상인 유효 일정만 남기고 시작일순 정렬
-      var activeEvents = rawEvents.filter(function (ev) {
-        if (!ev || !ev.title || !ev.start) return false;
-        var endStr = ev.end || ev.start;
-        return endStr >= todayIso;
+      var activeEvents = rawEvents.map(function (ev) {
+        if (!ev || !ev.title) return null;
+        var s = normDate(ev.start);
+        var e = normDate(ev.end) || s;
+        if (!s) return null;
+        return Object.assign({}, ev, { start: s, end: e });
+      }).filter(function (ev) {
+        return ev && ev.end >= todayIso;
       }).sort(function (a, b) {
         return a.start.localeCompare(b.start);
       });
+
+      // 유효한 일정이 하나도 없으면 캘린더 영역 전체를 깔끔하게 숨김
+      if (activeEvents.length === 0) {
+        sectionEl.style.display = 'none';
+        return;
+      }
 
       if (todayLabelEl) {
         todayLabelEl.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일(' + dayNames[now.getDay()] + ') 기준 · 춘천 전시·공연·문화 일정';
@@ -990,8 +1009,11 @@
         var visible = showAllRows ? filtered : filtered.slice(0, 5);
         listEl.innerHTML = visible.map(function (ev) {
           var isEx = (ev.genre || '').indexOf('전시') !== -1;
-          var linkHtml = ev.link
-            ? '<a href="' + esc(ev.link) + '"' + (ev.link.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + ' class="cal-item-link">' + esc(ev.linkLabel || '자세히 보기') + ' ↗</a>'
+          var resolvedCalLink = ev.link
+            ? (ev.link.indexOf('http') === 0 || ev.link.indexOf('articles/') === 0 || ev.link.indexOf('/') === 0 ? ev.link : 'articles/' + ev.link)
+            : '';
+          var linkHtml = resolvedCalLink
+            ? '<a href="' + esc(resolvedCalLink) + '"' + (resolvedCalLink.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + ' class="cal-item-link">' + esc(ev.linkLabel || '자세히 보기') + ' ↗</a>'
             : '';
           return '<li class="cal-item">' +
             '<div class="cal-item-left">' +
@@ -1029,7 +1051,7 @@
   </script>
 
   <!-- 통합 편집기에서 저장한 기사 목록(articles.js) 자동 연동 -->
-  <script>document.write('<script src="articles.js?v=' + Date.now() + '"><\/script>');</script>
+  <script>document.write('<script src="data/articles.js?v=' + Date.now() + '"><\/script>');</script>
   <script>
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1043,6 +1065,13 @@
     function esc(str) {
       const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
       return String(str == null ? '' : str).replace(/[&<>"']/g, m => map[m]);
+    }
+
+    function resolveArticleHref(file) {
+      const f = String(file || '').trim();
+      if (!f) return '#';
+      if (f.startsWith('articles/') || f.startsWith('http') || f.startsWith('/') || f.startsWith('#')) return f;
+      return 'articles/' + f;
     }
 
     function resolveImgSrc(img) {
@@ -1065,11 +1094,11 @@
     }
 
     const FALLBACK_ARTICLES = [
-      { file: 'cover-20261204.html', date: '2026. 12. 04', cat: 'siseon', catName: '춘천in터뷰', title: '흙에 구름을 담는 사람 전경아', meta: '대담·글 김선순', img: 'images/cover-20261204-1.jpg', summary: '심연의 응어리 구름처럼 사라지니', isCover: true },
-      { file: 'bangdam-20261201.html', date: '2026. 12. 01', cat: 'bangdam', catName: '춘천 뒷담화', title: '“축제 예산 수백억 시대에 정작 춘천 골목의 작은 불빛은 왜 하나둘 꺼져가는가”', meta: '글 필진 ○○○', img: '', summary: '일회성 행사가 지나간 자리에 남는 것은 무엇인지, 이 동네에서 숨 쉬며 작업하는 예술가와 공간이 버틸 수 있는 조건을 짚습니다.' },
-      { file: 'invitation-20261201.html', date: '2026. 12. 01', cat: 'invitation', catName: '초대장의 뒷면', title: '사진전 《물의 기억》 — 소양강 물안개 너머의 시간', meta: '전시 초대', img: '', summary: '오래된 춘천의 물길을 기억하시는 분들과 조용히 인사를 나누고 싶습니다.' },
-      { file: 'gallery-20261201.html', date: '2026. 12. 01', cat: 'gallery', catName: '작품이 머무는 자리', title: '북한강의 새벽빛, 2026', meta: '서양화 · ○○○ 작가', img: '', summary: '캔버스 위에 겹겹이 쌓아 올린 한지 질감으로 의암호의 새벽 공기를 담아낸 연작입니다.' },
-      { file: 'film-20261201.html', date: '2026. 12. 01', cat: 'studio', catName: '작업실의 불빛', title: '“작은 연습실 방음벽 너머로, 오늘도 우리만의 노래를 씁니다.”', meta: '4K 영상 기록', img: '', summary: '지역에서 자기 음악을 만들고 무대를 지켜가는 춘천 음악가들의 연습실을 4K 화면으로 전합니다.' }
+      { file: 'articles/cover-20261204.html', date: '2026. 12. 04', cat: 'siseon', catName: '춘천in터뷰', title: '흙에 구름을 담는 사람 전경아', meta: '대담·글 김선순', img: 'images/cover-20261204-1.jpg', summary: '심연의 응어리 구름처럼 사라지니', isCover: true },
+      { file: 'articles/bangdam-20261201.html', date: '2026. 12. 01', cat: 'bangdam', catName: '춘천 뒷담화', title: '“축제 예산 수백억 시대에 정작 춘천 골목의 작은 불빛은 왜 하나둘 꺼져가는가”', meta: '글 필진 ○○○', img: '', summary: '일회성 행사가 지나간 자리에 남는 것은 무엇인지, 이 동네에서 숨 쉬며 작업하는 예술가와 공간이 버틸 수 있는 조건을 짚습니다.' },
+      { file: 'articles/invitation-20261201.html', date: '2026. 12. 01', cat: 'invitation', catName: '초대장의 뒷면', title: '사진전 《물의 기억》 — 소양강 물안개 너머의 시간', meta: '전시 초대', img: '', summary: '오래된 춘천의 물길을 기억하시는 분들과 조용히 인사를 나누고 싶습니다.' },
+      { file: 'articles/gallery-20261201.html', date: '2026. 12. 01', cat: 'gallery', catName: '작품이 머무는 자리', title: '북한강의 새벽빛, 2026', meta: '서양화 · ○○○ 작가', img: '', summary: '캔버스 위에 겹겹이 쌓아 올린 한지 질감으로 의암호의 새벽 공기를 담아낸 연작입니다.' },
+      { file: 'articles/film-20261201.html', date: '2026. 12. 01', cat: 'studio', catName: '작업실의 불빛', title: '“작은 연습실 방음벽 너머로, 오늘도 우리만의 노래를 씁니다.”', meta: '4K 영상 기록', img: '', summary: '지역에서 자기 음악을 만들고 무대를 지켜가는 춘천 음악가들의 연습실을 4K 화면으로 전합니다.' }
     ];
 
     (function () {
@@ -1100,7 +1129,7 @@
       const coverItem = list[coverIdx];
 
       heroEl.innerHTML = `
-        <a href="${esc(coverItem.file)}" class="hero-link">
+        <a href="${esc(resolveArticleHref(coverItem.file))}" class="hero-link">
           <div class="hero-media">
             ${buildMediaHtml(coverItem, true)}
             <div class="hero-caption">
@@ -1121,7 +1150,7 @@
         } else {
           inviteTrack.innerHTML = inviteItems.map(item => `
             <li class="invite-card">
-              <a href="${esc(item.file)}" class="card-link">
+              <a href="${esc(resolveArticleHref(item.file))}" class="card-link">
                 <div class="card-media">${buildMediaHtml(item, false)}</div>
                 <div class="invite-card-body">
                   <div class="meta-row">
@@ -1153,7 +1182,7 @@
 
       const renderCard = (item) => `
           <li class="article-card scroll-reveal">
-            <a href="${esc(item.file)}" class="card-link">
+            <a href="${esc(resolveArticleHref(item.file))}" class="card-link">
               <div class="card-media">${buildMediaHtml(item, false)}</div>
               <div class="card-body">
                 <div class="meta-row">
