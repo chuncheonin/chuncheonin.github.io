@@ -8,8 +8,8 @@ window.CHUNCHEONIN_CALENDAR = [
     "venue": "개나리미술관",
     "start": "2026-12-07",
     "end": "2026-12-20",
-    "link": "articles/invitation-20261201.html",
-    "linkLabel": "초대장 읽기"
+    "link": "",
+    "linkLabel": ""
   },
   {
     "genre": "공연",

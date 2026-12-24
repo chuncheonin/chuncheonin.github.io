@@ -1,0 +1,17 @@
+# OS / Editor temp files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.tmp
+
+# Drafts & raw manuscripts (keep out of public GitHub Pages)
+work_draft.*
+*.hwp
+*.hwpx
+*.psd
+
+# Local-only tooling (stored in parent directory)
+chuncheonin-editor.html
+파일정리.bat
+gemini.md

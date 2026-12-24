@@ -161,6 +161,39 @@ document.addEventListener('keydown', e => {
 });
 (function () {
   if (window.location.protocol === 'file:') return;
+  fetch('../top.html?v=' + Date.now())
+    .then(res => res.ok ? res.text() : '')
+    .then(html => {
+      if (!html || !html.trim()) return;
+      var headerEl = document.getElementById('siteHeader') || document.querySelector('header');
+      if (!headerEl) return;
+      var activeCat = document.body.getAttribute('data-cat') || '';
+      if (!activeCat) {
+        var activeLink = headerEl.querySelector('a.is-active-nav');
+        if (activeLink) {
+          activeCat = activeLink.getAttribute('data-nav') || '';
+          if (!activeCat) {
+            var m = (activeLink.getAttribute('href') || '').match(/[?&]cat=([^&]+)/);
+            if (m) activeCat = m[1];
+          }
+        }
+      }
+      var tmp = document.createElement('div');
+      tmp.innerHTML = html.trim();
+      var newHeader = tmp.firstElementChild;
+      if (!newHeader) return;
+      newHeader.querySelectorAll('a[href]').forEach(function (a) {
+        var href = a.getAttribute('href') || '';
+        if (href && !/^(?:https?:|mailto:|\/|#|data:|\.\.\/)/i.test(href)) {
+          a.setAttribute('href', '../' + href);
+        }
+        if (activeCat && a.getAttribute('data-nav') === activeCat) {
+          a.classList.add('is-active-nav');
+        }
+      });
+      headerEl.outerHTML = newHeader.outerHTML;
+    })
+    .catch(() => {});
   fetch('../bottom.html?v=' + Date.now())
     .then(res => res.ok ? res.text() : '')
     .then(html => {
