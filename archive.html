@@ -623,10 +623,7 @@
       }
     };
 
-    const FALLBACK_ARTICLES = [
-      { file: 'articles/cover-20261204.html', date: '2026. 12. 04', cat: 'siseon', catName: '춘천in터뷰', title: '흙에 구름을 담는 사람 전경아', meta: '대담·글 김선순', img: 'images/cover-20261204-1.jpg', summary: '심연의 응어리 구름처럼 사라지니,', isCover: true },
-      { file: 'articles/photo-20261204.html', date: '2026. 12. 04', cat: 'moments', catName: '춘천 리와인드', title: '테스트중입니다', meta: '대담·글 이수환', img: 'images/photo-20261204-1.jpg', summary: '테스트중입니다', isCover: false }
-    ];
+    const FALLBACK_ARTICLES = [];
 
     function esc(str) {
       const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -669,7 +666,7 @@
         studio: '작업실의 불빛',
         writing: '시와 문장들'
       };
-      const rawArticles = (Array.isArray(window.CHUNCHEONIN_ARTICLES) && window.CHUNCHEONIN_ARTICLES.length > 0)
+      const rawArticles = Array.isArray(window.CHUNCHEONIN_ARTICLES)
         ? window.CHUNCHEONIN_ARTICLES
         : FALLBACK_ARTICLES;
       const articles = rawArticles.map(item => Object.assign({}, item, {

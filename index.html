@@ -1408,10 +1408,7 @@
       return `${badge}<img src="${esc(src)}" alt="${esc(item.title)}" loading="${isHero ? 'eager' : 'lazy'}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">${fallback}`;
     }
 
-    const FALLBACK_ARTICLES = [
-      { file: 'articles/cover-20261204.html', date: '2026. 12. 04', cat: 'siseon', catName: '춘천in터뷰', title: '흙에 구름을 담는 사람 전경아', meta: '대담·글 김선순', img: 'images/cover-20261204-1.jpg', summary: '심연의 응어리 구름처럼 사라지니,', isCover: true },
-      { file: 'articles/photo-20261204.html', date: '2026. 12. 04', cat: 'moments', catName: '춘천 리와인드', title: '테스트중입니다', meta: '대담·글 이수환', img: 'images/photo-20261204-1.jpg', summary: '테스트중입니다', isCover: false }
-    ];
+    const FALLBACK_ARTICLES = [];
 
     (function () {
       const CAT_NAME_MAP = {
@@ -1423,7 +1420,7 @@
         studio: '작업실의 불빛',
         writing: '시와 문장들'
       };
-      const rawList = (Array.isArray(window.CHUNCHEONIN_ARTICLES) && window.CHUNCHEONIN_ARTICLES.length > 0)
+      const rawList = Array.isArray(window.CHUNCHEONIN_ARTICLES)
         ? window.CHUNCHEONIN_ARTICLES
         : FALLBACK_ARTICLES;
       const list = rawList.map(item => Object.assign({}, item, {
@@ -1433,13 +1430,23 @@
       const heroEl = document.getElementById('heroCover');
       const feedTopEl = document.getElementById('latestFeedTop');
       const feedSubEl = document.getElementById('latestFeedSub');
-      if (!heroEl || !feedTopEl || !feedSubEl || list.length === 0) return;
+      const inviteSec = document.getElementById('inviteStripSection');
+      if (!heroEl || !feedTopEl || !feedSubEl) return;
+
+      if (list.length === 0) {
+        heroEl.style.display = 'none';
+        if (inviteSec) inviteSec.style.display = 'none';
+        feedTopEl.innerHTML = '<li style="grid-column:1/-1; padding:64px 0; text-align:center; color:#68645D; font-size:0.98rem;">새로운 기록을 준비하고 있습니다.</li>';
+        feedSubEl.style.display = 'none';
+        return;
+      }
 
       // 표지(isCover: true) 중 가장 최신 글 1편을 커버스토리로 선택
       let coverIdx = list.findIndex(item => item.isCover === true);
       if (coverIdx === -1) coverIdx = 0;
       const coverItem = list[coverIdx];
 
+      heroEl.style.display = '';
       heroEl.innerHTML = `
         <a href="${esc(resolveArticleHref(coverItem.file))}" class="hero-link">
           <div class="hero-media">
@@ -1452,7 +1459,6 @@
         </a>`;
 
       // 1-2. 초대장의 뒷면 전용 가로 띠 렌더링 (최신순 최대 12편)
-      const inviteSec = document.getElementById('inviteStripSection');
       const inviteTrack = document.getElementById('inviteStripTrack');
       const inviteItems = list.filter((item, idx) => idx !== coverIdx && item.cat === 'invitation').slice(0, 12);
 
