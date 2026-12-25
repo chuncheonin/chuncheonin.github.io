@@ -202,15 +202,15 @@
     }
     .card-link {
       display: grid;
-      grid-template-columns: 184px 1fr;
+      grid-template-columns: 186px 1fr;
       gap: 24px;
       align-items: center;
       padding: 18px 12px;
     }
     .card-thumb {
       position: relative;
-      width: 184px;
-      height: 115px;
+      width: 186px;
+      aspect-ratio: 3 / 2;
       background-color: #FFFFFF;
       overflow: hidden;
       box-shadow: 0 6px 18px rgba(27, 26, 24, 0.06);
@@ -458,14 +458,14 @@
     }
     @media (max-width: 640px) {
       .card-link {
-        grid-template-columns: 112px 1fr;
+        grid-template-columns: 114px 1fr;
         gap: 14px;
         padding: 14px 6px;
         align-items: start;
       }
       .card-thumb {
-        width: 112px;
-        height: 76px;
+        width: 114px;
+        aspect-ratio: 3 / 2;
       }
       .arc-title { font-size: 1.02rem; }
       .arc-summary { display: none; }
