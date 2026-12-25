@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>춘천IN(춘천인) — 춘천웹진</title>
+    <link>https://chuncheonin.com/</link>
+    <description>춘천의 예술과 사람, 문화와 일상을 기록하는 독립 춘천웹진 춘천IN(춘천인)</description>
+    <language>ko</language>
+    <atom:link href="https://chuncheonin.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Sat, 26 Dec 2026 07:30:00 +0900</lastBuildDate>
+  </channel>
+</rss>
