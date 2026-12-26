@@ -6,13 +6,21 @@
     <description>춘천의 예술과 사람, 문화와 일상을 기록하는 독립 춘천웹진 춘천IN(춘천인)</description>
     <language>ko</language>
     <atom:link href="https://chuncheonin.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 26 Dec 2026 16:55:35 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 20:00:28 +0900</lastBuildDate>
+    <item>
+      <title>서부시장에서 바라본 소양로 기와집골</title>
+      <link>https://chuncheonin.com/articles/photo-20261226.html</link>
+      <guid isPermaLink="true">https://chuncheonin.com/articles/photo-20261226.html</guid>
+      <category>춘천 리와인드</category>
+      <description>서부시장에서 바라본 소양로 기와집골</description>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>배추 차창호</title>
       <link>https://chuncheonin.com/articles/essay-20261226.html</link>
       <guid isPermaLink="true">https://chuncheonin.com/articles/essay-20261226.html</guid>
       <category>시와 문장들</category>
-      <description>배추 차창호</description>
+      <description>밭에 사니 어머니는 무 같고 아버지는 배추 같다</description>
       <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
