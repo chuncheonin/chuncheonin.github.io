@@ -828,6 +828,102 @@
       height: 2px;
       background-color: var(--accent);
     }
+    /* 시와 문장들 전용 문학 카드 (대표 사진 비운 시/산문: 본문 끝 사진 위 또는 한지 위 3~4줄 발췌 + 하단 페이드) */
+    .card-poem {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #EFECE4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 32px;
+    }
+    .card-poem.has-bg {
+      background-color: #161616;
+    }
+    .card-poem .poem-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.46) saturate(0.88);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-link:hover .card-poem .poem-bg-img {
+      transform: scale(1.03);
+    }
+    .card-poem .poem-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 19, 17, 0.34) 0%, rgba(20, 19, 17, 0.58) 60%, rgba(20, 19, 17, 0.86) 100%);
+      pointer-events: none;
+    }
+    .card-poem-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 92%;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .card-poem-head {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      position: relative;
+    }
+    .card-poem-head::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--accent);
+    }
+    .card-poem.has-bg .card-poem-head {
+      color: rgba(247, 245, 240, 0.86);
+    }
+    .card-poem.has-bg .card-poem-head::after {
+      background-color: rgba(247, 245, 240, 0.55);
+    }
+    .card-poem-lines {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 1.02rem;
+      line-height: 1.92;
+      color: #1B1A18;
+      white-space: pre-line;
+      max-height: 7.7em;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, #000 54%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 54%, transparent 100%);
+    }
+    .card-poem.has-bg .card-poem-lines {
+      color: #F7F5F0;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+    }
+    .card-poem-ellipsis {
+      margin-top: 4px;
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      color: rgba(27, 26, 24, 0.48);
+    }
+    .card-poem.has-bg .card-poem-ellipsis {
+      color: rgba(247, 245, 240, 0.62);
+    }
+    .article-grid-3 .card-poem { padding: 20px 22px; }
+    .article-grid-3 .card-poem-lines { font-size: 0.9rem; line-height: 1.8; max-height: 7.2em; }
     .fallback-cat {
       font-size: 0.76rem;
       font-weight: 700;
@@ -1435,6 +1531,25 @@
     function buildMediaHtml(item, isHero) {
       const src = resolveImgSrc(item.img);
       const badge = isHero ? '<span class="hero-badge">COVER STORY</span>' : '';
+
+      // '시와 문장들' 코너에서 대표 사진을 비워둔 경우: 본문 끝 사진(은은한 배경) 또는 한지 위에 시 3~4줄 + 하단 흐림 표시
+      if (!src && item.cat === 'writing') {
+        const bgSrc = resolveImgSrc(item.bgImg);
+        const poemBody = item.excerpt || item.summary || item.title || '';
+        const authorLine = item.title || item.meta || '';
+        const bgHtml = bgSrc
+          ? `<img class="poem-bg-img" src="${esc(bgSrc)}" alt="${esc(item.title)}" loading="${isHero ? 'eager' : 'lazy'}" onerror="this.remove(); var p=this.closest('.card-poem'); if(p){p.classList.remove('has-bg'); var s=p.querySelector('.poem-scrim'); if(s)s.remove();}"><div class="poem-scrim"></div>`
+          : '';
+        return `${badge}<div class="card-poem${bgSrc ? ' has-bg' : ''}">
+          ${bgHtml}
+          <div class="card-poem-inner">
+            ${authorLine ? `<div class="card-poem-head">${esc(authorLine)}</div>` : ''}
+            <p class="card-poem-lines">${esc(poemBody)}</p>
+            <span class="card-poem-ellipsis" aria-hidden="true">···</span>
+          </div>
+        </div>`;
+      }
+
       const excerptText = item.summary ? esc(item.summary) : esc(item.title || '');
       const fallback = `<div class="card-fallback" ${src ? 'style="display:none;"' : ''}>
         <p class="card-fallback-quote">${excerptText}</p>

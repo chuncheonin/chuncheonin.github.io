@@ -10,7 +10,9 @@ window.CHUNCHEONIN_ARTICLES = [
     "title": "배추 차창호",
     "meta": "대담·글 필진 최삼경",
     "img": "",
-    "summary": "",
+    "bgImg": "images/20261226_p_01.jpg",
+    "excerpt": "밭에 사니\n어머니는 무 같고\n아버지는 배추 같다\n세상이 메마르고 추워질수록\n무는 겁없이 발끝을 세우고",
+    "summary": "밭에 사니 어머니는 무 같고 아버지는 배추 같다",
     "isCover": false
   },
   {
