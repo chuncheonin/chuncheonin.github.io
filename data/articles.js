@@ -10,7 +10,13 @@ window.CHUNCHEONIN_ARTICLES = [
         "title":  "서부시장에서 바라본 소양로 기와집골",
         "meta":  "대담·글 필진 이수환",
         "img":  "images/20261226_ph_02.jpg",
-        "summary":  "",
+        "compare":  {
+            "before":  "images/20261226_ph_01.jpg",
+            "after":  "images/20261226_ph_02.jpg",
+            "beforeLabel":  "2014년 기록",
+            "afterLabel":  "2026년 현재"
+        },
+        "summary":  "2014년에서 2026년. 거리는 6차선이 되었고, 기와집골은 사진 속에만 남았다.",
         "isCover":  false
     },
     {

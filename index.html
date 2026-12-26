@@ -924,6 +924,61 @@
     }
     .article-grid-3 .card-poem { padding: 20px 22px; }
     .article-grid-3 .card-poem-lines { font-size: 0.9rem; line-height: 1.8; max-height: 7.2em; }
+    /* 춘천 리와인드 전용 50:50 과거·현재 반반 분할 카드 */
+    .card-rewind-split {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #161616;
+    }
+    .card-rewind-split .rw-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-link:hover .card-rewind-split .rw-img {
+      transform: scale(1.03);
+    }
+    .card-rewind-split .rw-before-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 50% 0 0);
+    }
+    .card-rewind-split .rw-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background-color: rgba(255, 255, 255, 0.92);
+      transform: translateX(-50%);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .card-rewind-split .rw-badge {
+      position: absolute;
+      top: 12px;
+      padding: 4px 10px;
+      background: rgba(22, 22, 22, 0.72);
+      color: #F3F0E8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(243, 240, 232, 0.24);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .card-rewind-split .rw-badge.before { left: 12px; }
+    .card-rewind-split .rw-badge.after { right: 12px; }
+    .article-grid-3 .card-rewind-split .rw-badge { top: 8px; padding: 3px 8px; font-size: 0.66rem; }
+    .article-grid-3 .card-rewind-split .rw-badge.before { left: 8px; }
+    .article-grid-3 .card-rewind-split .rw-badge.after { right: 8px; }
     .fallback-cat {
       font-size: 0.76rem;
       font-weight: 700;
@@ -1531,6 +1586,26 @@
     function buildMediaHtml(item, isHero) {
       const src = resolveImgSrc(item.img);
       const badge = isHero ? '<span class="hero-badge">COVER STORY</span>' : '';
+
+      // '춘천 리와인드' 등 비교 슬라이더 기사: 별도 합성 대표사진이 없으면 과거·현재 50:50 반반 분할 카드로 자동 표시
+      if (item.compare && item.compare.before && item.compare.after) {
+        const bSrc = resolveImgSrc(item.compare.before);
+        const aSrc = resolveImgSrc(item.compare.after);
+        const isCustomThumb = src && src !== bSrc && src !== aSrc;
+        if (!isCustomThumb) {
+          const bLbl = esc(item.compare.beforeLabel || '과거 기록');
+          const aLbl = esc(item.compare.afterLabel || '현재');
+          return `${badge}<div class="card-rewind-split">
+            <img class="rw-img" src="${esc(aSrc)}" alt="${aLbl}" loading="${isHero ? 'eager' : 'lazy'}">
+            <div class="rw-before-wrap">
+              <img class="rw-img" src="${esc(bSrc)}" alt="${bLbl}" loading="${isHero ? 'eager' : 'lazy'}">
+            </div>
+            <span class="rw-divider" aria-hidden="true"></span>
+            <span class="rw-badge before">${bLbl}</span>
+            <span class="rw-badge after">${aLbl}</span>
+          </div>`;
+        }
+      }
 
       // '시와 문장들' 코너에서 대표 사진을 비워둔 경우: 본문 끝 사진(은은한 배경) 또는 한지 위에 시 3~4줄 + 하단 흐림 표시
       if (!src && item.cat === 'writing') {

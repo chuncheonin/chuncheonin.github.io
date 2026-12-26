@@ -236,6 +236,35 @@
     .archive-card:hover .card-thumb img {
       transform: scale(1.04);
     }
+    .thumb-rewind-split {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #161616;
+    }
+    .thumb-rewind-split img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb-rewind-split .rw-before-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 50% 0 0);
+    }
+    .thumb-rewind-split .rw-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1.5px;
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateX(-50%);
+      z-index: 2;
+    }
     .card-thumb-fallback {
       width: 100%;
       height: 100%;
@@ -663,6 +692,18 @@
 
     function buildThumbHtml(item) {
       const src = resolveImgSrc(item.img);
+      if (item.compare && item.compare.before && item.compare.after) {
+        const bSrc = resolveImgSrc(item.compare.before);
+        const aSrc = resolveImgSrc(item.compare.after);
+        const isCustomThumb = src && src !== bSrc && src !== aSrc;
+        if (!isCustomThumb) {
+          return `<div class="thumb-rewind-split">
+            <img src="${esc(aSrc)}" alt="${esc(item.title)}" loading="lazy">
+            <div class="rw-before-wrap"><img src="${esc(bSrc)}" alt="${esc(item.title)}" loading="lazy"></div>
+            <span class="rw-divider" aria-hidden="true"></span>
+          </div>`;
+        }
+      }
       const fallbackHtml = `<div class="card-thumb-fallback" ${src ? 'style="display:none;"' : ''}>
         <span class="fallback-kicker">${esc(item.catName || '춘천IN')}</span>
         <span class="fallback-mark">${esc(item.title)}</span>
