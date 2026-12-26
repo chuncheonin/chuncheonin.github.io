@@ -1299,6 +1299,8 @@
 
   <div id="toast" class="toast" role="status"></div>
 
+  <!-- 통합 편집기에서 저장한 기사 목록(articles.js) 및 문화 캘린더(calendar.js) 자동 연동 -->
+  <script>document.write('<script src="data/articles.js?v=' + Date.now() + '"><\/script>');</script>
   <script>document.write('<script src="data/calendar.js?v=' + Date.now() + '"><\/script>');</script>
   <script>
     (function () {
@@ -1333,13 +1335,105 @@
         return m[1] + '-' + pad(Number(m[2])) + '-' + pad(Number(m[3]));
       }
 
+      // 초대장 기사(data/articles.js)의 행사 기간(invStart~invEnd)을 캘린더 일정과 자동 매칭
+      var CAL_STOPWORDS = {
+        '전시': 1, '공연': 1, '춘천': 1, '춘천시': 1, '기획전': 1, '특별전': 1, '특별기획전': 1,
+        '초대전': 1, '개인전': 1, '단체전': 1, '초대장': 1, '문화재단': 1, '춘천문화재단': 1,
+        '미술관': 1, '갤러리': 1, '문화예술회관': 1, '축제': 1, '안내': 1, '행사': 1, '예술': 1,
+        '작품': 1, '작가': 1, '교수': 1, '전시회': 1, '연주회': 1, '무료': 1, '관람': 1,
+        '2025': 1, '2026': 1, '2027': 1, '2028': 1
+      };
+      function extractKeywords(text) {
+        var cleaned = String(text || '').toLowerCase().replace(/[^0-9a-z가-힣]+/g, ' ').trim();
+        if (!cleaned) return [];
+        var seen = {};
+        var out = [];
+        cleaned.split(/\s+/).forEach(function (tok) {
+          var base = tok.replace(/(에서|으로|부터|까지|에게|처럼|보다|의|을|를|이|가|은|는|와|과|에|서|로)$/, '');
+          [tok, base].forEach(function (w) {
+            if (w && w.length >= 2 && !CAL_STOPWORDS[w] && !seen[w]) {
+              seen[w] = true;
+              out.push(w);
+            }
+          });
+        });
+        return out;
+      }
+
+      var invitationArts = (Array.isArray(window.CHUNCHEONIN_ARTICLES) ? window.CHUNCHEONIN_ARTICLES : [])
+        .filter(function (a) { return a && a.cat === 'invitation' && a.file && normDate(a.invStart); })
+        .map(function (a) {
+          var s = normDate(a.invStart);
+          var e = normDate(a.invEnd) || s;
+          var fullText = [a.title, a.summary, a.meta].join(' ');
+          return {
+            file: a.file,
+            start: s,
+            end: e,
+            keywords: extractKeywords(fullText),
+            haystack: fullText.toLowerCase()
+          };
+        });
+
+      function scoreInvitationMatch(inv, evHaystack, evKeywords) {
+        var score = 0;
+        for (var i = 0; i < inv.keywords.length; i++) {
+          if (evHaystack.indexOf(inv.keywords[i]) !== -1) score += 2;
+        }
+        for (var j = 0; j < evKeywords.length; j++) {
+          if (inv.haystack.indexOf(evKeywords[j]) !== -1) score += 1;
+        }
+        return score;
+      }
+
+      function findAutoInvitation(ev, startIso, endIso) {
+        if (!invitationArts.length) return null;
+        var evText = [ev.title, ev.venue].join(' ');
+        var evHaystack = evText.toLowerCase();
+        var evKeywords = extractKeywords(evText);
+
+        // 1순위: 시작일과 종료일이 정확히 일치하는 초대장 기사
+        var exact = invitationArts.filter(function (inv) {
+          return inv.start === startIso && inv.end === endIso;
+        });
+        if (exact.length === 1) return exact[0];
+        if (exact.length > 1) {
+          exact.sort(function (a, b) {
+            return scoreInvitationMatch(b, evHaystack, evKeywords) - scoreInvitationMatch(a, evHaystack, evKeywords);
+          });
+          return exact[0];
+        }
+
+        // 2순위: 기간이 겹치면서 핵심 키워드(작가명·전시명 등)가 일치하는 초대장 기사
+        var best = null;
+        var bestScore = 0;
+        invitationArts.forEach(function (inv) {
+          if (inv.start <= endIso && inv.end >= startIso) {
+            var sc = scoreInvitationMatch(inv, evHaystack, evKeywords);
+            if (sc > bestScore) {
+              bestScore = sc;
+              best = inv;
+            }
+          }
+        });
+        return bestScore >= 2 ? best : null;
+      }
+
       // 종료일(없으면 시작일)이 오늘 이상인 유효 일정만 남기고 시작일순 정렬
       var activeEvents = rawEvents.map(function (ev) {
         if (!ev || !ev.title) return null;
         var s = normDate(ev.start);
         var e = normDate(ev.end) || s;
         if (!s) return null;
-        return Object.assign({}, ev, { start: s, end: e });
+        var merged = Object.assign({}, ev, { start: s, end: e });
+        if (!String(merged.link || '').trim()) {
+          var matchedInv = findAutoInvitation(merged, s, e);
+          if (matchedInv) {
+            merged.link = matchedInv.file;
+            merged.linkLabel = merged.linkLabel || '초대장 읽기';
+          }
+        }
+        return merged;
       }).filter(function (ev) {
         return ev && ev.end >= todayIso;
       }).sort(function (a, b) {
@@ -1552,8 +1646,6 @@
     })();
   </script>
 
-  <!-- 통합 편집기에서 저장한 기사 목록(articles.js) 자동 연동 -->
-  <script>document.write('<script src="data/articles.js?v=' + Date.now() + '"><\/script>');</script>
   <script>
     function showToast(msg) {
       const el = document.getElementById('toast');
