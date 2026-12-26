@@ -3,6 +3,19 @@
  */
 window.CHUNCHEONIN_ARTICLES = [
   {
+    "file": "articles/invitation-20261226.html",
+    "date": "2026. 12. 26",
+    "cat": "invitation",
+    "catName": "초대장의 뒷면",
+    "title": "미완성의 동물원, 임근우 《ART ZOO》",
+    "meta": "대담·글 필진 이수환",
+    "img": "images/20261226_e_01.jpg",
+    "summary": "미술관에 걸린 그림은 대개 이력서 사진 같다. 가장 말끔하게 단장하고, 끝난 얼굴로 벽에 붙어 있다. 관객도 예의를 갖춰 조용히 고개만 끄덕이고 지나간다.",
+    "isCover": false,
+    "invStart": "2026-12-17",
+    "invEnd": "2027-02-02"
+  },
+  {
     "file": "articles/bangdam-20261226.html",
     "date": "2026. 12. 26",
     "cat": "bangdam",
