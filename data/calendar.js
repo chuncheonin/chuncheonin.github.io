@@ -8,8 +8,8 @@ window.CHUNCHEONIN_CALENDAR = [
     "venue": "춘천인형극장",
     "start": "2026-11-14",
     "end": "2027-01-23",
-    "link": "http://www.cocobau.com/kr/contents.do?cid=e737bec2733648b29259481cb492ed27",
-    "linkLabel": "자세히 보기"
+    "link": "",
+    "linkLabel": ""
   },
   {
     "genre": "전시",
@@ -17,8 +17,8 @@ window.CHUNCHEONIN_CALENDAR = [
     "venue": "춘천문화예술회관 전시실",
     "start": "2026-12-17",
     "end": "2027-02-02",
-    "link": "https://www.chuncheon.go.kr/happiness/festival-news/?bbsId=BBSMSTR_000000000295&nttId=465267&flag=view",
-    "linkLabel": "자세히 보기"
+    "link": "",
+    "linkLabel": ""
   },
   {
     "genre": "전시",
@@ -26,8 +26,8 @@ window.CHUNCHEONIN_CALENDAR = [
     "venue": "KT&G 상상마당 춘천",
     "start": "2026-12-17",
     "end": "2027-01-02",
-    "link": "https://archivist.kr/?d=exi&f=Gangwondo&l=dbs",
-    "linkLabel": "자세히 보기"
+    "link": "",
+    "linkLabel": ""
   },
   {
     "genre": "전시",
@@ -35,8 +35,8 @@ window.CHUNCHEONIN_CALENDAR = [
     "venue": "춘천 꿈꾸는 예술터 1층",
     "start": "2026-12-19",
     "end": "2027-01-30",
-    "link": "https://pf.kakao.com/_xgLxnzb/contents/posts/115522812",
-    "linkLabel": "자세히 보기"
+    "link": "",
+    "linkLabel": ""
   },
   {
     "genre": "공연",
@@ -44,8 +44,8 @@ window.CHUNCHEONIN_CALENDAR = [
     "venue": "춘천문화예술회관",
     "start": "2026-12-29",
     "end": "2026-12-29",
-    "link": "https://pf.kakao.com/_xgLxnzb/contents/posts/115565320",
-    "linkLabel": "자세히 보기"
+    "link": "",
+    "linkLabel": ""
   },
   {
     "genre": "공연",
@@ -53,8 +53,8 @@ window.CHUNCHEONIN_CALENDAR = [
     "venue": "춘천문화예술회관",
     "start": "2026-12-31",
     "end": "2026-12-31",
-    "link": "https://pf.kakao.com/_xgLxnzb/contents/posts/115565320",
-    "linkLabel": "자세히 보기"
+    "link": "",
+    "linkLabel": ""
   },
   {
     "genre": "공연",
@@ -62,8 +62,8 @@ window.CHUNCHEONIN_CALENDAR = [
     "venue": "춘천문화예술회관",
     "start": "2027-01-07",
     "end": "2027-01-07",
-    "link": "https://artnshop.net/community/exhibition/view.php?no=882",
-    "linkLabel": "자세히 보기"
+    "link": "",
+    "linkLabel": ""
   },
   {
     "genre": "공연",
@@ -71,8 +71,8 @@ window.CHUNCHEONIN_CALENDAR = [
     "venue": "춘천문화예술회관",
     "start": "2027-01-08",
     "end": "2027-01-08",
-    "link": "https://kopis.or.kr/mob/db/prfplcView.do?menuId=MNU_00021&mt10Id=FC000371",
-    "linkLabel": "자세히 보기"
+    "link": "",
+    "linkLabel": ""
   },
   {
     "genre": "공연",
@@ -80,7 +80,7 @@ window.CHUNCHEONIN_CALENDAR = [
     "venue": "춘천문화예술회관",
     "start": "2027-01-09",
     "end": "2027-01-09",
-    "link": "https://www.classichub.co.kr/concerts/seed-concert-PF309380",
-    "linkLabel": "자세히 보기"
+    "link": "",
+    "linkLabel": ""
   }
 ];

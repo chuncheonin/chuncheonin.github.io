@@ -1437,11 +1437,13 @@
         var e = normDate(ev.end) || s;
         if (!s) return null;
         var merged = Object.assign({}, ev, { start: s, end: e });
-        if (!String(merged.link || '').trim()) {
+        var curLink = String(merged.link || '').trim();
+        var isInternalLink = curLink && curLink.indexOf('http') !== 0;
+        if (!isInternalLink) {
           var matchedInv = findAutoInvitation(merged, s, e);
           if (matchedInv) {
             merged.link = matchedInv.file;
-            merged.linkLabel = merged.linkLabel || '초대장 읽기';
+            merged.linkLabel = '초대장 읽기';
           }
         }
         return merged;
