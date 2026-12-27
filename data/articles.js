@@ -3,6 +3,17 @@
  */
 window.CHUNCHEONIN_ARTICLES = [
     {
+        "file":  "articles/film-20261227.html",
+        "date":  "2026. 12. 27",
+        "cat":  "studio",
+        "catName":  "작업실의 불빛",
+        "title":  "흑연의 노동, 이희용",
+        "meta":  "대담·글 필진 이수환",
+        "img":  "",
+        "summary":  "종이가 빛을 삼킬 때까지 칠흑 같은 어둠을 먼저 만든다.",
+        "isCover":  false
+    },
+    {
         "file":  "articles/photo-20261226.html",
         "date":  "2026. 12. 26",
         "cat":  "moments",
@@ -11,11 +22,11 @@ window.CHUNCHEONIN_ARTICLES = [
         "meta":  "대담·글 필진 이수환",
         "img":  "images/20261226_ph_02.jpg",
         "compare":  {
-            "before":  "images/20261226_ph_01.jpg",
-            "after":  "images/20261226_ph_02.jpg",
-            "beforeLabel":  "2014년 기록",
-            "afterLabel":  "2026년 현재"
-        },
+                        "before":  "images/20261226_ph_01.jpg",
+                        "after":  "images/20261226_ph_02.jpg",
+                        "beforeLabel":  "2014년 기록",
+                        "afterLabel":  "2026년 현재"
+                    },
         "summary":  "2014년에서 2026년. 거리는 6차선이 되었고, 기와집골은 사진 속에만 남았다.",
         "isCover":  false
     },
