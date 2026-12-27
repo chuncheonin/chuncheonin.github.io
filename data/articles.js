@@ -2,80 +2,72 @@
  * 통합 편집기(chuncheonin-editor.html)의 [2. 메뉴·지난 지면 목록] 탭에서 자동 생성됩니다.
  */
 window.CHUNCHEONIN_ARTICLES = [
-    {
-        "file":  "articles/film-20261227.html",
-        "date":  "2026. 12. 27",
-        "cat":  "studio",
-        "catName":  "작업실의 불빛",
-        "title":  "흑연의 노동, 이희용",
-        "meta":  "대담·글 필진 이수환",
-        "img":  "",
-        "summary":  "종이가 빛을 삼킬 때까지 칠흑 같은 어둠을 먼저 만든다.",
-        "isCover":  false
-    },
-    {
-        "file":  "articles/photo-20261226.html",
-        "date":  "2026. 12. 26",
-        "cat":  "moments",
-        "catName":  "춘천 리와인드",
-        "title":  "서부시장에서 바라본 소양로 기와집골",
-        "meta":  "대담·글 필진 이수환",
-        "img":  "images/20261226_ph_02.jpg",
-        "compare":  {
-                        "before":  "images/20261226_ph_01.jpg",
-                        "after":  "images/20261226_ph_02.jpg",
-                        "beforeLabel":  "2014년 기록",
-                        "afterLabel":  "2026년 현재"
-                    },
-        "summary":  "2014년에서 2026년. 거리는 6차선이 되었고, 기와집골은 사진 속에만 남았다.",
-        "isCover":  false
-    },
-    {
-        "file":  "articles/essay-20261226.html",
-        "date":  "2026. 12. 26",
-        "cat":  "writing",
-        "catName":  "시와 문장들",
-        "title":  "배추 차창호",
-        "meta":  "대담·글 필진 최삼경",
-        "img":  "",
-        "bgImg":  "images/20261226_p_01.jpg",
-        "excerpt":  "밭에 사니\n어머니는 무 같고\n아버지는 배추 같다\n세상이 메마르고 추워질수록\n무는 겁없이 발끝을 세우고",
-        "summary":  "밭에 사니 어머니는 무 같고 아버지는 배추 같다",
-        "isCover":  false
-    },
-    {
-        "file":  "articles/gallery-20261226.html",
-        "date":  "2026. 12. 26",
-        "cat":  "gallery",
-        "catName":  "작품이 머무는 자리",
-        "title":  "덜어낸 뒤에 남는 청록, 서숙희",
-        "meta":  "대담·글 필진 이수환",
-        "img":  "images/20261226_g_03.jpg",
-        "summary":  "보통 그림은 더하는 일이다. 빈 화폭에 물감을 얹고, 형태를 채우고, 끝내 무언가를 완성해 벽에 건다.",
-        "isCover":  false
-    },
-    {
-        "file":  "articles/invitation-20261226.html",
-        "date":  "2026. 12. 26",
-        "cat":  "invitation",
-        "catName":  "초대장의 뒷면",
-        "title":  "미완성의 동물원, 임근우 《ART ZOO》",
-        "meta":  "대담·글 필진 이수환",
-        "img":  "images/20261226_e_01.jpg",
-        "summary":  "미술관에 걸린 그림은 대개 이력서 사진 같다. 가장 말끔하게 단장하고, 끝난 얼굴로 벽에 붙어 있다. 관객도 예의를 갖춰 조용히 고개만 끄덕이고 지나간다.",
-        "isCover":  false,
-        "invStart":  "2026-12-17",
-        "invEnd":  "2027-02-02"
-    },
-    {
-        "file":  "articles/bangdam-20261226.html",
-        "date":  "2026. 12. 26",
-        "cat":  "bangdam",
-        "catName":  "춘천 뒷담화",
-        "title":  "441억 원짜리 영수증을 뜯어봤다",
-        "meta":  "대담·글 필진 이수환",
-        "img":  "images/20261226_in_001.jpg",
-        "summary":  "2026년 춘천시 문화예술과 최종예산 441억 원, 창작으로 직접 닿는 몫은 3.93%",
-        "isCover":  true
-    }
+  {
+    "file": "articles/film-20261227.html",
+    "date": "2026. 12. 27",
+    "cat": "studio",
+    "catName": "작업실의 불빛",
+    "title": "흑연의 노동, 이희용",
+    "meta": "대담·글 필진 이수환",
+    "img": "https://img.youtube.com/vi/t9qQoTXrLvU/hqdefault.jpg",
+    "summary": "종이가 빛을 삼킬 때까지 칠흑 같은 어둠을 먼저 만든다.",
+    "isCover": false
+  },
+  {
+    "file": "articles/photo-20261226.html",
+    "date": "2026. 12. 26",
+    "cat": "moments",
+    "catName": "춘천 리와인드",
+    "title": "서부시장에서 바라본 소양로 기와집골",
+    "meta": "대담·글 필진 이수환",
+    "img": "images/20261226_ph_02.jpg",
+    "summary": "",
+    "isCover": false
+  },
+  {
+    "file": "articles/essay-20261226.html",
+    "date": "2026. 12. 26",
+    "cat": "writing",
+    "catName": "시와 문장들",
+    "title": "배추 차창호",
+    "meta": "대담·글 필진 최삼경",
+    "img": "",
+    "summary": "",
+    "isCover": false
+  },
+  {
+    "file": "articles/gallery-20261226.html",
+    "date": "2026. 12. 26",
+    "cat": "gallery",
+    "catName": "작품이 머무는 자리",
+    "title": "덜어낸 뒤에 남는 청록, 서숙희",
+    "meta": "대담·글 필진 이수환",
+    "img": "images/20261226_g_03.jpg",
+    "summary": "보통 그림은 더하는 일이다. 빈 화폭에 물감을 얹고, 형태를 채우고, 끝내 무언가를 완성해 벽에 건다.",
+    "isCover": false
+  },
+  {
+    "file": "articles/invitation-20261226.html",
+    "date": "2026. 12. 26",
+    "cat": "invitation",
+    "catName": "초대장의 뒷면",
+    "title": "미완성의 동물원, 임근우 《ART ZOO》",
+    "meta": "대담·글 필진 이수환",
+    "img": "images/20261226_e_01.jpg",
+    "summary": "미술관에 걸린 그림은 대개 이력서 사진 같다. 가장 말끔하게 단장하고, 끝난 얼굴로 벽에 붙어 있다. 관객도 예의를 갖춰 조용히 고개만 끄덕이고 지나간다.",
+    "isCover": false,
+    "invStart": "2026-12-17",
+    "invEnd": "2027-02-02"
+  },
+  {
+    "file": "articles/bangdam-20261226.html",
+    "date": "2026. 12. 26",
+    "cat": "bangdam",
+    "catName": "춘천 뒷담화",
+    "title": "441억 원짜리 영수증을 뜯어봤다",
+    "meta": "대담·글 필진 이수환",
+    "img": "images/20261226_in_001.jpg",
+    "summary": "2026년 춘천시 문화예술과 최종예산 441억 원, 창작으로 직접 닿는 몫은 3.93%",
+    "isCover": true
+  }
 ];
