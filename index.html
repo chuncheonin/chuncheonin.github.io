@@ -979,6 +979,20 @@
     .article-grid-3 .card-rewind-split .rw-badge { top: 8px; padding: 3px 8px; font-size: 0.66rem; }
     .article-grid-3 .card-rewind-split .rw-badge.before { left: 8px; }
     .article-grid-3 .card-rewind-split .rw-badge.after { right: 8px; }
+    .card-film-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      background: rgba(22, 22, 22, 0.78);
+      color: #F3F0E8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(243, 240, 232, 0.28);
+      z-index: 3;
+      pointer-events: none;
+    }
     .fallback-cat {
       font-size: 0.76rem;
       font-weight: 700;
@@ -1675,15 +1689,40 @@
       return 'images/' + v;
     }
 
+    function extractYoutubeThumbId(url) {
+      const m = String(url || '').match(/img\.youtube\.com\/vi\/([a-zA-Z0-9_-]{11})\//i);
+      return m ? m[1] : '';
+    }
+
+    function handleYoutubeThumbStep(imgEl, ytId, isFallbackCheck) {
+      if (!imgEl || !ytId) return;
+      if (isFallbackCheck && imgEl.naturalWidth > 120) return;
+      const step = Number(imgEl.getAttribute('data-yt-step') || '0');
+      if (step === 0) {
+        imgEl.setAttribute('data-yt-step', '1');
+        imgEl.src = 'https://img.youtube.com/vi/' + ytId + '/mqdefault.jpg';
+      } else if (step === 1) {
+        imgEl.setAttribute('data-yt-step', '2');
+        imgEl.src = 'https://img.youtube.com/vi/' + ytId + '/hqdefault.jpg';
+      } else {
+        imgEl.style.display = 'none';
+        if (imgEl.nextElementSibling) imgEl.nextElementSibling.style.display = 'flex';
+      }
+    }
+
     function buildMediaHtml(item, isHero) {
-      const src = resolveImgSrc(item.img);
-      const badge = isHero ? '<span class="hero-badge">COVER STORY</span>' : '';
+      const rawSrc = resolveImgSrc(item.img);
+      const ytThumbId = extractYoutubeThumbId(rawSrc);
+      const src = ytThumbId ? ('https://img.youtube.com/vi/' + ytThumbId + '/maxresdefault.jpg') : rawSrc;
+      const badge = isHero
+        ? '<span class="hero-badge">COVER STORY</span>'
+        : (ytThumbId || item.filmBadge ? `<span class="card-film-badge">▶ ${esc(item.filmBadge || 'FILM')}</span>` : '');
 
       // '춘천 리와인드' 등 비교 슬라이더 기사: 별도 합성 대표사진이 없으면 과거·현재 50:50 반반 분할 카드로 자동 표시
       if (item.compare && item.compare.before && item.compare.after) {
         const bSrc = resolveImgSrc(item.compare.before);
         const aSrc = resolveImgSrc(item.compare.after);
-        const isCustomThumb = src && src !== bSrc && src !== aSrc;
+        const isCustomThumb = rawSrc && rawSrc !== bSrc && rawSrc !== aSrc;
         if (!isCustomThumb) {
           const bLbl = esc(item.compare.beforeLabel || '과거 기록');
           const aLbl = esc(item.compare.afterLabel || '현재');
@@ -1723,6 +1762,9 @@
       </div>`;
 
       if (!src) return badge + fallback;
+      if (ytThumbId) {
+        return `${badge}<img src="${esc(src)}" alt="${esc(item.title)}" loading="${isHero ? 'eager' : 'lazy'}" data-yt-step="0" onload="handleYoutubeThumbStep(this,'${ytThumbId}',true)" onerror="handleYoutubeThumbStep(this,'${ytThumbId}',false)">${fallback}`;
+      }
       return `${badge}<img src="${esc(src)}" alt="${esc(item.title)}" loading="${isHero ? 'eager' : 'lazy'}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">${fallback}`;
     }
 
@@ -1811,10 +1853,8 @@
         }
       }
 
-      // 2. 커버스토리와 초대장을 제외한 나머지 6개 코너 최신 기사: 윗줄 2단(2편) + 아랫줄 3단(최대 9편)
-      const restItems = list.filter((item, idx) => idx !== coverIdx && item.cat !== 'invitation').slice(0, 11);
-      const topItems = restItems.slice(0, 2);
-      const subItems = restItems.slice(2, 11);
+      // 2. 커버스토리와 초대장을 제외한 나머지 6개 코너 최신 기사: 모든 줄 동일한 2단 카드 크기로 균일 정렬 (최대 12편)
+      const restItems = list.filter((item, idx) => idx !== coverIdx && item.cat !== 'invitation').slice(0, 12);
 
       const renderCard = (item) => `
           <li class="article-card scroll-reveal">
@@ -1831,17 +1871,13 @@
             </a>
           </li>`;
 
-      if (topItems.length === 0) {
+      if (restItems.length === 0) {
         feedTopEl.innerHTML = '<li style="grid-column:1/-1; padding:48px 0; text-align:center; color:#888888;">새로운 기록을 준비하고 있습니다.</li>';
         feedSubEl.style.display = 'none';
       } else {
-        feedTopEl.innerHTML = topItems.map(renderCard).join('');
-        if (subItems.length === 0) {
-          feedSubEl.style.display = 'none';
-        } else {
-          feedSubEl.style.display = '';
-          feedSubEl.innerHTML = subItems.map(renderCard).join('');
-        }
+        feedTopEl.innerHTML = restItems.map(renderCard).join('');
+        feedSubEl.innerHTML = '';
+        feedSubEl.style.display = 'none';
       }
 
       // 1초 스크롤 슬라이드 등장 효과 (PC·모바일 공통)

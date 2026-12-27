@@ -690,12 +690,35 @@
       return 'images/' + v;
     }
 
+    function extractYoutubeThumbId(url) {
+      const m = String(url || '').match(/img\.youtube\.com\/vi\/([a-zA-Z0-9_-]{11})\//i);
+      return m ? m[1] : '';
+    }
+
+    function handleArchiveYtThumb(imgEl, ytId, isLoad) {
+      if (!imgEl || !ytId) return;
+      if (isLoad && imgEl.naturalWidth > 120) return;
+      const step = Number(imgEl.getAttribute('data-yt-step') || '0');
+      if (step === 0) {
+        imgEl.setAttribute('data-yt-step', '1');
+        imgEl.src = 'https://img.youtube.com/vi/' + ytId + '/mqdefault.jpg';
+      } else if (step === 1) {
+        imgEl.setAttribute('data-yt-step', '2');
+        imgEl.src = 'https://img.youtube.com/vi/' + ytId + '/hqdefault.jpg';
+      } else {
+        imgEl.style.display = 'none';
+        if (imgEl.nextElementSibling) imgEl.nextElementSibling.style.display = 'flex';
+      }
+    }
+
     function buildThumbHtml(item) {
-      const src = resolveImgSrc(item.img);
+      const rawSrc = resolveImgSrc(item.img || (item.cat === 'writing' ? item.bgImg : ''));
+      const ytThumbId = extractYoutubeThumbId(rawSrc);
+      const src = ytThumbId ? ('https://img.youtube.com/vi/' + ytThumbId + '/maxresdefault.jpg') : rawSrc;
       if (item.compare && item.compare.before && item.compare.after) {
         const bSrc = resolveImgSrc(item.compare.before);
         const aSrc = resolveImgSrc(item.compare.after);
-        const isCustomThumb = src && src !== bSrc && src !== aSrc;
+        const isCustomThumb = rawSrc && rawSrc !== bSrc && rawSrc !== aSrc;
         if (!isCustomThumb) {
           return `<div class="thumb-rewind-split">
             <img src="${esc(aSrc)}" alt="${esc(item.title)}" loading="lazy">
@@ -711,6 +734,9 @@
       </div>`;
 
       if (!src) return fallbackHtml;
+      if (ytThumbId) {
+        return `<img src="${esc(src)}" alt="${esc(item.title)}" loading="lazy" data-yt-step="0" onload="handleArchiveYtThumb(this,'${ytThumbId}',true)" onerror="handleArchiveYtThumb(this,'${ytThumbId}',false)">${fallbackHtml}`;
+      }
       return `<img src="${esc(src)}" alt="${esc(item.title)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">${fallbackHtml}`;
     }
 
