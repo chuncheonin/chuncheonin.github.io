@@ -15,7 +15,14 @@
       <li><a href="archive.html?cat=gallery" data-nav="gallery">작품이 머무는 자리</a></li>
       <li><a href="archive.html?cat=studio" data-nav="studio">작업실의 불빛</a></li>
       <li><a href="archive.html?cat=writing" data-nav="writing">시와 문장들</a></li>
-      <li><a href="archive.html" data-nav="all">지난 지면</a></li>
+      <li class="nav-has-sub">
+        <a href="archive.html" data-nav="all">지난 지면 <span class="nav-caret" aria-hidden="true">▾</span></a>
+        <ul class="nav-submenu" aria-label="지난 지면 하위 메뉴">
+          <li><a href="archive.html" data-nav="all">전체 지면 보기</a></li>
+          <li><a href="archive.html?cat=notice" data-nav="notice">공지사항</a></li>
+          <li><a href="archive.html?cat=notice&amp;tag=launch" data-nav="launch" data-launch-link="true">창간사</a></li>
+        </ul>
+      </li>
     </ul>
   </nav>
 </header>

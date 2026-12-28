@@ -157,6 +157,7 @@
       font-weight: 500;
       flex-wrap: wrap;
       justify-content: flex-end;
+      align-items: center;
     }
     nav a {
       color: #B8B8B8;
@@ -165,6 +166,101 @@
     nav a:hover, nav a.is-cover-nav, nav a.is-active-nav {
       color: #FFFFFF;
       font-weight: 700;
+    }
+    .nav-has-sub { position: relative; }
+    .nav-caret { font-size: 0.68em; opacity: 0.72; margin-left: 2px; vertical-align: 1px; }
+    .nav-submenu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 148px;
+      padding: 10px 0 8px 0;
+      margin: 0;
+      background-color: #161616;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 2px solid var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+      list-style: none;
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      z-index: 250;
+    }
+    .nav-has-sub:hover > .nav-submenu,
+    .nav-has-sub:focus-within > .nav-submenu,
+    .nav-has-sub.is-open > .nav-submenu { display: flex; }
+    .nav-submenu li { width: 100%; }
+    .nav-submenu a {
+      display: block;
+      padding: 9px 16px;
+      font-size: 0.82rem;
+      color: #D2CEC6;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-submenu a:hover, .nav-submenu a.is-active-nav {
+      background-color: rgba(140, 59, 43, 0.28);
+      color: #FFFFFF;
+    }
+
+    /* ==================== 상단 1줄 창간사 · 공지 띠 ==================== */
+    .notice-strip {
+      display: none;
+      background-color: #EFECE4;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+    }
+    .notice-strip-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .notice-strip-main {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+    .notice-strip-badge {
+      flex-shrink: 0;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 9px;
+      line-height: 1.5;
+    }
+    .notice-strip-link {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1B1A18;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.2s ease;
+    }
+    .notice-strip-link:hover { color: var(--accent); }
+    .notice-strip-all {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #68645D;
+      border-bottom: 1px solid rgba(104, 100, 93, 0.45);
+      padding-bottom: 1px;
+      white-space: nowrap;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .notice-strip-all:hover { color: var(--accent); border-color: var(--accent); }
+    @media (max-width: 640px) {
+      .notice-strip-inner { padding: 9px 5vw; gap: 10px; }
+      .notice-strip-link { font-size: 0.85rem; }
+      .notice-strip-all { font-size: 0.74rem; }
     }
 
     /* ==================== 메인 컨테이너 (가로 1320px) ==================== */
@@ -1170,6 +1266,7 @@
       header { position: static; padding: 16px 5vw; }
       nav { width: 100%; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
       nav ul { justify-content: flex-start; gap: 8px 14px; font-size: 0.82rem; }
+      .nav-submenu { left: 0; right: auto; }
     }
     @media (max-width: 1024px) {
       .invite-card { flex: 0 0 calc((100% - 22px) / 2); }
@@ -1216,10 +1313,19 @@
         <li><a href="archive.html?cat=gallery" data-nav="gallery">작품이 머무는 자리</a></li>
         <li><a href="archive.html?cat=studio" data-nav="studio">작업실의 불빛</a></li>
         <li><a href="archive.html?cat=writing" data-nav="writing">시와 문장들</a></li>
-        <li><a href="archive.html" data-nav="all">지난 지면</a></li>
+        <li class="nav-has-sub">
+          <a href="archive.html" data-nav="all">지난 지면 <span class="nav-caret" aria-hidden="true">▾</span></a>
+          <ul class="nav-submenu" aria-label="지난 지면 하위 메뉴">
+            <li><a href="archive.html" data-nav="all">전체 지면 보기</a></li>
+            <li><a href="archive.html?cat=notice" data-nav="notice">공지사항</a></li>
+            <li><a href="archive.html?cat=notice&amp;tag=launch" data-nav="launch" data-launch-link="true">창간사</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </header>
+
+  <div id="topNoticeBar" class="notice-strip" role="region" aria-label="창간사 및 공지사항"></div>
 
   <main class="main-wrap">
     <!-- 1. 커버스토리 (가로 꽉 참 · 3:2 비율 · 하단 섹션이름+제목만) -->
@@ -1777,7 +1883,8 @@
         invitation: '초대장의 뒷면',
         gallery: '작품이 머무는 자리',
         studio: '작업실의 불빛',
-        writing: '시와 문장들'
+        writing: '시와 문장들',
+        notice: '공지사항'
       };
       const rawList = Array.isArray(window.CHUNCHEONIN_ARTICLES)
         ? window.CHUNCHEONIN_ARTICLES
@@ -1786,13 +1893,39 @@
         catName: CAT_NAME_MAP[item.cat] || item.catName
       }));
 
+      // 0. 창간사 · 공지사항 1줄 알림 띠 자동 연동 (공지가 없으면 깔끔히 숨김)
+      const noticeItems = list.filter(item => item.cat === 'notice');
+      const noticeBarEl = document.getElementById('topNoticeBar');
+      const launchNotice = noticeItems.find(item => item.noticeTag === '창간사' || String(item.title || '').includes('창간사'));
+      window.__LAUNCH_URL = launchNotice ? resolveArticleHref(launchNotice.file) : '';
+      window.__syncLaunchLinks = function () {
+        if (!window.__LAUNCH_URL) return;
+        document.querySelectorAll('a[data-launch-link="true"]').forEach(a => {
+          a.setAttribute('href', window.__LAUNCH_URL);
+        });
+      };
+      if (noticeBarEl && noticeItems.length > 0) {
+        const featuredNotice = noticeItems.find(item => item.noticePin === true) || noticeItems[0];
+        const badgeTxt = featuredNotice.noticeTag || (String(featuredNotice.title || '').includes('창간사') ? '창간사' : '공지');
+        noticeBarEl.innerHTML = `<div class="notice-strip-inner">
+          <div class="notice-strip-main">
+            <span class="notice-strip-badge">${esc(badgeTxt)}</span>
+            <a href="${esc(resolveArticleHref(featuredNotice.file))}" class="notice-strip-link">${esc(featuredNotice.title)}</a>
+          </div>
+          <a href="archive.html?cat=notice" class="notice-strip-all">공지 전체 →</a>
+        </div>`;
+        noticeBarEl.style.display = 'block';
+      }
+      window.__syncLaunchLinks();
+
+      const editorialList = list.filter(item => item.cat !== 'notice' || item.isCover === true);
       const heroEl = document.getElementById('heroCover');
       const feedTopEl = document.getElementById('latestFeedTop');
       const feedSubEl = document.getElementById('latestFeedSub');
       const inviteSec = document.getElementById('inviteStripSection');
       if (!heroEl || !feedTopEl || !feedSubEl) return;
 
-      if (list.length === 0) {
+      if (editorialList.length === 0) {
         heroEl.style.display = 'none';
         if (inviteSec) inviteSec.style.display = 'none';
         feedTopEl.innerHTML = '<li style="grid-column:1/-1; padding:64px 0; text-align:center; color:#68645D; font-size:0.98rem;">새로운 기록을 준비하고 있습니다.</li>';
@@ -1801,9 +1934,9 @@
       }
 
       // 표지(isCover: true) 중 가장 최신 글 1편을 커버스토리로 선택
-      let coverIdx = list.findIndex(item => item.isCover === true);
+      let coverIdx = editorialList.findIndex(item => item.isCover === true);
       if (coverIdx === -1) coverIdx = 0;
-      const coverItem = list[coverIdx];
+      const coverItem = editorialList[coverIdx];
 
       heroEl.style.display = '';
       heroEl.innerHTML = `
@@ -1819,7 +1952,7 @@
 
       // 1-2. 초대장의 뒷면 전용 가로 띠 렌더링 (최신순 최대 12편)
       const inviteTrack = document.getElementById('inviteStripTrack');
-      const inviteItems = list.filter((item, idx) => idx !== coverIdx && item.cat === 'invitation').slice(0, 12);
+      const inviteItems = editorialList.filter((item, idx) => idx !== coverIdx && item.cat === 'invitation').slice(0, 12);
 
       if (inviteSec && inviteTrack) {
         if (inviteItems.length === 0) {
@@ -1852,8 +1985,8 @@
         }
       }
 
-      // 2. 커버스토리와 초대장을 제외한 나머지 6개 코너 최신 기사: 모든 줄 동일한 2단 카드 크기로 균일 정렬 (최대 12편)
-      const restItems = list.filter((item, idx) => idx !== coverIdx && item.cat !== 'invitation').slice(0, 12);
+      // 2. 커버스토리·초대장·공지를 제외한 나머지 6개 코너 최신 기사: 모든 줄 동일한 2단 카드 크기로 균일 정렬 (최대 12편)
+      const restItems = editorialList.filter((item, idx) => idx !== coverIdx && item.cat !== 'invitation' && item.cat !== 'notice').slice(0, 12);
 
       const renderCard = (item) => `
           <li class="article-card scroll-reveal">
@@ -1908,6 +2041,7 @@
               headerEl.outerHTML = html;
               var coverLink = document.querySelector('#topNav a[data-nav="cover"]');
               if (coverLink) coverLink.classList.add('is-cover-nav');
+              if (typeof window.__syncLaunchLinks === 'function') window.__syncLaunchLinks();
             }
           }
         })
@@ -1917,10 +2051,34 @@
         .then(function (html) {
           if (html && html.trim()) {
             var footerEl = document.getElementById('footer');
-            if (footerEl) footerEl.outerHTML = html;
+            if (footerEl) {
+              footerEl.outerHTML = html;
+              if (typeof window.__syncLaunchLinks === 'function') window.__syncLaunchLinks();
+            }
           }
         })
         .catch(function () {});
+    })();
+    (function () {
+      document.addEventListener('click', function (e) {
+        var trigger = e.target.closest('.nav-has-sub > a');
+        if (trigger && window.matchMedia('(hover: none), (max-width: 1180px)').matches) {
+          var li = trigger.parentElement;
+          if (!li.classList.contains('is-open')) {
+            e.preventDefault();
+            document.querySelectorAll('.nav-has-sub.is-open').forEach(function (el) {
+              if (el !== li) el.classList.remove('is-open');
+            });
+            li.classList.add('is-open');
+          }
+          return;
+        }
+        if (!e.target.closest('.nav-has-sub')) {
+          document.querySelectorAll('.nav-has-sub.is-open').forEach(function (el) {
+            el.classList.remove('is-open');
+          });
+        }
+      });
     })();
 
     /* 사진 위에서만 우클릭·드래그 방지 */

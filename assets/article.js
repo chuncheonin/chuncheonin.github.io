@@ -189,6 +189,11 @@ document.addEventListener('keydown', e => {
         }
         if (activeCat && a.getAttribute('data-nav') === activeCat) {
           a.classList.add('is-active-nav');
+          var subWrap = a.closest('.nav-has-sub');
+          if (subWrap) {
+            var parentTrigger = subWrap.querySelector(':scope > a');
+            if (parentTrigger) parentTrigger.classList.add('is-active-nav');
+          }
         }
       });
       headerEl.outerHTML = newHeader.outerHTML;
@@ -199,10 +204,44 @@ document.addEventListener('keydown', e => {
     .then(html => {
       if (html && html.trim()) {
         var footerEl = document.getElementById('footer');
-        if (footerEl) footerEl.outerHTML = html;
+        if (footerEl) {
+          var fTmp = document.createElement('div');
+          fTmp.innerHTML = html.trim();
+          var newFooter = fTmp.firstElementChild;
+          if (newFooter) {
+            newFooter.querySelectorAll('a[href]').forEach(function (a) {
+              var href = a.getAttribute('href') || '';
+              if (href && !/^(?:https?:|mailto:|\/|#|data:|\.\.\/)/i.test(href)) {
+                a.setAttribute('href', '../' + href);
+              }
+            });
+            footerEl.outerHTML = newFooter.outerHTML;
+          }
+        }
       }
     })
     .catch(() => {});
+})();
+(function () {
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest('.nav-has-sub > a');
+    if (trigger && window.matchMedia('(hover: none), (max-width: 1180px)').matches) {
+      var li = trigger.parentElement;
+      if (!li.classList.contains('is-open')) {
+        e.preventDefault();
+        document.querySelectorAll('.nav-has-sub.is-open').forEach(function (el) {
+          if (el !== li) el.classList.remove('is-open');
+        });
+        li.classList.add('is-open');
+      }
+      return;
+    }
+    if (!e.target.closest('.nav-has-sub')) {
+      document.querySelectorAll('.nav-has-sub.is-open').forEach(function (el) {
+        el.classList.remove('is-open');
+      });
+    }
+  });
 })();
 document.addEventListener('contextmenu', function (e) {
   if (e.target && e.target.tagName === 'IMG') {

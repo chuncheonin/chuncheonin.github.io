@@ -127,9 +127,45 @@
       font-weight: 500;
       flex-wrap: wrap;
       justify-content: flex-end;
+      align-items: center;
     }
     nav a { color: #B8B8B8; transition: color 0.2s ease; }
     nav a:hover, nav a.is-active-nav { color: #FFFFFF; font-weight: 700; }
+    .nav-has-sub { position: relative; }
+    .nav-caret { font-size: 0.68em; opacity: 0.72; margin-left: 2px; vertical-align: 1px; }
+    .nav-submenu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 148px;
+      padding: 10px 0 8px 0;
+      margin: 0;
+      background-color: #161616;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 2px solid var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+      list-style: none;
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      z-index: 250;
+    }
+    .nav-has-sub:hover > .nav-submenu,
+    .nav-has-sub:focus-within > .nav-submenu,
+    .nav-has-sub.is-open > .nav-submenu { display: flex; }
+    .nav-submenu li { width: 100%; }
+    .nav-submenu a {
+      display: block;
+      padding: 9px 16px;
+      font-size: 0.82rem;
+      color: #D2CEC6;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-submenu a:hover, .nav-submenu a.is-active-nav {
+      background-color: rgba(140, 59, 43, 0.28);
+      color: #FFFFFF;
+    }
 
     .archive-wrap {
       max-width: 1160px;
@@ -487,6 +523,7 @@
       header { position: static; padding: 16px 5vw; }
       nav { width: 100%; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
       nav ul { justify-content: flex-start; gap: 8px 14px; font-size: 0.82rem; }
+      .nav-submenu { left: 0; right: auto; }
     }
     @media (max-width: 960px) {
       .footer-info { text-align: left; }
@@ -530,7 +567,14 @@
         <li><a href="archive.html?cat=gallery" data-nav="gallery">작품이 머무는 자리</a></li>
         <li><a href="archive.html?cat=studio" data-nav="studio">작업실의 불빛</a></li>
         <li><a href="archive.html?cat=writing" data-nav="writing">시와 문장들</a></li>
-        <li><a href="archive.html" data-nav="all">지난 지면</a></li>
+        <li class="nav-has-sub">
+          <a href="archive.html" data-nav="all">지난 지면 <span class="nav-caret" aria-hidden="true">▾</span></a>
+          <ul class="nav-submenu" aria-label="지난 지면 하위 메뉴">
+            <li><a href="archive.html" data-nav="all">전체 지면 보기</a></li>
+            <li><a href="archive.html?cat=notice" data-nav="notice">공지사항</a></li>
+            <li><a href="archive.html?cat=notice&amp;tag=launch" data-nav="launch" data-launch-link="true">창간사</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </header>
@@ -554,6 +598,7 @@
       <button type="button" class="filter-btn" data-filter="gallery">작품이 머무는 자리</button>
       <button type="button" class="filter-btn" data-filter="studio">작업실의 불빛</button>
       <button type="button" class="filter-btn" data-filter="writing">시와 문장들</button>
+      <button type="button" class="filter-btn" data-filter="notice">공지사항</button>
     </div>
 
     <ul class="archive-grid" id="archiveList"></ul>
@@ -663,6 +708,12 @@
         kicker: '07 · POETRY & ESSAY',
         title: '시와 문장들',
         desc: '춘천의 시인과 필진이 건네는 한 편의 문학'
+      },
+      notice: {
+        vol: 'NOTICE · 공지사항',
+        kicker: 'CHUNCHEONIN NOTICE',
+        title: '공지사항 · 창간사',
+        desc: '《춘천IN》 편집실의 창간사와 주요 안내 소식을 전합니다'
       }
     };
 
@@ -745,7 +796,8 @@
         invitation: '초대장의 뒷면',
         gallery: '작품이 머무는 자리',
         studio: '작업실의 불빛',
-        writing: '시와 문장들'
+        writing: '시와 문장들',
+        notice: '공지사항'
       };
       const rawArticles = Array.isArray(window.CHUNCHEONIN_ARTICLES)
         ? window.CHUNCHEONIN_ARTICLES
@@ -765,8 +817,13 @@
 
       function syncActiveNav(catKey) {
         document.querySelectorAll('#topNav a[data-nav]').forEach(a => {
-          a.classList.toggle('is-active-nav', a.getAttribute('data-nav') === catKey);
+          const isMatch = a.getAttribute('data-nav') === catKey;
+          a.classList.toggle('is-active-nav', isMatch);
         });
+        if (catKey === 'notice') {
+          const parentAll = document.querySelector('#topNav .nav-has-sub > a');
+          if (parentAll) parentAll.classList.add('is-active-nav');
+        }
       }
       window.__syncArchiveNav = () => syncActiveNav(currentCat);
 
@@ -811,7 +868,22 @@
         buttons.forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === key));
         syncActiveNav(key);
 
-        const filtered = (key === 'all') ? articles : (key === 'cover' ? articles.filter(item => item.isCover === true) : articles.filter(item => item.cat === key));
+        let filtered;
+        if (key === 'all') {
+          filtered = articles.filter(item => item.cat !== 'notice');
+        } else if (key === 'cover') {
+          filtered = articles.filter(item => item.isCover === true);
+        } else if (key === 'notice') {
+          filtered = articles
+            .filter(item => item.cat === 'notice')
+            .sort((a, b) => {
+              const ap = (a.noticePin === true || a.noticeTag === '창간사') ? 1 : 0;
+              const bp = (b.noticePin === true || b.noticeTag === '창간사') ? 1 : 0;
+              return bp - ap;
+            });
+        } else {
+          filtered = articles.filter(item => item.cat === key);
+        }
         const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
         currentPage = Math.min(Math.max(1, Number(page) || 1), totalPages);
 
@@ -826,7 +898,7 @@
                 <div class="card-thumb">${buildThumbHtml(item)}</div>
                 <div class="card-body">
                   <div class="card-top-meta">
-                    <span class="arc-cat">${esc(item.catName)}</span>
+                    <span class="arc-cat">${esc(item.cat === 'notice' && item.noticeTag ? item.noticeTag : item.catName)}</span>
                     <span class="arc-date">${esc(item.date)}</span>
                   </div>
                   <h2 class="arc-title">${esc(item.title)}</h2>
@@ -880,7 +952,18 @@
 
       const params = new URLSearchParams(window.location.search);
       const initialCat = params.get('cat') || 'all';
+      const initialTag = params.get('tag') || '';
       const initialPage = parseInt(params.get('page') || '1', 10);
+
+      // 창간사 바로가기(?cat=notice&tag=launch): 창간사가 발행되어 있으면 해당 글로 즉시 이동
+      if (initialCat === 'notice' && initialTag === 'launch') {
+        const launchItem = articles.find(item => item.cat === 'notice' && (item.noticeTag === '창간사' || String(item.title || '').includes('창간사')));
+        if (launchItem && launchItem.file) {
+          window.location.replace(resolveArticleHref(launchItem.file));
+          return;
+        }
+      }
+
       applyCategory(initialCat, initialPage, false);
     })();
 
@@ -908,6 +991,27 @@
           }
         })
         .catch(function () {});
+    })();
+    (function () {
+      document.addEventListener('click', function (e) {
+        var trigger = e.target.closest('.nav-has-sub > a');
+        if (trigger && window.matchMedia('(hover: none), (max-width: 1180px)').matches) {
+          var li = trigger.parentElement;
+          if (!li.classList.contains('is-open')) {
+            e.preventDefault();
+            document.querySelectorAll('.nav-has-sub.is-open').forEach(function (el) {
+              if (el !== li) el.classList.remove('is-open');
+            });
+            li.classList.add('is-open');
+          }
+          return;
+        }
+        if (!e.target.closest('.nav-has-sub')) {
+          document.querySelectorAll('.nav-has-sub.is-open').forEach(function (el) {
+            el.classList.remove('is-open');
+          });
+        }
+      });
     })();
 
     document.addEventListener('contextmenu', function (e) {
