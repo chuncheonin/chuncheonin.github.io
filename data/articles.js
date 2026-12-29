@@ -3,6 +3,19 @@
  */
 window.CHUNCHEONIN_ARTICLES = [
   {
+    "file": "articles/notice-20261229.html",
+    "date": "2026. 12. 29",
+    "cat": "notice",
+    "catName": "공지사항",
+    "title": "춘천의 고유하고도 다채로운 문화·예술을 허하라!",
+    "meta": "대담·글 필진 최삼경",
+    "img": "",
+    "summary": "“예술가는 고립되고,   시민은 곁의 예술을 모른 채 지쳐갑니다.”",
+    "isCover": false,
+    "noticeTag": "공지",
+    "noticePin": true
+  },
+  {
     "file": "articles/cover-20261227.html",
     "date": "2026. 12. 27",
     "cat": "siseon",
