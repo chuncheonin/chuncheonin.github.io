@@ -168,6 +168,9 @@ document.addEventListener('keydown', e => {
       var headerEl = document.getElementById('siteHeader') || document.querySelector('header');
       if (!headerEl) return;
       var activeCat = document.body.getAttribute('data-cat') || '';
+      if (activeCat === 'notice' && document.body.getAttribute('data-notice-tag') === '창간사') {
+        activeCat = 'launch';
+      }
       if (!activeCat) {
         var activeLink = headerEl.querySelector('a.is-active-nav');
         if (activeLink) {

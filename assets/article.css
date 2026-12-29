@@ -200,6 +200,56 @@ footer { background-color: var(--band-dark); color: var(--text-light-muted); pad
   .brand-sub { font-size: 0.72rem; padding-left: 10px; letter-spacing: 0.02em; }
 }
 
+/* 본문 우측 정렬 (시인 이름 · 창간사 서명 등) */
+.article-body p.align-right {
+  text-align: right;
+  margin-top: 36px;
+}
+
+/* 창간사 전용 품격 레이아웃 (명조체 · 선언문 칼럼 폭 · 우측 서명 구분선) */
+body[data-notice-tag="창간사"] .article-head,
+body[data-notice-tag="창간사"] .article-body,
+body[data-notice-tag="창간사"] .info-box,
+body[data-notice-tag="창간사"] .article-comments-slot,
+body[data-notice-tag="창간사"] .article-footer-nav {
+  max-width: 780px;
+}
+body[data-notice-tag="창간사"] .article-body {
+  font-family: var(--font-serif);
+  font-size: 1.13rem;
+  line-height: 2.08;
+  letter-spacing: -0.005em;
+}
+body[data-notice-tag="창간사"] .article-body h2.sub-accent {
+  margin: 44px 0 38px 0;
+  padding: 26px 28px;
+  background-color: var(--bg-paper);
+  border-left: 3px solid var(--accent);
+  font-size: clamp(1.24rem, 2.4vw, 1.48rem);
+  line-height: 1.62;
+}
+body[data-notice-tag="창간사"] .article-body h2.sub-accent::before {
+  display: none;
+}
+body[data-notice-tag="창간사"] .article-body p.align-right {
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 768px) {
+  body[data-notice-tag="창간사"] .article-body {
+    font-size: 1.04rem;
+    line-height: 1.98;
+  }
+  body[data-notice-tag="창간사"] .article-body h2.sub-accent {
+    padding: 20px 18px;
+  }
+}
+
 /* 향후 소통형(댓글·방명록) 확장용 슬롯 — 비어 있을 때는 자동 숨김 */
 .article-comments-slot { max-width: 1040px; margin: 48px auto 0 auto; }
 .article-comments-slot:empty { display: none; margin: 0; }

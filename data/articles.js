@@ -4,15 +4,15 @@
 window.CHUNCHEONIN_ARTICLES = [
   {
     "file": "articles/notice-20261229.html",
-    "date": "2026. 12. 29",
+    "date": "2026. 12. 31",
     "cat": "notice",
     "catName": "공지사항",
     "title": "춘천의 고유하고도 다채로운 문화·예술을 허하라!",
-    "meta": "대담·글 필진 최삼경",
+    "meta": "글 편집인 최삼경",
     "img": "",
-    "summary": "“예술가는 고립되고,   시민은 곁의 예술을 모른 채 지쳐갑니다.”",
+    "summary": "2026년 12월 31일, 춘천의 예술과 사람을 기록하는 독립 웹진 《춘천IN》을 창간하며",
     "isCover": false,
-    "noticeTag": "공지",
+    "noticeTag": "창간사",
     "noticePin": true
   },
   {
