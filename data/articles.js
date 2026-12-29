@@ -20,7 +20,7 @@ window.CHUNCHEONIN_ARTICLES = [
     "catName": "작업실의 불빛",
     "title": "흑연의 노동, 이희용",
     "meta": "대담·글 필진 이수환",
-    "img": "https://img.youtube.com/vi/t9qQoTXrLvU/hqdefault.jpg",
+    "img": "https://img.youtube.com/vi/t9qQoTXrLvU/maxresdefault.jpg",
     "summary": "종이가 빛을 삼킬 때까지 칠흑 같은 어둠을 먼저 만든다.",
     "isCover": false
   },
@@ -46,12 +46,12 @@ window.CHUNCHEONIN_ARTICLES = [
     "date": "2026. 12. 26",
     "cat": "writing",
     "catName": "시와 문장들",
-    "title": "배추 차창호",
+    "title": "배추2",
     "meta": "대담·글 필진 최삼경",
     "img": "",
-    "summary": "밭에 사니 어머니는 무 같고",
+    "summary": "배추 2 차창호",
     "isCover": false,
-    "excerpt": "밭에 사니\n어머니는 무 같고\n아버지는 배추 같다\n세상이 메마르고 추워질수록\n무는 겁없이 발끝을 세우고",
+    "excerpt": "배추 2\n차창호\n밭에 사니\n어머니는 무 같고\n아버지는 배추 같다",
     "bgImg": "images/20261226_p_01.jpg"
   },
   {
