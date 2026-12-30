@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- LAUNCH_CURTAIN_HEAD_START -->
+  <script>
+    (function () {
+      var launchMs = new Date('2026-12-31T00:00:00+09:00').getTime();
+      var isPreview = /[?&]preview=1(?:&|$)/.test(window.location.search);
+      if (!isPreview && Date.now() < launchMs) {
+        document.documentElement.classList.add('pre-launch');
+      }
+    })();
+  </script>
+  <!-- LAUNCH_CURTAIN_HEAD_END -->
   <title>춘천IN(춘천인) | 춘천의 예술과 사람을 기록하는 춘천웹진</title>
   <meta name="naver-site-verification" content="9b70cf706e26ec396f81eb8d27f8975173a0b428" />
   <meta name="description" content="춘천의 예술과 사람, 문화와 일상을 기록하는 독립 춘천웹진 춘천IN(춘천인). 지역 예술가의 작업실, 전시·공연, 문학과 풍경을 사진과 글로 담습니다.">
@@ -13,15 +24,16 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="춘천IN(춘천인)">
   <meta property="og:title" content="춘천IN(춘천인) | 춘천의 예술과 사람을 기록하는 춘천웹진">
-  <meta property="og:description" content="춘천의 예술과 사람, 문화와 일상을 기록하는 독립 춘천웹진 춘천IN(춘천인). 2026년 12월 31일 창간합니다.">
+  <meta property="og:description" content="춘천의 예술과 사람, 문화와 일상을 기록하는 독립 춘천웹진 춘천IN(춘천인). 지역 예술가의 작업실, 전시·공연, 문학과 풍경을 사진과 글로 담습니다.">
   <meta property="og:url" content="https://chuncheonin.com/">
   <meta property="og:image" content="https://chuncheonin.com/images/20261226_in_001.jpg?v=20261230">
   <meta property="og:image:width" content="1500">
   <meta property="og:image:height" content="1000">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="춘천IN(춘천인) | 춘천의 예술과 사람을 기록하는 춘천웹진">
-  <meta name="twitter:description" content="춘천의 예술과 사람, 문화와 일상을 기록하는 독립 춘천웹진 춘천IN(춘천인). 2026년 12월 31일 창간합니다.">
+  <meta name="twitter:description" content="춘천의 예술과 사람, 문화와 일상을 기록하는 독립 춘천웹진 춘천IN(춘천인).">
   <meta name="twitter:image" content="https://chuncheonin.com/images/20261226_in_001.jpg?v=20261230">
+  <link rel="preload" as="image" id="coverPreload" href="images/20261226_in_001.jpg" fetchpriority="high">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Cpolygon points='17,12 22,17 17,22 12,17' fill='%23FFFFFF'/%3E%3Cpolygon points='13,27 21,24 21,52 13,52' fill='%238C3B2B'/%3E%3Cpath d='M28 52V20h7l12 20V20h7v32h-7L35 32v20h-7z' fill='%23FFFFFF'/%3E%3C/svg%3E">
   <!-- Google tag (gtag.js) -->
@@ -60,255 +72,2156 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg: #F7F5F0;
-      --surface: #EFECE4;
-      --ink: #1B1A18;
-      --muted: #5C5851;
+      --white: #FFFFFF;
+      --dark: #111111;
+      --ink: #111111;
+      --muted: #666666;
       --accent: #8C3B2B;
-      --line: rgba(27, 26, 24, 0.14);
+      --line: rgba(17, 17, 17, 0.12);
+      --line-strong: #111111;
       --font-sans: 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif;
-      --font-serif: 'Noto Serif KR', Georgia, serif;
     }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html, body {
-      min-height: 100%;
+    html { scroll-behavior: smooth; }
+    body {
       background-color: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
+      line-height: 1.65;
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+    a { color: inherit; text-decoration: none; }
+    img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 
-    body {
+    /* ==================== 상단 헤더 ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--dark);
+      color: #FFFFFF;
+      padding: 16px 5vw;
       display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      border-top: 4px solid var(--accent);
-    }
-
-    main {
-      flex: 1;
-      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      padding: 56px 24px;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      border-bottom: 3px solid var(--accent);
     }
-
-    .card {
-      width: 100%;
-      max-width: 660px;
-      background: rgba(255, 255, 255, 0.56);
-      border: 1px solid var(--line);
-      padding: 56px 48px 48px;
-      text-align: center;
-      position: relative;
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-shrink: 0;
     }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border: 1px solid rgba(140, 59, 43, 0.22);
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      font-size: 0.84rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
     .logo-lockup {
       display: inline-flex;
       align-items: baseline;
       font-weight: 900;
-      font-size: 2.8rem;
+      font-size: 1.9rem;
       line-height: 1;
       letter-spacing: -0.04em;
-      color: var(--ink);
+      color: #FFFFFF;
       user-select: none;
-      margin-bottom: 14px;
+    }
+    .logo-i-wrap {
+      position: relative;
+      display: inline-block;
+      width: 0.34em;
+      height: 0.76em;
+      margin: 0 0.055em;
+    }
+    .logo-diamond {
+      position: absolute;
+      top: -0.27em;
+      left: 50%;
+      width: 0.23em;
+      height: 0.23em;
+      background-color: #FFFFFF;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .logo-stem {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-color: var(--accent);
+      clip-path: polygon(0 14%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    .brand-sub {
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: #9A9A9A;
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      padding-left: 14px;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 8px 18px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    nav a {
+      color: #B8B8B8;
+      transition: color 0.2s ease;
+    }
+    nav a:hover, nav a.is-cover-nav, nav a.is-active-nav {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .nav-has-sub { position: relative; }
+    .nav-caret { font-size: 0.68em; opacity: 0.72; margin-left: 2px; vertical-align: 1px; }
+    .nav-submenu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 148px;
+      padding: 10px 0 8px 0;
+      margin: 0;
+      background-color: #161616;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 2px solid var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+      list-style: none;
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      z-index: 250;
+    }
+    .nav-has-sub:hover > .nav-submenu,
+    .nav-has-sub:focus-within > .nav-submenu,
+    .nav-has-sub.is-open > .nav-submenu { display: flex; }
+    .nav-submenu li { width: 100%; }
+    .nav-submenu a {
+      display: block;
+      padding: 9px 16px;
+      font-size: 0.82rem;
+      color: #D2CEC6;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-submenu a:hover, .nav-submenu a.is-active-nav {
+      background-color: rgba(140, 59, 43, 0.28);
+      color: #FFFFFF;
     }
 
-    .logo-i-wrap {
+    /* ==================== 상단 1줄 창간사 · 공지 띠 ==================== */
+    .notice-strip {
+      display: none;
+      background-color: #EFECE4;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+    }
+    .notice-strip-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .notice-strip-main {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+    .notice-strip-badge {
+      flex-shrink: 0;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 9px;
+      line-height: 1.5;
+    }
+    .notice-strip-link {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1B1A18;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.2s ease;
+    }
+    .notice-strip-link:hover { color: var(--accent); }
+    .notice-strip-all {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #68645D;
+      border-bottom: 1px solid rgba(104, 100, 93, 0.45);
+      padding-bottom: 1px;
+      white-space: nowrap;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .notice-strip-all:hover { color: var(--accent); border-color: var(--accent); }
+    @media (max-width: 640px) {
+      .notice-strip-inner { padding: 9px 5vw; gap: 10px; }
+      .notice-strip-link { font-size: 0.85rem; }
+      .notice-strip-all { font-size: 0.74rem; }
+    }
+
+    /* ==================== 메인 컨테이너 (가로 1320px) ==================== */
+    .main-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 5vw 96px 5vw;
+    }
+
+    /* ==================== 1. 커버스토리 (가로 꽉 참 · 3:2 비율 · 하단 섹션명+제목만) ==================== */
+    .hero-cover {
+      margin-bottom: 56px;
+      background-color: var(--white);
+      box-shadow: 0 10px 28px rgba(17, 17, 17, 0.06);
+    }
+    .hero-link {
+      display: block;
+    }
+    .hero-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background-color: var(--dark);
+      overflow: hidden;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-link:hover .hero-media img {
+      transform: scale(1.02);
+    }
+    .hero-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 6px 12px;
+    }
+    .hero-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 60px 36px 32px 36px;
+      text-align: center;
+      background: linear-gradient(to top, rgba(17, 17, 17, 0.82) 0%, rgba(17, 17, 17, 0.35) 60%, rgba(17, 17, 17, 0) 100%);
+      z-index: 2;
+    }
+    .hero-cat {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background-color: var(--accent);
+      padding: 3px 10px;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: clamp(1.15rem, 1.8vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1.36;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      transition: opacity 0.2s ease;
+    }
+    .hero-link:hover .hero-title {
+      opacity: 0.88;
+    }
+
+    /* ==================== 1-1. 이번 주 춘천 문화 캘린더 ==================== */
+    .cal-strip-section {
+      margin-bottom: 52px;
+      background-color: #EFECE4;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      padding: 24px 28px;
+    }
+    .cal-mobile-bar {
+      display: none;
+    }
+    .cal-strip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 16px;
+    }
+    .cal-head-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cal-strip-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .cal-all-toggle {
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .cal-all-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .cal-all-toggle.active {
+      background-color: var(--dark);
+      border-color: var(--dark);
+      color: #FFFFFF;
+    }
+    .cal-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .cal-pills::-webkit-scrollbar { display: none; }
+    .cal-pill {
+      flex: 0 0 auto;
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      margin: 0 3px 0 5px;
-      transform: translateY(-2px);
+      gap: 3px;
+      min-width: 72px;
+      transition: all 0.18s ease;
     }
-
-    .logo-diamond {
-      width: 8px;
-      height: 8px;
-      background-color: var(--ink);
-      transform: rotate(45deg);
-      margin-bottom: 5px;
+    .cal-pill:hover {
+      border-color: var(--accent);
     }
-
-    .logo-stem {
-      width: 12px;
-      height: 29px;
-      background-color: var(--accent);
-      clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%);
-    }
-
-    .date-badge {
-      display: inline-block;
-      margin-top: 6px;
-      margin-bottom: 28px;
-      padding: 6px 16px;
-      background-color: var(--accent);
-      color: #F7F5F0;
-      font-size: 0.88rem;
+    .cal-pill.is-today {
+      border-color: var(--accent);
+      color: var(--accent);
       font-weight: 700;
-      letter-spacing: 0.08em;
     }
-
-    h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.65rem, 4.2vw, 2.25rem);
-      font-weight: 600;
-      line-height: 1.45;
-      color: var(--ink);
-      margin-bottom: 22px;
-    }
-
-    .divider {
-      width: 44px;
-      height: 2px;
+    .cal-pill.active {
       background-color: var(--accent);
-      margin: 0 auto 24px;
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
     }
-
-    .desc {
-      font-size: 1.02rem;
-      line-height: 1.85;
-      color: #3A3733;
-      margin-bottom: 32px;
+    .cal-pill-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      opacity: 0;
     }
-
-    .countdown-box {
-      background-color: var(--surface);
-      border: 1px solid var(--line);
-      padding: 18px 20px;
-      margin-bottom: 28px;
+    .cal-pill.has-event .cal-pill-dot { opacity: 1; }
+    .cal-pill.active .cal-pill-dot { background-color: #FFFFFF; }
+    .cal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
     }
-
-    .countdown-label {
+    .cal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 18px;
+      padding: 10px 4px;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+      flex-wrap: wrap;
+    }
+    .cal-item:last-child { border-bottom: none; }
+    .cal-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1;
+    }
+    .cal-genre {
+      display: inline-block;
+      background-color: var(--dark);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .cal-genre.is-exhibit { background-color: var(--accent); }
+    .cal-item-title {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .cal-item-meta {
       font-size: 0.8rem;
-      letter-spacing: 0.08em;
       color: var(--muted);
+    }
+    .cal-item-meta-mobile {
+      display: none;
+    }
+    .cal-item-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .cal-item-link {
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 1px;
+    }
+    .cal-item-link:hover { opacity: 0.8; }
+    .cal-empty-row {
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 12px 4px;
+    }
+    .cal-inline-all-btn {
+      background: var(--white);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cal-inline-all-btn:hover {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .cal-more-btn {
+      margin-top: 12px;
+      background: none;
+      border: 1px solid var(--line-strong);
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .cal-more-btn:hover {
+      background-color: var(--dark);
+      color: #FFFFFF;
+    }
+    @media (max-width: 720px) {
+      .cal-strip-section {
+        padding: 0;
+        margin-bottom: 28px;
+      }
+      .cal-mobile-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        padding: 13px 16px;
+        background: transparent;
+        border: none;
+        font-family: inherit;
+        color: var(--ink);
+        cursor: pointer;
+        text-align: left;
+      }
+      .cal-mobile-bar-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        flex: 1;
+      }
+      .cal-mobile-bar-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cal-mobile-bar-title span {
+        color: var(--accent);
+        margin-right: 4px;
+      }
+      .cal-mobile-badge {
+        flex-shrink: 0;
+        background-color: var(--accent);
+        color: #FFFFFF;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        letter-spacing: 0.02em;
+      }
+      .cal-mobile-chevron {
+        flex-shrink: 0;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+      .cal-strip-section.is-collapsed .cal-body {
+        display: none;
+      }
+      .cal-strip-section:not(.is-collapsed) .cal-body {
+        display: block;
+        padding: 10px 14px 14px 14px;
+        border-top: 1px solid var(--line);
+      }
+      .cal-strip-head {
+        margin-bottom: 10px;
+        gap: 6px;
+      }
+      .cal-strip-head .feed-heading {
+        display: none;
+      }
+      .cal-head-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .cal-strip-sub {
+        font-size: 0.76rem;
+      }
+      .cal-all-toggle {
+        padding: 3px 9px;
+        font-size: 0.72rem;
+      }
+      .cal-pills {
+        gap: 6px;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+      }
+      .cal-pill {
+        min-width: 56px;
+        padding: 5px 8px;
+        font-size: 0.74rem;
+        gap: 2px;
+      }
+      .cal-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+        padding: 8px 2px;
+      }
+      .cal-item-left {
+        flex-wrap: nowrap;
+        gap: 6px;
+        width: 100%;
+      }
+      .cal-genre {
+        font-size: 0.67rem;
+        padding: 1px 6px;
+      }
+      .cal-item-title {
+        font-size: 0.86rem;
+        line-height: 1.3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex: 1;
+        min-width: 0;
+        cursor: pointer;
+      }
+      .cal-item.is-title-open .cal-item-title {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+      }
+      .cal-item-meta-pc {
+        display: none;
+      }
+      .cal-item-meta-mobile {
+        display: inline;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+      }
+      .cal-item-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.74rem;
+        padding-left: 2px;
+      }
+      .cal-item-subline {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+      }
+      .cal-item-date {
+        flex-shrink: 0;
+      }
+      .cal-empty-row {
+        flex-direction: row;
+        align-items: center;
+        font-size: 0.78rem;
+      }
+      .cal-more-btn {
+        margin-top: 8px;
+        width: 100%;
+        padding: 7px 12px;
+        font-size: 0.76rem;
+      }
+    }
+
+    /* ==================== 1-2. 초대장의 뒷면 전용 가로 띠 (슬라이드) ==================== */
+    .invite-strip-section {
+      margin-bottom: 56px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--line);
+    }
+    .invite-strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .invite-strip-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .strip-nav-group {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .strip-nav-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--white);
+      color: var(--ink);
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .strip-nav-btn:hover {
+      background-color: var(--dark);
+      color: #FFFFFF;
+      border-color: var(--dark);
+    }
+    .invite-track {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 6px;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .invite-track::-webkit-scrollbar {
+      display: none;
+    }
+    .invite-card {
+      flex: 0 0 calc((100% - 44px) / 3);
+      min-width: 0;
+      scroll-snap-align: start;
+      background-color: var(--white);
+      box-shadow: 0 6px 20px rgba(17, 17, 17, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .invite-card-body {
+      background-color: var(--white);
+      padding: 18px 20px 20px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .invite-card-title {
+      font-size: 1.04rem;
+      font-weight: 500;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color 0.2s ease;
+    }
+    .card-link:hover .invite-card-title {
+      color: var(--accent);
+    }
+    .invite-card .card-fallback {
+      padding: 24px 22px;
+    }
+    .invite-card .card-fallback-quote {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      -webkit-line-clamp: 3;
+    }
+
+    /* ==================== 2. 최신 기사 피드 헤더 ==================== */
+    .feed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .feed-heading {
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .feed-heading span {
+      color: var(--accent);
+      margin-right: 8px;
+    }
+    .feed-all-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .feed-all-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ==================== 3. 2단 그리드 (하단 흰색 바탕 · 날짜/섹션명/제목/요약 1줄) ==================== */
+    .article-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px 32px;
+    }
+    .article-grid-3 {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 24px;
+      margin-top: 36px;
+    }
+    .article-grid-3 .card-body {
+      padding: 18px 20px 22px 20px;
+    }
+    .article-grid-3 .card-title {
+      font-size: 1.06rem;
+      line-height: 1.42;
       margin-bottom: 8px;
     }
-
-    .countdown-value {
-      font-family: var(--font-serif);
-      font-size: clamp(1.15rem, 3vw, 1.45rem);
-      font-weight: 600;
+    .article-grid-3 .card-summary {
+      font-size: 0.86rem;
+    }
+    .article-grid-3 .card-fallback {
+      padding: 26px 22px;
+    }
+    .article-grid-3 .card-fallback-quote {
+      font-size: 0.94rem;
+      line-height: 1.78;
+      -webkit-line-clamp: 3;
+    }
+    .article-card {
+      background-color: var(--white);
+      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-link {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background-color: var(--dark);
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-link:hover .card-media img {
+      transform: scale(1.03);
+    }
+    .card-fallback {
+      width: 100%;
+      height: 100%;
+      background-color: #EFECE4;
+      color: #1B1A18;
+      padding: 36px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .card-fallback-quote {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #1B1A18;
+      max-width: 88%;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      position: relative;
+      padding-top: 18px;
+    }
+    .card-fallback-quote::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 2px;
+      background-color: var(--accent);
+    }
+    /* 시와 문장들 전용 문학 카드 (대표 사진 비운 시/산문: 본문 끝 사진 위 또는 한지 위 3~4줄 발췌 + 하단 페이드) */
+    .card-poem {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #EFECE4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 32px;
+    }
+    .card-poem.has-bg {
+      background-color: #161616;
+    }
+    .card-poem .poem-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.46) saturate(0.88);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-link:hover .card-poem .poem-bg-img {
+      transform: scale(1.03);
+    }
+    .card-poem .poem-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 19, 17, 0.34) 0%, rgba(20, 19, 17, 0.58) 60%, rgba(20, 19, 17, 0.86) 100%);
+      pointer-events: none;
+    }
+    .card-poem-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 92%;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .card-poem-head {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
       color: var(--accent);
-      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      position: relative;
+    }
+    .card-poem-head::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--accent);
+    }
+    .card-poem.has-bg .card-poem-head {
+      color: rgba(247, 245, 240, 0.86);
+    }
+    .card-poem.has-bg .card-poem-head::after {
+      background-color: rgba(247, 245, 240, 0.55);
+    }
+    .card-poem-lines {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 1.02rem;
+      line-height: 1.92;
+      color: #1B1A18;
+      white-space: pre-line;
+      max-height: 7.7em;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, #000 54%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 54%, transparent 100%);
+    }
+    .card-poem.has-bg .card-poem-lines {
+      color: #F7F5F0;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+    }
+    .card-poem-ellipsis {
+      margin-top: 4px;
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      color: rgba(27, 26, 24, 0.48);
+    }
+    .card-poem.has-bg .card-poem-ellipsis {
+      color: rgba(247, 245, 240, 0.62);
+    }
+    .article-grid-3 .card-poem { padding: 20px 22px; }
+    .article-grid-3 .card-poem-lines { font-size: 0.9rem; line-height: 1.8; max-height: 7.2em; }
+    /* 춘천 리와인드 전용 50:50 과거·현재 반반 분할 카드 */
+    .card-rewind-split {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #161616;
+    }
+    .card-rewind-split .rw-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-link:hover .card-rewind-split .rw-img {
+      transform: scale(1.03);
+    }
+    .card-rewind-split .rw-before-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 50% 0 0);
+    }
+    .card-rewind-split .rw-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background-color: rgba(255, 255, 255, 0.92);
+      transform: translateX(-50%);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .card-rewind-split .rw-badge {
+      position: absolute;
+      top: 12px;
+      padding: 4px 10px;
+      background: rgba(22, 22, 22, 0.72);
+      color: #F3F0E8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(243, 240, 232, 0.24);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .card-rewind-split .rw-badge.before { left: 12px; }
+    .card-rewind-split .rw-badge.after { right: 12px; }
+    .article-grid-3 .card-rewind-split .rw-badge { top: 8px; padding: 3px 8px; font-size: 0.66rem; }
+    .article-grid-3 .card-rewind-split .rw-badge.before { left: 8px; }
+    .article-grid-3 .card-rewind-split .rw-badge.after { right: 8px; }
+    .card-film-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      background: rgba(22, 22, 22, 0.78);
+      color: #F3F0E8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(243, 240, 232, 0.28);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .fallback-cat {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+    .fallback-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+    }
+    .fallback-brand {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: #888888;
+      text-align: right;
     }
 
-    .contact {
-      font-size: 0.9rem;
+    /* 카드 아래부분: 흰색 바탕 */
+    .card-body {
+      background-color: var(--white);
+      padding: 22px 26px 26px 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+    .date-tag {
       color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .cat-tag {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      letter-spacing: 0.04em;
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 10px;
+      transition: color 0.2s ease;
+    }
+    .card-link:hover .card-title {
+      color: var(--accent);
+    }
+    .card-summary {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 하단 전체 보기 버튼 */
+    .feed-more-wrap {
+      margin-top: 60px;
+      text-align: center;
+    }
+    .feed-more-btn {
+      display: inline-block;
+      background-color: var(--dark);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 15px 40px;
+      transition: background-color 0.2s ease;
+    }
+    .feed-more-btn:hover {
+      background-color: var(--accent);
+    }
+
+    /* ==================== 스크롤 슬라이드 등장 (1초) ==================== */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(48px);
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==================== 공통 푸터 ==================== */
+    footer {
+      background-color: var(--dark);
+      color: #A39E93;
+      padding: 64px 5vw 48px 5vw;
+      border-top: 3px solid var(--accent);
+    }
+    .footer-top {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      flex-wrap: wrap;
+    }
+    .support-box { max-width: 520px; }
+    .support-box h4 {
+      font-size: 1.08rem;
+      color: #FFFFFF;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .support-box p { font-size: 0.86rem; line-height: 1.75; }
+    .footer-info { text-align: right; font-size: 0.84rem; line-height: 1.9; }
+    .footer-logo { font-size: 1.35rem; margin-bottom: 8px; }
+    .copyright-notice {
+      max-width: 1320px;
+      margin: 22px auto 0 auto;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      color: #9A9A9A;
       line-height: 1.7;
     }
-
-    .contact a {
-      color: var(--ink);
-      font-weight: 500;
-      text-decoration: underline;
-      text-underline-offset: 4px;
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    footer {
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--dark);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      font-size: 0.86rem;
+      border-left: 3px solid var(--accent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+
+    /* ==================== 반응형 ==================== */
+    @media (max-width: 1180px) {
+      header { position: static; padding: 16px 5vw; }
+      nav { width: 100%; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+      nav ul { justify-content: flex-start; gap: 8px 14px; font-size: 0.82rem; }
+      .nav-submenu { left: 0; right: auto; }
+    }
+    @media (max-width: 1024px) {
+      .invite-card { flex: 0 0 calc((100% - 22px) / 2); }
+      .article-grid-3 { grid-template-columns: repeat(2, 1fr); gap: 28px 24px; }
+    }
+    @media (max-width: 960px) {
+      .footer-info { text-align: left; }
+    }
+    @media (max-width: 720px) {
+      .main-wrap { padding: 0 5vw 72px 5vw; }
+      .hero-cover { margin-bottom: 40px; }
+      .hero-caption { padding: 36px 20px 20px 20px; }
+      .invite-strip-section { margin-bottom: 40px; padding-bottom: 32px; }
+      .invite-card { flex: 0 0 82%; }
+      .article-grid,
+      .article-grid-3 {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .article-grid-3 { margin-top: 28px; }
+      .card-body { padding: 18px 20px 22px 20px; }
+      .card-title { font-size: 1.1rem; }
+      .brand { gap: 10px; flex-wrap: wrap; }
+      .logo-lockup { font-size: 1.65rem; }
+      .brand-sub { font-size: 0.72rem; padding-left: 10px; letter-spacing: 0.02em; }
+    }
+    /* LAUNCH_CURTAIN_CSS_START */
+    html.pre-launch, html.pre-launch body { overflow: hidden; height: 100%; }
+    #launchCurtain { display: none; }
+    html.pre-launch #launchCurtain {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background-color: #F7F5F0;
+      color: #1B1A18;
+      border-top: 4px solid #8C3B2B;
+      overflow-y: auto;
+      transition: opacity 0.6s ease;
+    }
+    #launchCurtain.is-opening { opacity: 0; pointer-events: none; }
+    #launchCurtain .lc-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 24px; }
+    #launchCurtain .lc-card {
+      width: 100%;
+      max-width: 660px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(27, 26, 24, 0.14);
+      padding: 56px 48px 48px;
       text-align: center;
-      padding: 20px 16px 28px;
-      font-size: 0.8rem;
-      color: var(--muted);
+      position: relative;
     }
-
+    #launchCurtain .lc-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(140, 59, 43, 0.22); pointer-events: none; }
+    #launchCurtain .lc-eyebrow { font-size: 0.84rem; font-weight: 500; letter-spacing: 0.12em; color: #5C5851; margin-bottom: 22px; }
+    #launchCurtain .lc-logo { display: inline-flex; align-items: baseline; font-weight: 900; font-size: 2.8rem; line-height: 1; letter-spacing: -0.04em; color: #1B1A18; user-select: none; margin-bottom: 14px; }
+    #launchCurtain .lc-logo .lc-i { display: inline-flex; flex-direction: column; align-items: center; margin: 0 3px 0 5px; transform: translateY(-2px); }
+    #launchCurtain .lc-logo .lc-d { width: 8px; height: 8px; background-color: #1B1A18; transform: rotate(45deg); margin-bottom: 5px; }
+    #launchCurtain .lc-logo .lc-s { width: 12px; height: 29px; background-color: #8C3B2B; clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%); }
+    #launchCurtain .lc-badge { display: inline-block; margin: 6px 0 28px; padding: 6px 16px; background-color: #8C3B2B; color: #F7F5F0; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.08em; }
+    #launchCurtain .lc-title { font-family: 'Noto Serif KR', Georgia, serif; font-size: clamp(1.65rem, 4.2vw, 2.25rem); font-weight: 600; line-height: 1.45; color: #1B1A18; margin-bottom: 22px; }
+    #launchCurtain .lc-div { width: 44px; height: 2px; background-color: #8C3B2B; margin: 0 auto 24px; }
+    #launchCurtain .lc-desc { font-size: 1.02rem; line-height: 1.85; color: #3A3733; margin-bottom: 32px; }
+    #launchCurtain .lc-box { background-color: #EFECE4; border: 1px solid rgba(27, 26, 24, 0.14); padding: 18px 20px; margin-bottom: 28px; }
+    #launchCurtain .lc-label { font-size: 0.8rem; letter-spacing: 0.08em; color: #5C5851; margin-bottom: 8px; }
+    #launchCurtain .lc-val { font-family: 'Noto Serif KR', Georgia, serif; font-size: clamp(1.15rem, 3vw, 1.45rem); font-weight: 600; color: #8C3B2B; letter-spacing: 0.03em; }
+    #launchCurtain .lc-contact { font-size: 0.9rem; color: #5C5851; line-height: 1.7; }
+    #launchCurtain .lc-contact a { color: #1B1A18; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+    #launchCurtain .lc-foot { text-align: center; padding: 18px 16px 26px; font-size: 0.8rem; color: #5C5851; }
     @media (max-width: 560px) {
-      .card { padding: 40px 24px 36px; }
-      .logo-lockup { font-size: 2.35rem; }
-      .logo-stem { width: 10px; height: 24px; }
-      .desc { font-size: 0.95rem; }
+      #launchCurtain .lc-card { padding: 40px 24px 36px; }
+      #launchCurtain .lc-logo { font-size: 2.35rem; }
+      #launchCurtain .lc-logo .lc-s { width: 10px; height: 24px; }
+      #launchCurtain .lc-desc { font-size: 0.95rem; }
     }
+    /* LAUNCH_CURTAIN_CSS_END */
   </style>
 </head>
 <body>
-  <main>
-    <section class="card" aria-label="춘천IN 창간 안내">
-      <p class="eyebrow">춘천의 예술과 사람을 기록하는 독립 웹진</p>
-
-      <div class="logo-lockup" aria-label="춘천IN">
-        <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
-      </div>
-
-      <div>
-        <span class="date-badge">2026. 12. 31. 창간</span>
-      </div>
-
-      <h1>창간호 공개를 준비하고 있습니다</h1>
-      <div class="divider" aria-hidden="true"></div>
-
-      <p class="desc">
-        지금 《춘천IN》은 12월 31일 창간호 발행을 앞두고<br>
-        지면의 마지막 교정과 사진 점검을 진행하고 있습니다.<br>
-        춘천의 골목과 작업실, 사람과 문장이 담긴 첫 호로 곧 인사드리겠습니다.
-      </p>
-
-      <div class="countdown-box" aria-live="polite">
-        <p class="countdown-label">창간호 오픈까지 남은 시간</p>
-        <p class="countdown-value" id="launchCountdown">2026년 12월 31일 개장</p>
-      </div>
-
-      <p class="contact">
-        취재·제보 및 창간 문의 · <a href="mailto:chuncheonin@naver.com">chuncheonin@naver.com</a>
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    © 2026 춘천IN · chuncheonin.com
-  </footer>
-
+  <!-- LAUNCH_CURTAIN_BODY_START -->
+  <div id="launchCurtain" role="dialog" aria-modal="true" aria-label="춘천IN 창간 안내">
+    <div class="lc-main">
+      <section class="lc-card">
+        <p class="lc-eyebrow">춘천의 예술과 사람을 기록하는 독립 웹진</p>
+        <div class="lc-logo" aria-label="춘천IN">
+          <span>춘천</span><span class="lc-i" aria-hidden="true"><span class="lc-d"></span><span class="lc-s"></span></span><span>N</span>
+        </div>
+        <div><span class="lc-badge">2026. 12. 31. 창간</span></div>
+        <h2 class="lc-title">창간호 공개를 준비하고 있습니다</h2>
+        <div class="lc-div" aria-hidden="true"></div>
+        <p class="lc-desc">
+          지금 《춘천IN》은 12월 31일 창간호 발행을 앞두고<br>
+          지면의 마지막 교정과 사진 점검을 진행하고 있습니다.<br>
+          춘천의 골목과 작업실, 사람과 문장이 담긴 첫 호로 곧 인사드리겠습니다.
+        </p>
+        <div class="lc-box" aria-live="polite">
+          <p class="lc-label">창간호 오픈까지 남은 시간</p>
+          <p class="lc-val" id="launchCountdown">2026년 12월 31일 0시 개장</p>
+        </div>
+        <p class="lc-contact">
+          취재·제보 및 창간 문의 · <a href="mailto:chuncheonin@naver.com">chuncheonin@naver.com</a>
+        </p>
+      </section>
+    </div>
+    <div class="lc-foot">© 2026 춘천IN · chuncheonin.com</div>
+  </div>
   <script>
     (function () {
+      var curtain = document.getElementById('launchCurtain');
+      if (!document.documentElement.classList.contains('pre-launch')) {
+        if (curtain) curtain.remove();
+        return;
+      }
       var targetMs = new Date('2026-12-31T00:00:00+09:00').getTime();
       var el = document.getElementById('launchCountdown');
-      if (!el) return;
-
+      var timerId = null;
       function pad(n) { return String(n).padStart(2, '0'); }
-
-      function update() {
+      function openSite() {
+        if (timerId) clearInterval(timerId);
+        if (el) el.textContent = '2026년 12월 31일, 창간호가 열립니다';
+        if (curtain) {
+          curtain.classList.add('is-opening');
+          setTimeout(function () {
+            document.documentElement.classList.remove('pre-launch');
+            curtain.remove();
+          }, 620);
+        } else {
+          document.documentElement.classList.remove('pre-launch');
+        }
+      }
+      function tick() {
         var diff = targetMs - Date.now();
         if (diff <= 0) {
-          el.textContent = '2026년 12월 31일, 곧 창간호가 열립니다';
+          openSite();
           return;
         }
+        if (!el) return;
         var totalSec = Math.floor(diff / 1000);
         var days = Math.floor(totalSec / 86400);
         var hours = Math.floor((totalSec % 86400) / 3600);
         var mins = Math.floor((totalSec % 3600) / 60);
         var secs = totalSec % 60;
-        var dayText = days > 0 ? (days + '일 ') : '';
-        el.textContent = dayText + pad(hours) + '시간 ' + pad(mins) + '분 ' + pad(secs) + '초';
+        el.textContent = (days > 0 ? days + '일 ' : '') + pad(hours) + '시간 ' + pad(mins) + '분 ' + pad(secs) + '초';
+      }
+      tick();
+      timerId = setInterval(tick, 1000);
+    })();
+  </script>
+  <!-- LAUNCH_CURTAIN_BODY_END -->
+  <header id="siteHeader">
+    <div class="brand">
+      <a href="index.html" class="logo-lockup" aria-label="춘천IN">
+        <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
+      </a>
+      <span class="brand-sub">춘천의 예술과 사람을 기록하는 웹진</span>
+    </div>
+    <nav aria-label="주요 지면 메뉴" id="topNav">
+      <ul>
+        <li><a href="archive.html?cat=cover" data-nav="cover" class="is-cover-nav">커버스토리</a></li>
+        <li><a href="archive.html?cat=siseon" data-nav="siseon">춘천in터뷰</a></li>
+        <li><a href="archive.html?cat=bangdam" data-nav="bangdam">춘천 뒷담화</a></li>
+        <li><a href="archive.html?cat=moments" data-nav="moments">춘천 리와인드</a></li>
+        <li><a href="archive.html?cat=invitation" data-nav="invitation">초대장의 뒷면</a></li>
+        <li><a href="archive.html?cat=gallery" data-nav="gallery">작품이 머무는 자리</a></li>
+        <li><a href="archive.html?cat=studio" data-nav="studio">작업실의 불빛</a></li>
+        <li><a href="archive.html?cat=writing" data-nav="writing">시와 문장들</a></li>
+        <li class="nav-has-sub">
+          <a href="archive.html" data-nav="all">지난 지면 <span class="nav-caret" aria-hidden="true">▾</span></a>
+          <ul class="nav-submenu" aria-label="지난 지면 하위 메뉴">
+            <li><a href="archive.html" data-nav="all">전체 지면 보기</a></li>
+            <li><a href="archive.html?cat=notice" data-nav="notice">공지사항</a></li>
+            <li><a href="archive.html?cat=notice&amp;tag=launch" data-nav="launch" data-launch-link="true">창간사</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="topNoticeBar" class="notice-strip" role="region" aria-label="창간사 및 공지사항"></div>
+
+  <main class="main-wrap">
+    <!-- 1. 커버스토리 (가로 꽉 참 · 3:2 비율 · 하단 섹션이름+제목만) -->
+    <section class="hero-cover" id="heroCover"></section>
+
+    <!-- 1-1. 이번 주 춘천 문화 캘린더 (커버스토리 바로 아래) -->
+    <section class="cal-strip-section is-collapsed" id="chuncheonCalSection" aria-label="이번 주 춘천 문화 캘린더">
+      <button type="button" class="cal-mobile-bar" id="calMobileToggle" aria-expanded="false" aria-controls="calBody">
+        <span class="cal-mobile-bar-left">
+          <span class="cal-mobile-bar-title"><span>■</span>춘천 문화 캘린더</span>
+          <span class="cal-mobile-badge" id="calMobileSummary">오늘 일정</span>
+        </span>
+        <span class="cal-mobile-chevron" id="calMobileChevron">펼치기 ▾</span>
+      </button>
+      <div class="cal-body" id="calBody">
+        <div class="cal-strip-head">
+          <h2 class="feed-heading"><span>■</span>CHUNCHEON CALENDAR · 이번 주 춘천 문화 캘린더</h2>
+          <div class="cal-head-right">
+            <span class="cal-strip-sub" id="calTodayLabel">날짜를 누르면 해당 일자의 전시·공연이 펼쳐집니다</span>
+            <button type="button" class="cal-all-toggle" id="calAllToggle">전체 일정</button>
+          </div>
+        </div>
+        <div class="cal-pills" id="calPills" role="tablist" aria-label="날짜 선택"></div>
+        <ul class="cal-list" id="calList"></ul>
+        <div id="calMoreWrap" style="text-align:center; display:none;">
+          <button type="button" class="cal-more-btn" id="calMoreBtn">일정 더 보기 +</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1-2. 초대장의 뒷면 전용 가로 띠 (전시·공연 초대장 분리 노출) -->
+    <section class="invite-strip-section scroll-reveal" id="inviteStripSection" aria-label="초대장의 뒷면">
+      <div class="invite-strip-header">
+        <h2 class="feed-heading"><span>■</span>INVITATION · 초대장의 뒷면</h2>
+        <div class="invite-strip-controls">
+          <div class="strip-nav-group">
+            <button type="button" class="strip-nav-btn" id="inviteStripPrev" aria-label="이전 초대장">‹</button>
+            <button type="button" class="strip-nav-btn" id="inviteStripNext" aria-label="다음 초대장">›</button>
+          </div>
+          <a href="archive.html?cat=invitation" class="feed-all-link">초대장 전체 보기 →</a>
+        </div>
+      </div>
+      <ul class="invite-track" id="inviteStripTrack"></ul>
+    </section>
+
+    <!-- 2. 최신 기사 피드 (윗줄 2단 2편 + 아랫줄부터 3단 최대 9편, 초대장 제외 날짜순) -->
+    <section aria-label="최신 기사 목록">
+      <div class="feed-header">
+        <h2 class="feed-heading"><span>■</span>LATEST ARCHIVE</h2>
+        <a href="archive.html" class="feed-all-link">전체 지면 보기 →</a>
+      </div>
+      <ul class="article-grid" id="latestFeedTop"></ul>
+      <ul class="article-grid-3" id="latestFeedSub"></ul>
+      <div class="feed-more-wrap">
+        <a href="archive.html" class="feed-more-btn">지난 지면 전체 보기 →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="support-box">
+        <h4>춘천의 예술인과 필진의 창작을 응원해 주세요</h4>
+        <p>
+          춘천웹진 《춘천IN(춘천인)》은 춘천 지역 예술인의 작품과 작업실, 문학을 기록합니다. 각 지면 하단에 안내된 작가·필자의 계좌를 통해 창작과 집필을 직접 응원하실 수 있습니다.
+        </p>
+        <div style="margin-top: 18px;">
+          <a href="https://page.stibee.com/subscriptions/534992" target="_blank" rel="noopener" style="display: inline-block; background-color: #8C3B2B; color: #FFFFFF; padding: 10px 20px; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.03em; border: 1px solid #8C3B2B; text-decoration: none;">《춘천IN》 뉴스레터 구독하기 ↗</a>
+        </div>
+      </div>
+      <div class="footer-info">
+        <div class="logo-lockup footer-logo" aria-label="춘천IN">
+          <span>춘천</span><span class="logo-i-wrap" aria-hidden="true"><span class="logo-diamond"></span><span class="logo-stem"></span></span><span>N</span>
+        </div><br>
+        발행 · 편집 : 이수환 &nbsp;|&nbsp; 도메인 : chuncheonin.com<br>
+        위치 : 강원특별자치도 춘천시<br>
+        원고 기고 및 작업실 소개 문의 : <a href="mailto:chuncheonin@naver.com">chuncheonin@naver.com</a>
+      </div>
+    </div>
+    <p class="copyright-notice">
+      ※ 저작권 보호 안내 : 본 웹진에 수록된 모든 사진, 미술 작품, 영상 및 글의 저작권은 각 창작자와 《춘천IN》에 있습니다. 저작권법에 따라 사전 서면 허락 없는 무단 전재, 복제, 캡처, 배포 및 상업적 이용을 엄격히 금합니다.
+    </p>
+    <div class="footer-bottom">
+      <span>© 2026 CHUNCHEONIN. All artworks, photographs, and texts belong to their respective creators.</span>
+      <span>춘천웹진 · 춘천 예술인 아카이브</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- 통합 편집기에서 저장한 기사 목록(articles.js) 및 문화 캘린더(calendar.js) 자동 연동 -->
+  <script>document.write('<script src="data/articles.js?v=' + Date.now() + '"><\/script>');</script>
+  <script>document.write('<script src="data/calendar.js?v=' + Date.now() + '"><\/script>');</script>
+  <script>
+    (function () {
+      function esc(str) {
+        var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        return String(str == null ? '' : str).replace(/[&<>"']/g, function (m) { return map[m]; });
+      }
+      var sectionEl = document.getElementById('chuncheonCalSection');
+      var mobileToggleBtn = document.getElementById('calMobileToggle');
+      var mobileSummaryEl = document.getElementById('calMobileSummary');
+      var mobileChevronEl = document.getElementById('calMobileChevron');
+      var pillsEl = document.getElementById('calPills');
+      var listEl = document.getElementById('calList');
+      var todayLabelEl = document.getElementById('calTodayLabel');
+      var allToggleBtn = document.getElementById('calAllToggle');
+      var moreWrap = document.getElementById('calMoreWrap');
+      var moreBtn = document.getElementById('calMoreBtn');
+      if (!sectionEl || !pillsEl || !listEl) return;
+
+      var rawEvents = Array.isArray(window.CHUNCHEONIN_CALENDAR) ? window.CHUNCHEONIN_CALENDAR : [];
+      var now = new Date();
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+      var toIso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+      var todayIso = toIso(now);
+      var dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      var todayShort = (now.getMonth() + 1) + '.' + now.getDate() + '(' + dayNames[now.getDay()] + ')';
+
+      // 날짜 문자열(2026.12.5 등 포함)을 YYYY-MM-DD 형식으로 안전 정규화
+      function normDate(str) {
+        var m = String(str || '').trim().match(/^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})$/);
+        if (!m) return '';
+        return m[1] + '-' + pad(Number(m[2])) + '-' + pad(Number(m[3]));
       }
 
-      update();
-      setInterval(update, 1000);
+      // 초대장 기사(data/articles.js)의 행사 기간(invStart~invEnd)을 캘린더 일정과 자동 매칭
+      var CAL_STOPWORDS = {
+        '전시': 1, '공연': 1, '춘천': 1, '춘천시': 1, '기획전': 1, '특별전': 1, '특별기획전': 1,
+        '초대전': 1, '개인전': 1, '단체전': 1, '초대장': 1, '문화재단': 1, '춘천문화재단': 1,
+        '미술관': 1, '갤러리': 1, '문화예술회관': 1, '축제': 1, '안내': 1, '행사': 1, '예술': 1,
+        '작품': 1, '작가': 1, '교수': 1, '전시회': 1, '연주회': 1, '무료': 1, '관람': 1,
+        '2025': 1, '2026': 1, '2027': 1, '2028': 1
+      };
+      function extractKeywords(text) {
+        var cleaned = String(text || '').toLowerCase().replace(/[^0-9a-z가-힣]+/g, ' ').trim();
+        if (!cleaned) return [];
+        var seen = {};
+        var out = [];
+        cleaned.split(/\s+/).forEach(function (tok) {
+          var base = tok.replace(/(에서|으로|부터|까지|에게|처럼|보다|의|을|를|이|가|은|는|와|과|에|서|로)$/, '');
+          [tok, base].forEach(function (w) {
+            if (w && w.length >= 2 && !CAL_STOPWORDS[w] && !seen[w]) {
+              seen[w] = true;
+              out.push(w);
+            }
+          });
+        });
+        return out;
+      }
+
+      var invitationArts = (Array.isArray(window.CHUNCHEONIN_ARTICLES) ? window.CHUNCHEONIN_ARTICLES : [])
+        .filter(function (a) { return a && a.cat === 'invitation' && a.file && normDate(a.invStart); })
+        .map(function (a) {
+          var s = normDate(a.invStart);
+          var e = normDate(a.invEnd) || s;
+          var fullText = [a.title, a.summary, a.meta].join(' ');
+          return {
+            file: a.file,
+            start: s,
+            end: e,
+            keywords: extractKeywords(fullText),
+            haystack: fullText.toLowerCase()
+          };
+        });
+
+      function scoreInvitationMatch(inv, evHaystack, evKeywords) {
+        var score = 0;
+        for (var i = 0; i < inv.keywords.length; i++) {
+          if (evHaystack.indexOf(inv.keywords[i]) !== -1) score += 2;
+        }
+        for (var j = 0; j < evKeywords.length; j++) {
+          if (inv.haystack.indexOf(evKeywords[j]) !== -1) score += 1;
+        }
+        return score;
+      }
+
+      function findAutoInvitation(ev, startIso, endIso) {
+        if (!invitationArts.length) return null;
+        var evText = [ev.title, ev.venue].join(' ');
+        var evHaystack = evText.toLowerCase();
+        var evKeywords = extractKeywords(evText);
+
+        // 1순위: 시작일과 종료일이 정확히 일치하는 초대장 기사
+        var exact = invitationArts.filter(function (inv) {
+          return inv.start === startIso && inv.end === endIso;
+        });
+        if (exact.length === 1) return exact[0];
+        if (exact.length > 1) {
+          exact.sort(function (a, b) {
+            return scoreInvitationMatch(b, evHaystack, evKeywords) - scoreInvitationMatch(a, evHaystack, evKeywords);
+          });
+          return exact[0];
+        }
+
+        // 2순위: 기간이 겹치면서 핵심 키워드(작가명·전시명 등)가 일치하는 초대장 기사
+        var best = null;
+        var bestScore = 0;
+        invitationArts.forEach(function (inv) {
+          if (inv.start <= endIso && inv.end >= startIso) {
+            var sc = scoreInvitationMatch(inv, evHaystack, evKeywords);
+            if (sc > bestScore) {
+              bestScore = sc;
+              best = inv;
+            }
+          }
+        });
+        return bestScore >= 2 ? best : null;
+      }
+
+      // 종료일(없으면 시작일)이 오늘 이상인 유효 일정만 남기고 시작일순 정렬
+      var activeEvents = rawEvents.map(function (ev) {
+        if (!ev || !ev.title) return null;
+        var s = normDate(ev.start);
+        var e = normDate(ev.end) || s;
+        if (!s) return null;
+        var merged = Object.assign({}, ev, { start: s, end: e });
+        var curLink = String(merged.link || '').trim();
+        var isInternalLink = curLink && curLink.indexOf('http') !== 0;
+        if (!isInternalLink) {
+          var matchedInv = findAutoInvitation(merged, s, e);
+          if (matchedInv) {
+            merged.link = matchedInv.file;
+            merged.linkLabel = '초대장 읽기';
+          }
+        }
+        return merged;
+      }).filter(function (ev) {
+        return ev && ev.end >= todayIso;
+      }).sort(function (a, b) {
+        return a.start.localeCompare(b.start);
+      });
+
+      // 유효한 일정이 하나도 없으면 캘린더 영역 전체를 깔끔하게 숨김
+      if (activeEvents.length === 0) {
+        sectionEl.style.display = 'none';
+        return;
+      }
+
+      function eventsOn(iso) {
+        return activeEvents.filter(function (ev) {
+          var endStr = ev.end || ev.start;
+          return ev.start <= iso && endStr >= iso;
+        });
+      }
+
+      var todayCount = eventsOn(todayIso).length;
+      if (mobileSummaryEl) {
+        mobileSummaryEl.textContent = todayCount > 0
+          ? todayShort + ' · ' + todayCount + '건'
+          : todayShort + ' · 예정 ' + activeEvents.length + '건';
+      }
+
+      // 모바일 기본 접기 / 펼치기 제어 (PC에서는 CSS로 항상 펼침)
+      function setMobileExpanded(expanded) {
+        sectionEl.classList.toggle('is-collapsed', !expanded);
+        if (mobileToggleBtn) mobileToggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        if (mobileChevronEl) mobileChevronEl.textContent = expanded ? '접기 ▴' : '펼치기 ▾';
+      }
+      setMobileExpanded(false);
+
+      if (mobileToggleBtn) {
+        mobileToggleBtn.addEventListener('click', function () {
+          var isCurrentlyCollapsed = sectionEl.classList.contains('is-collapsed');
+          setMobileExpanded(isCurrentlyCollapsed);
+        });
+      }
+
+      // 오늘부터 14일 날짜 배열 생성
+      var days = [];
+      for (var i = 0; i < 14; i++) {
+        var dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+        days.push({
+          iso: toIso(dt),
+          label: (dt.getMonth() + 1) + '.' + dt.getDate() + '(' + dayNames[dt.getDay()] + ')',
+          isToday: i === 0
+        });
+      }
+
+      // 기본 선택을 '오늘 날짜'로 고정
+      var selectedDate = todayIso;
+      var showAllRows = false;
+      var mqMobile = window.matchMedia ? window.matchMedia('(max-width: 720px)') : null;
+      function getRowLimit() {
+        return (mqMobile && mqMobile.matches) ? 3 : 5;
+      }
+
+      function hasEventOn(iso) {
+        return eventsOn(iso).length > 0;
+      }
+
+      function formatSelectedLabel(filteredCount) {
+        if (selectedDate === 'all') {
+          return '전체 일정 · ' + filteredCount + '건';
+        }
+        var found = days.filter(function (d) { return d.iso === selectedDate; })[0];
+        var label = found ? (found.isToday ? found.label + ' 오늘' : found.label) : selectedDate;
+        return label + ' · ' + filteredCount + '건';
+      }
+
+      function renderControls(filteredCount) {
+        if (todayLabelEl) {
+          todayLabelEl.textContent = formatSelectedLabel(filteredCount);
+        }
+        if (allToggleBtn) {
+          var isAll = selectedDate === 'all';
+          allToggleBtn.classList.toggle('active', isAll);
+          allToggleBtn.textContent = isAll ? '오늘 일정' : '전체 ' + activeEvents.length + '건';
+        }
+      }
+
+      function renderPills() {
+        var dayBtns = days.map(function (d) {
+          var cls = 'cal-pill';
+          if (d.isToday) cls += ' is-today';
+          if (hasEventOn(d.iso)) cls += ' has-event';
+          if (selectedDate === d.iso) cls += ' active';
+          var topTxt = d.isToday ? d.label + ' 오늘' : d.label;
+          return '<button type="button" class="' + cls + '" data-date="' + d.iso + '"><span>' + topTxt + '</span><span class="cal-pill-dot"></span></button>';
+        }).join('');
+        pillsEl.innerHTML = dayBtns;
+
+        pillsEl.querySelectorAll('.cal-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedDate = btn.getAttribute('data-date');
+            showAllRows = false;
+            renderPills();
+            renderList();
+          });
+        });
+      }
+
+      function fmtRange(s, e) {
+        var sShort = s.slice(5).replace('-', '.');
+        if (!e || e === s) return sShort;
+        return sShort + ' ~ ' + e.slice(5).replace('-', '.');
+      }
+
+      function renderList() {
+        var filtered = selectedDate === 'all' ? activeEvents : eventsOn(selectedDate);
+        renderControls(filtered.length);
+
+        if (filtered.length === 0) {
+          listEl.innerHTML =
+            '<li class="cal-item cal-empty-row">' +
+              '<span class="cal-item-meta">선택하신 날짜에는 등록된 행사가 없습니다.</span>' +
+              '<button type="button" class="cal-inline-all-btn" id="calEmptyAllBtn">전체 일정 보기 (' + activeEvents.length + '건)</button>' +
+            '</li>';
+          var emptyBtn = document.getElementById('calEmptyAllBtn');
+          if (emptyBtn) {
+            emptyBtn.addEventListener('click', function () {
+              selectedDate = 'all';
+              showAllRows = false;
+              renderPills();
+              renderList();
+            });
+          }
+          if (moreWrap) moreWrap.style.display = 'none';
+          return;
+        }
+
+        var rowLimit = getRowLimit();
+        var visible = showAllRows ? filtered : filtered.slice(0, rowLimit);
+        listEl.innerHTML = visible.map(function (ev) {
+          var isEx = (ev.genre || '').indexOf('전시') !== -1;
+          var resolvedCalLink = ev.link
+            ? (ev.link.indexOf('http') === 0 || ev.link.indexOf('articles/') === 0 || ev.link.indexOf('/') === 0 ? ev.link : 'articles/' + ev.link)
+            : '';
+          var linkHtml = resolvedCalLink
+            ? '<a href="' + esc(resolvedCalLink) + '"' + (resolvedCalLink.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + ' class="cal-item-link">' + esc(ev.linkLabel || '자세히 보기') + ' ↗</a>'
+            : '';
+          var rangeTxt = fmtRange(ev.start, ev.end);
+          return '<li class="cal-item">' +
+            '<div class="cal-item-left">' +
+              '<span class="cal-genre' + (isEx ? ' is-exhibit' : '') + '">' + esc(ev.genre || '문화') + '</span>' +
+              '<span class="cal-item-title" title="' + esc(ev.title) + '">' + esc(ev.title) + '</span>' +
+              (ev.venue ? '<span class="cal-item-meta cal-item-meta-pc">· ' + esc(ev.venue) + '</span>' : '') +
+            '</div>' +
+            '<div class="cal-item-right">' +
+              '<span class="cal-item-subline">' +
+                (ev.venue ? '<span class="cal-item-meta-mobile">' + esc(ev.venue) + '</span><span class="cal-item-meta-mobile" style="flex-shrink:0;">·</span>' : '') +
+                '<span class="cal-item-date">' + esc(rangeTxt) + '</span>' +
+              '</span>' +
+              linkHtml +
+            '</div>' +
+          '</li>';
+        }).join('');
+
+        // 모바일에서 말줄임된 긴 제목을 탭하면 전체 제목을 펼쳐 볼 수 있게 토글
+        listEl.querySelectorAll('.cal-item-title').forEach(function (titleEl) {
+          titleEl.addEventListener('click', function () {
+            var item = titleEl.closest('.cal-item');
+            if (item) item.classList.toggle('is-title-open');
+          });
+        });
+
+        if (moreWrap && moreBtn) {
+          if (filtered.length > rowLimit) {
+            moreWrap.style.display = 'block';
+            var remain = filtered.length - rowLimit;
+            moreBtn.textContent = showAllRows
+              ? '일정 접기 −'
+              : '+ ' + remain + '건 더 보기 (총 ' + filtered.length + '건)';
+          } else {
+            moreWrap.style.display = 'none';
+          }
+        }
+      }
+
+      if (allToggleBtn) {
+        allToggleBtn.addEventListener('click', function () {
+          selectedDate = (selectedDate === 'all') ? todayIso : 'all';
+          showAllRows = false;
+          renderPills();
+          renderList();
+        });
+      }
+
+      if (moreBtn) {
+        moreBtn.addEventListener('click', function () {
+          showAllRows = !showAllRows;
+          renderList();
+        });
+      }
+
+      if (mqMobile) {
+        var onViewportChange = function () { renderList(); };
+        if (mqMobile.addEventListener) {
+          mqMobile.addEventListener('change', onViewportChange);
+        } else if (mqMobile.addListener) {
+          mqMobile.addListener(onViewportChange);
+        }
+      }
+
+      renderPills();
+      renderList();
     })();
+  </script>
+
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function esc(str) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(str == null ? '' : str).replace(/[&<>"']/g, m => map[m]);
+    }
+
+    function resolveArticleHref(file) {
+      const f = String(file || '').trim();
+      if (!f) return '#';
+      if (f.startsWith('articles/') || f.startsWith('http') || f.startsWith('/') || f.startsWith('#')) return f;
+      return 'articles/' + f;
+    }
+
+    function resolveImgSrc(img) {
+      const v = String(img || '').trim();
+      if (!v) return '';
+      if (v.startsWith('images/') || v.startsWith('http') || v.startsWith('data:')) return v;
+      return 'images/' + v;
+    }
+
+    function extractYoutubeThumbId(url) {
+      const m = String(url || '').match(/img\.youtube\.com\/vi\/([a-zA-Z0-9_-]{11})\//i);
+      return m ? m[1] : '';
+    }
+
+    function handleYoutubeThumbStep(imgEl, ytId, isFallbackCheck) {
+      if (!imgEl || !ytId) return;
+      if (isFallbackCheck && imgEl.naturalWidth > 120) return;
+      const step = Number(imgEl.getAttribute('data-yt-step') || '0');
+      if (step === 0) {
+        imgEl.setAttribute('data-yt-step', '1');
+        imgEl.src = 'https://img.youtube.com/vi/' + ytId + '/mqdefault.jpg';
+      } else if (step === 1) {
+        imgEl.setAttribute('data-yt-step', '2');
+        imgEl.src = 'https://img.youtube.com/vi/' + ytId + '/hqdefault.jpg';
+      } else {
+        imgEl.style.display = 'none';
+        if (imgEl.nextElementSibling) imgEl.nextElementSibling.style.display = 'flex';
+      }
+    }
+
+    function buildMediaHtml(item, isHero) {
+      const rawSrc = resolveImgSrc(item.img);
+      const ytThumbId = extractYoutubeThumbId(rawSrc);
+      const src = ytThumbId ? ('https://img.youtube.com/vi/' + ytThumbId + '/maxresdefault.jpg') : rawSrc;
+      const badge = isHero
+        ? '<span class="hero-badge">COVER STORY</span>'
+        : (ytThumbId || item.filmBadge ? `<span class="card-film-badge">▶ ${esc(item.filmBadge || 'FILM')}</span>` : '');
+
+      // '춘천 리와인드' 등 비교 슬라이더 기사: 별도 합성 대표사진이 없으면 과거·현재 50:50 반반 분할 카드로 자동 표시
+      if (item.compare && item.compare.before && item.compare.after) {
+        const bSrc = resolveImgSrc(item.compare.before);
+        const aSrc = resolveImgSrc(item.compare.after);
+        const isCustomThumb = rawSrc && rawSrc !== bSrc && rawSrc !== aSrc;
+        if (!isCustomThumb) {
+          const bLbl = esc(item.compare.beforeLabel || '과거 기록');
+          const aLbl = esc(item.compare.afterLabel || '현재');
+          return `${badge}<div class="card-rewind-split">
+            <img class="rw-img" src="${esc(aSrc)}" alt="${aLbl}" loading="${isHero ? 'eager' : 'lazy'}">
+            <div class="rw-before-wrap">
+              <img class="rw-img" src="${esc(bSrc)}" alt="${bLbl}" loading="${isHero ? 'eager' : 'lazy'}">
+            </div>
+            <span class="rw-divider" aria-hidden="true"></span>
+            <span class="rw-badge before">${bLbl}</span>
+            <span class="rw-badge after">${aLbl}</span>
+          </div>`;
+        }
+      }
+
+      // '시와 문장들' 코너에서 대표 사진을 비워둔 경우: 본문 끝 사진(은은한 배경) 또는 한지 위에 시 3~4줄 + 하단 흐림 표시
+      if (!src && item.cat === 'writing') {
+        const bgSrc = resolveImgSrc(item.bgImg);
+        const poemBody = item.excerpt || item.summary || item.title || '';
+        const authorLine = item.title || item.meta || '';
+        const bgHtml = bgSrc
+          ? `<img class="poem-bg-img" src="${esc(bgSrc)}" alt="${esc(item.title)}" loading="${isHero ? 'eager' : 'lazy'}" onerror="this.remove(); var p=this.closest('.card-poem'); if(p){p.classList.remove('has-bg'); var s=p.querySelector('.poem-scrim'); if(s)s.remove();}"><div class="poem-scrim"></div>`
+          : '';
+        return `${badge}<div class="card-poem${bgSrc ? ' has-bg' : ''}">
+          ${bgHtml}
+          <div class="card-poem-inner">
+            ${authorLine ? `<div class="card-poem-head">${esc(authorLine)}</div>` : ''}
+            <p class="card-poem-lines">${esc(poemBody)}</p>
+            <span class="card-poem-ellipsis" aria-hidden="true">···</span>
+          </div>
+        </div>`;
+      }
+
+      const excerptText = item.summary ? esc(item.summary) : esc(item.title || '');
+      const fallback = `<div class="card-fallback" ${src ? 'style="display:none;"' : ''}>
+        <p class="card-fallback-quote">${excerptText}</p>
+      </div>`;
+
+      if (!src) return badge + fallback;
+      if (ytThumbId) {
+        return `${badge}<img src="${esc(src)}" alt="${esc(item.title)}" loading="${isHero ? 'eager' : 'lazy'}"${isHero ? ' fetchpriority="high" decoding="async"' : ''} data-yt-step="0" onload="handleYoutubeThumbStep(this,'${ytThumbId}',true)" onerror="handleYoutubeThumbStep(this,'${ytThumbId}',false)">${fallback}`;
+      }
+      return `${badge}<img src="${esc(src)}" alt="${esc(item.title)}" loading="${isHero ? 'eager' : 'lazy'}"${isHero ? ' fetchpriority="high" decoding="async"' : ''} onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">${fallback}`;
+    }
+
+    const FALLBACK_ARTICLES = [];
+
+    (function () {
+      const CAT_NAME_MAP = {
+        siseon: '춘천in터뷰',
+        bangdam: '춘천 뒷담화',
+        moments: '춘천 리와인드',
+        invitation: '초대장의 뒷면',
+        gallery: '작품이 머무는 자리',
+        studio: '작업실의 불빛',
+        writing: '시와 문장들',
+        notice: '공지사항'
+      };
+      const rawList = Array.isArray(window.CHUNCHEONIN_ARTICLES)
+        ? window.CHUNCHEONIN_ARTICLES
+        : FALLBACK_ARTICLES;
+      const list = rawList.map(item => Object.assign({}, item, {
+        catName: CAT_NAME_MAP[item.cat] || item.catName
+      }));
+
+      // 0. 창간사 · 공지사항 1줄 알림 띠 자동 연동 (공지가 없으면 깔끔히 숨김)
+      const noticeItems = list.filter(item => item.cat === 'notice');
+      const noticeBarEl = document.getElementById('topNoticeBar');
+      const launchNotice = noticeItems.find(item => item.noticeTag === '창간사' || String(item.title || '').includes('창간사'));
+      window.__LAUNCH_URL = launchNotice ? resolveArticleHref(launchNotice.file) : '';
+      window.__syncLaunchLinks = function () {
+        if (!window.__LAUNCH_URL) return;
+        document.querySelectorAll('a[data-launch-link="true"]').forEach(a => {
+          a.setAttribute('href', window.__LAUNCH_URL);
+        });
+      };
+      if (noticeBarEl && noticeItems.length > 0) {
+        const featuredNotice = noticeItems.find(item => item.noticePin === true) || noticeItems[0];
+        const badgeTxt = featuredNotice.noticeTag || (String(featuredNotice.title || '').includes('창간사') ? '창간사' : '공지');
+        noticeBarEl.innerHTML = `<div class="notice-strip-inner">
+          <div class="notice-strip-main">
+            <span class="notice-strip-badge">${esc(badgeTxt)}</span>
+            <a href="${esc(resolveArticleHref(featuredNotice.file))}" class="notice-strip-link">${esc(featuredNotice.title)}</a>
+          </div>
+          <a href="archive.html?cat=notice" class="notice-strip-all">공지 전체 →</a>
+        </div>`;
+        noticeBarEl.style.display = 'block';
+      }
+      window.__syncLaunchLinks();
+
+      const editorialList = list.filter(item => item.cat !== 'notice' || item.isCover === true);
+      const heroEl = document.getElementById('heroCover');
+      const feedTopEl = document.getElementById('latestFeedTop');
+      const feedSubEl = document.getElementById('latestFeedSub');
+      const inviteSec = document.getElementById('inviteStripSection');
+      if (!heroEl || !feedTopEl || !feedSubEl) return;
+
+      if (editorialList.length === 0) {
+        heroEl.style.display = 'none';
+        if (inviteSec) inviteSec.style.display = 'none';
+        feedTopEl.innerHTML = '<li style="grid-column:1/-1; padding:64px 0; text-align:center; color:#68645D; font-size:0.98rem;">새로운 기록을 준비하고 있습니다.</li>';
+        feedSubEl.style.display = 'none';
+        return;
+      }
+
+      // 표지(isCover: true) 중 가장 최신 글 1편을 커버스토리로 선택
+      let coverIdx = editorialList.findIndex(item => item.isCover === true);
+      if (coverIdx === -1) coverIdx = 0;
+      const coverItem = editorialList[coverIdx];
+
+      heroEl.style.display = '';
+      heroEl.innerHTML = `
+        <a href="${esc(resolveArticleHref(coverItem.file))}" class="hero-link">
+          <div class="hero-media">
+            ${buildMediaHtml(coverItem, true)}
+            <div class="hero-caption">
+              <span class="hero-cat">${esc(coverItem.catName || '커버스토리')}</span>
+              <h1 class="hero-title">${esc(coverItem.title)}</h1>
+            </div>
+          </div>
+        </a>`;
+
+      // 1-2. 초대장의 뒷면 전용 가로 띠 렌더링 (최신순 최대 12편)
+      const inviteTrack = document.getElementById('inviteStripTrack');
+      const inviteItems = editorialList.filter((item, idx) => idx !== coverIdx && item.cat === 'invitation').slice(0, 12);
+
+      if (inviteSec && inviteTrack) {
+        if (inviteItems.length === 0) {
+          inviteSec.style.display = 'none';
+        } else {
+          inviteTrack.innerHTML = inviteItems.map(item => `
+            <li class="invite-card">
+              <a href="${esc(resolveArticleHref(item.file))}" class="card-link">
+                <div class="card-media">${buildMediaHtml(item, false)}</div>
+                <div class="invite-card-body">
+                  <div class="meta-row">
+                    <span class="cat-tag">${esc(item.catName || '초대장의 뒷면')}</span>
+                    <span class="date-tag">${esc(item.date || '')}</span>
+                  </div>
+                  <h3 class="invite-card-title">${esc(item.title)}</h3>
+                  ${item.summary ? `<p class="card-summary">${esc(item.summary)}</p>` : ''}
+                </div>
+              </a>
+            </li>`).join('');
+
+          const prevBtn = document.getElementById('inviteStripPrev');
+          const nextBtn = document.getElementById('inviteStripNext');
+          const scrollByCard = (dir) => {
+            const firstCard = inviteTrack.querySelector('.invite-card');
+            const step = firstCard ? (firstCard.getBoundingClientRect().width + 22) : 360;
+            inviteTrack.scrollBy({ left: dir * step, behavior: 'smooth' });
+          };
+          if (prevBtn) prevBtn.addEventListener('click', () => scrollByCard(-1));
+          if (nextBtn) nextBtn.addEventListener('click', () => scrollByCard(1));
+        }
+      }
+
+      // 2. 커버스토리·초대장·공지를 제외한 나머지 6개 코너 최신 기사: 모든 줄 동일한 2단 카드 크기로 균일 정렬 (최대 12편)
+      const restItems = editorialList.filter((item, idx) => idx !== coverIdx && item.cat !== 'invitation' && item.cat !== 'notice').slice(0, 12);
+
+      const renderCard = (item) => `
+          <li class="article-card scroll-reveal">
+            <a href="${esc(resolveArticleHref(item.file))}" class="card-link">
+              <div class="card-media">${buildMediaHtml(item, false)}</div>
+              <div class="card-body">
+                <div class="meta-row">
+                  <span class="cat-tag">${esc(item.catName || '춘천IN')}</span>
+                  <span class="date-tag">${esc(item.date || '')}</span>
+                </div>
+                <h3 class="card-title">${esc(item.title)}</h3>
+                ${item.summary ? `<p class="card-summary">${esc(item.summary)}</p>` : ''}
+              </div>
+            </a>
+          </li>`;
+
+      if (restItems.length === 0) {
+        feedTopEl.innerHTML = '<li style="grid-column:1/-1; padding:48px 0; text-align:center; color:#888888;">새로운 기록을 준비하고 있습니다.</li>';
+        feedSubEl.style.display = 'none';
+      } else {
+        feedTopEl.innerHTML = restItems.map(renderCard).join('');
+        feedSubEl.innerHTML = '';
+        feedSubEl.style.display = 'none';
+      }
+
+      // 1초 스크롤 슬라이드 등장 효과 (PC·모바일 공통)
+      const revealTargets = Array.from(document.querySelectorAll('.scroll-reveal'));
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        revealTargets.forEach(c => io.observe(c));
+      } else {
+        revealTargets.forEach(c => c.classList.add('is-visible'));
+      }
+    })();
+
+    /* 공통 상단(top.html) 및 하단(bottom.html) 자동 불러오기 */
+    (function () {
+      if (window.location.protocol === 'file:') return;
+      fetch('top.html?v=' + Date.now())
+        .then(function (res) { return res.ok ? res.text() : ''; })
+        .then(function (html) {
+          if (html && html.trim()) {
+            var headerEl = document.getElementById('siteHeader');
+            if (headerEl) {
+              headerEl.outerHTML = html;
+              var coverLink = document.querySelector('#topNav a[data-nav="cover"]');
+              if (coverLink) coverLink.classList.add('is-cover-nav');
+              if (typeof window.__syncLaunchLinks === 'function') window.__syncLaunchLinks();
+            }
+          }
+        })
+        .catch(function () {});
+      fetch('bottom.html?v=' + Date.now())
+        .then(function (res) { return res.ok ? res.text() : ''; })
+        .then(function (html) {
+          if (html && html.trim()) {
+            var footerEl = document.getElementById('footer');
+            if (footerEl) {
+              footerEl.outerHTML = html;
+              if (typeof window.__syncLaunchLinks === 'function') window.__syncLaunchLinks();
+            }
+          }
+        })
+        .catch(function () {});
+    })();
+    (function () {
+      document.addEventListener('click', function (e) {
+        var trigger = e.target.closest('.nav-has-sub > a');
+        if (trigger && window.matchMedia('(hover: none), (max-width: 1180px)').matches) {
+          var li = trigger.parentElement;
+          if (!li.classList.contains('is-open')) {
+            e.preventDefault();
+            document.querySelectorAll('.nav-has-sub.is-open').forEach(function (el) {
+              if (el !== li) el.classList.remove('is-open');
+            });
+            li.classList.add('is-open');
+          }
+          return;
+        }
+        if (!e.target.closest('.nav-has-sub')) {
+          document.querySelectorAll('.nav-has-sub.is-open').forEach(function (el) {
+            el.classList.remove('is-open');
+          });
+        }
+      });
+    })();
+
+    /* 사진 위에서만 우클릭·드래그 방지 */
+    document.addEventListener('contextmenu', function (e) {
+      if (e.target && e.target.tagName === 'IMG') {
+        e.preventDefault();
+        showToast('저작권 보호를 위해 사진의 우클릭 저장이 제한됩니다.');
+      }
+    });
+    document.addEventListener('dragstart', function (e) {
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+    });
   </script>
 </body>
 </html>
