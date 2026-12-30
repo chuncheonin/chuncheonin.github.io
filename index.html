@@ -3,17 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LAUNCH_CURTAIN_HEAD_START -->
-  <script>
-    (function () {
-      var launchMs = new Date('2026-12-31T00:00:00+09:00').getTime();
-      var isPreview = /[?&]preview=1(?:&|$)/.test(window.location.search);
-      if (!isPreview && Date.now() < launchMs) {
-        document.documentElement.classList.add('pre-launch');
-      }
-    })();
-  </script>
-  <!-- LAUNCH_CURTAIN_HEAD_END -->
   <title>춘천IN(춘천인) | 춘천의 예술과 사람을 기록하는 춘천웹진</title>
   <meta name="naver-site-verification" content="9b70cf706e26ec396f81eb8d27f8975173a0b428" />
   <meta name="description" content="춘천의 예술과 사람, 문화와 일상을 기록하는 독립 춘천웹진 춘천IN(춘천인). 지역 예술가의 작업실, 전시·공연, 문학과 풍경을 사진과 글로 담습니다.">
@@ -1305,128 +1294,9 @@
       .logo-lockup { font-size: 1.65rem; }
       .brand-sub { font-size: 0.72rem; padding-left: 10px; letter-spacing: 0.02em; }
     }
-    /* LAUNCH_CURTAIN_CSS_START */
-    html.pre-launch, html.pre-launch body { overflow: hidden; height: 100%; }
-    #launchCurtain { display: none; }
-    html.pre-launch #launchCurtain {
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      background-color: #F7F5F0;
-      color: #1B1A18;
-      border-top: 4px solid #8C3B2B;
-      overflow-y: auto;
-      transition: opacity 0.6s ease;
-    }
-    #launchCurtain.is-opening { opacity: 0; pointer-events: none; }
-    #launchCurtain .lc-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 24px; }
-    #launchCurtain .lc-card {
-      width: 100%;
-      max-width: 660px;
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(27, 26, 24, 0.14);
-      padding: 56px 48px 48px;
-      text-align: center;
-      position: relative;
-    }
-    #launchCurtain .lc-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(140, 59, 43, 0.22); pointer-events: none; }
-    #launchCurtain .lc-eyebrow { font-size: 0.84rem; font-weight: 500; letter-spacing: 0.12em; color: #5C5851; margin-bottom: 22px; }
-    #launchCurtain .lc-logo { display: inline-flex; align-items: baseline; font-weight: 900; font-size: 2.8rem; line-height: 1; letter-spacing: -0.04em; color: #1B1A18; user-select: none; margin-bottom: 14px; }
-    #launchCurtain .lc-logo .lc-i { display: inline-flex; flex-direction: column; align-items: center; margin: 0 3px 0 5px; transform: translateY(-2px); }
-    #launchCurtain .lc-logo .lc-d { width: 8px; height: 8px; background-color: #1B1A18; transform: rotate(45deg); margin-bottom: 5px; }
-    #launchCurtain .lc-logo .lc-s { width: 12px; height: 29px; background-color: #8C3B2B; clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%); }
-    #launchCurtain .lc-badge { display: inline-block; margin: 6px 0 28px; padding: 6px 16px; background-color: #8C3B2B; color: #F7F5F0; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.08em; }
-    #launchCurtain .lc-title { font-family: 'Noto Serif KR', Georgia, serif; font-size: clamp(1.65rem, 4.2vw, 2.25rem); font-weight: 600; line-height: 1.45; color: #1B1A18; margin-bottom: 22px; }
-    #launchCurtain .lc-div { width: 44px; height: 2px; background-color: #8C3B2B; margin: 0 auto 24px; }
-    #launchCurtain .lc-desc { font-size: 1.02rem; line-height: 1.85; color: #3A3733; margin-bottom: 32px; }
-    #launchCurtain .lc-box { background-color: #EFECE4; border: 1px solid rgba(27, 26, 24, 0.14); padding: 18px 20px; margin-bottom: 28px; }
-    #launchCurtain .lc-label { font-size: 0.8rem; letter-spacing: 0.08em; color: #5C5851; margin-bottom: 8px; }
-    #launchCurtain .lc-val { font-family: 'Noto Serif KR', Georgia, serif; font-size: clamp(1.15rem, 3vw, 1.45rem); font-weight: 600; color: #8C3B2B; letter-spacing: 0.03em; }
-    #launchCurtain .lc-contact { font-size: 0.9rem; color: #5C5851; line-height: 1.7; }
-    #launchCurtain .lc-contact a { color: #1B1A18; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-    #launchCurtain .lc-foot { text-align: center; padding: 18px 16px 26px; font-size: 0.8rem; color: #5C5851; }
-    @media (max-width: 560px) {
-      #launchCurtain .lc-card { padding: 40px 24px 36px; }
-      #launchCurtain .lc-logo { font-size: 2.35rem; }
-      #launchCurtain .lc-logo .lc-s { width: 10px; height: 24px; }
-      #launchCurtain .lc-desc { font-size: 0.95rem; }
-    }
-    /* LAUNCH_CURTAIN_CSS_END */
   </style>
 </head>
 <body>
-  <!-- LAUNCH_CURTAIN_BODY_START -->
-  <div id="launchCurtain" role="dialog" aria-modal="true" aria-label="춘천IN 창간 안내">
-    <div class="lc-main">
-      <section class="lc-card">
-        <p class="lc-eyebrow">춘천의 예술과 사람을 기록하는 독립 웹진</p>
-        <div class="lc-logo" aria-label="춘천IN">
-          <span>춘천</span><span class="lc-i" aria-hidden="true"><span class="lc-d"></span><span class="lc-s"></span></span><span>N</span>
-        </div>
-        <div><span class="lc-badge">2026. 12. 31. 창간</span></div>
-        <h2 class="lc-title">창간호 공개를 준비하고 있습니다</h2>
-        <div class="lc-div" aria-hidden="true"></div>
-        <p class="lc-desc">
-          지금 《춘천IN》은 12월 31일 창간호 발행을 앞두고<br>
-          지면의 마지막 교정과 사진 점검을 진행하고 있습니다.<br>
-          춘천의 골목과 작업실, 사람과 문장이 담긴 첫 호로 곧 인사드리겠습니다.
-        </p>
-        <div class="lc-box" aria-live="polite">
-          <p class="lc-label">창간호 오픈까지 남은 시간</p>
-          <p class="lc-val" id="launchCountdown">2026년 12월 31일 0시 개장</p>
-        </div>
-        <p class="lc-contact">
-          취재·제보 및 창간 문의 · <a href="mailto:chuncheonin@naver.com">chuncheonin@naver.com</a>
-        </p>
-      </section>
-    </div>
-    <div class="lc-foot">© 2026 춘천IN · chuncheonin.com</div>
-  </div>
-  <script>
-    (function () {
-      var curtain = document.getElementById('launchCurtain');
-      if (!document.documentElement.classList.contains('pre-launch')) {
-        if (curtain) curtain.remove();
-        return;
-      }
-      var targetMs = new Date('2026-12-31T00:00:00+09:00').getTime();
-      var el = document.getElementById('launchCountdown');
-      var timerId = null;
-      function pad(n) { return String(n).padStart(2, '0'); }
-      function openSite() {
-        if (timerId) clearInterval(timerId);
-        if (el) el.textContent = '2026년 12월 31일, 창간호가 열립니다';
-        if (curtain) {
-          curtain.classList.add('is-opening');
-          setTimeout(function () {
-            document.documentElement.classList.remove('pre-launch');
-            curtain.remove();
-          }, 620);
-        } else {
-          document.documentElement.classList.remove('pre-launch');
-        }
-      }
-      function tick() {
-        var diff = targetMs - Date.now();
-        if (diff <= 0) {
-          openSite();
-          return;
-        }
-        if (!el) return;
-        var totalSec = Math.floor(diff / 1000);
-        var days = Math.floor(totalSec / 86400);
-        var hours = Math.floor((totalSec % 86400) / 3600);
-        var mins = Math.floor((totalSec % 3600) / 60);
-        var secs = totalSec % 60;
-        el.textContent = (days > 0 ? days + '일 ' : '') + pad(hours) + '시간 ' + pad(mins) + '분 ' + pad(secs) + '초';
-      }
-      tick();
-      timerId = setInterval(tick, 1000);
-    })();
-  </script>
-  <!-- LAUNCH_CURTAIN_BODY_END -->
   <header id="siteHeader">
     <div class="brand">
       <a href="index.html" class="logo-lockup" aria-label="춘천IN">
