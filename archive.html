@@ -206,6 +206,13 @@
       gap: 8px;
       margin-bottom: 42px;
     }
+    .filter-bar.is-hidden {
+      display: none;
+    }
+    .filter-bar.is-hidden + .archive-grid {
+      border-top: none;
+      margin-top: -16px;
+    }
     .filter-btn {
       background: transparent;
       border: 1px solid var(--line);
@@ -532,6 +539,17 @@
       .brand { gap: 10px; flex-wrap: wrap; }
       .logo-lockup { font-size: 1.65rem; }
       .brand-sub { font-size: 0.72rem; padding-left: 10px; letter-spacing: 0.02em; }
+      .filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        margin-bottom: 24px;
+      }
+      .filter-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
     }
     @media (max-width: 640px) {
       .card-link {
@@ -954,6 +972,12 @@
       const initialCat = params.get('cat') || 'all';
       const initialTag = params.get('tag') || '';
       const initialPage = parseInt(params.get('page') || '1', 10);
+
+      // 개별 코너로 직접 진입한 경우 상단 메뉴와 중복되는 본문 필터 바 숨김 ('전체 보기'에서만 표시)
+      const filterBarEl = document.getElementById('filterBar');
+      if (filterBarEl) {
+        filterBarEl.classList.toggle('is-hidden', initialCat !== 'all');
+      }
 
       // 창간사 바로가기(?cat=notice&tag=launch): 창간사가 발행되어 있으면 해당 글로 즉시 이동
       if (initialCat === 'notice' && initialTag === 'launch') {
