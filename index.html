@@ -204,64 +204,206 @@
       color: #FFFFFF;
     }
 
-    /* ==================== 상단 1줄 창간사 · 공지 띠 ==================== */
-    .notice-strip {
+    /* ==================== 공지사항 · 창간사 팝업 (상단 1줄 띠 대체) ==================== */
+    .notice-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
       display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: rgba(27, 26, 24, 0.56);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+    .notice-modal-backdrop.is-open {
+      display: flex;
+      opacity: 1;
+    }
+    .notice-modal {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      background-color: var(--bg);
+      color: #1B1A18;
+      border: 1px solid rgba(27, 26, 24, 0.16);
+      border-top: 4px solid var(--accent);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      transform: translateY(10px);
+      transition: transform 0.24s ease;
+    }
+    .notice-modal-backdrop.is-open .notice-modal {
+      transform: translateY(0);
+    }
+    .notice-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(27, 26, 24, 0.16);
+      background-color: rgba(247, 245, 240, 0.92);
+      color: #1B1A18;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .notice-modal-close:hover {
+      background-color: #1B1A18;
+      color: #F7F5F0;
+    }
+    .notice-modal-media {
+      width: 100%;
+      aspect-ratio: 3 / 2;
       background-color: #EFECE4;
-      border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+      overflow: hidden;
     }
-    .notice-strip-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 10px 5vw;
+    .notice-modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .notice-modal-body {
+      padding: 28px 28px 22px;
+    }
+    .notice-modal-meta {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-right: 36px;
     }
-    .notice-strip-main {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-      flex: 1;
-    }
-    .notice-strip-badge {
-      flex-shrink: 0;
+    .notice-modal-badge {
+      display: inline-block;
       background-color: var(--accent);
       color: #FFFFFF;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 2px 9px;
-      line-height: 1.5;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      line-height: 1.4;
     }
-    .notice-strip-link {
+    .notice-modal-date {
+      font-size: 0.8rem;
+      color: #68645D;
+      letter-spacing: 0.03em;
+    }
+    .notice-modal-title {
       font-family: 'Noto Serif KR', Georgia, serif;
-      font-size: 0.92rem;
+      font-size: 1.38rem;
       font-weight: 600;
+      line-height: 1.45;
       color: #1B1A18;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: color 0.2s ease;
+      margin-bottom: 14px;
+      word-break: keep-all;
     }
-    .notice-strip-link:hover { color: var(--accent); }
-    .notice-strip-all {
-      flex-shrink: 0;
-      font-size: 0.78rem;
-      font-weight: 600;
+    .notice-modal-summary {
+      font-size: 0.94rem;
+      line-height: 1.72;
+      color: #4D4942;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+    .notice-modal-byline {
+      font-size: 0.8rem;
+      color: #68645D;
+      padding-top: 12px;
+      border-top: 1px solid rgba(27, 26, 24, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .notice-modal-all {
       color: #68645D;
       border-bottom: 1px solid rgba(104, 100, 93, 0.45);
       padding-bottom: 1px;
       white-space: nowrap;
       transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .notice-strip-all:hover { color: var(--accent); border-color: var(--accent); }
+    .notice-modal-all:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .notice-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background-color: #EFECE4;
+      border-top: 1px solid rgba(27, 26, 24, 0.12);
+      flex-wrap: wrap;
+    }
+    .notice-modal-skip {
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: #5C5851;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+    }
+    .notice-modal-skip:hover {
+      color: #1B1A18;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .notice-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .notice-modal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid rgba(27, 26, 24, 0.24);
+      background-color: transparent;
+      color: #1B1A18;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .notice-modal-btn:hover {
+      background-color: #1B1A18;
+      border-color: #1B1A18;
+      color: #F7F5F0;
+    }
+    .notice-modal-btn.is-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .notice-modal-btn.is-primary:hover {
+      background-color: #702D20;
+      border-color: #702D20;
+    }
     @media (max-width: 640px) {
-      .notice-strip-inner { padding: 9px 5vw; gap: 10px; }
-      .notice-strip-link { font-size: 0.85rem; }
-      .notice-strip-all { font-size: 0.74rem; }
+      .notice-modal-backdrop { padding: 16px; }
+      .notice-modal-body { padding: 24px 20px 18px; }
+      .notice-modal-title { font-size: 1.2rem; }
+      .notice-modal-summary { font-size: 0.9rem; }
+      .notice-modal-footer { padding: 12px 16px; }
+      .notice-modal-btn { padding: 8px 13px; font-size: 0.8rem; }
     }
 
     /* ==================== 메인 컨테이너 (가로 1320px) ==================== */
@@ -1326,7 +1468,7 @@
     </nav>
   </header>
 
-  <div id="topNoticeBar" class="notice-strip" role="region" aria-label="창간사 및 공지사항"></div>
+  <div id="noticePopupBackdrop" class="notice-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="noticePopupTitle"></div>
 
   <main class="main-wrap">
     <!-- 1. 커버스토리 (가로 꽉 참 · 3:2 비율 · 하단 섹션이름+제목만) -->
@@ -1894,9 +2036,9 @@
         catName: CAT_NAME_MAP[item.cat] || item.catName
       }));
 
-      // 0. 창간사 · 공지사항 1줄 알림 띠 자동 연동 (공지가 없으면 깔끔히 숨김)
+      // 0. 창간사 · 공지사항 팝업 자동 연동 (고정[noticePin: true]된 공지만 팝업 표시, 상단 1줄 띠 미사용)
       const noticeItems = list.filter(item => item.cat === 'notice');
-      const noticeBarEl = document.getElementById('topNoticeBar');
+      const popupBackdrop = document.getElementById('noticePopupBackdrop');
       const launchNotice = noticeItems.find(item => item.noticeTag === '창간사' || String(item.title || '').includes('창간사'));
       window.__LAUNCH_URL = launchNotice ? resolveArticleHref(launchNotice.file) : '';
       window.__syncLaunchLinks = function () {
@@ -1905,17 +2047,79 @@
           a.setAttribute('href', window.__LAUNCH_URL);
         });
       };
-      if (noticeBarEl && noticeItems.length > 0) {
-        const featuredNotice = noticeItems.find(item => item.noticePin === true) || noticeItems[0];
-        const badgeTxt = featuredNotice.noticeTag || (String(featuredNotice.title || '').includes('창간사') ? '창간사' : '공지');
-        noticeBarEl.innerHTML = `<div class="notice-strip-inner">
-          <div class="notice-strip-main">
-            <span class="notice-strip-badge">${esc(badgeTxt)}</span>
-            <a href="${esc(resolveArticleHref(featuredNotice.file))}" class="notice-strip-link">${esc(featuredNotice.title)}</a>
-          </div>
-          <a href="archive.html?cat=notice" class="notice-strip-all">공지 전체 →</a>
-        </div>`;
-        noticeBarEl.style.display = 'block';
+      if (popupBackdrop && noticeItems.length > 0) {
+        const pinnedNotice = noticeItems.find(item => item.noticePin === true);
+        if (pinnedNotice) {
+          const nowDt = new Date();
+          const todayKey = nowDt.getFullYear() + '-' + String(nowDt.getMonth() + 1).padStart(2, '0') + '-' + String(nowDt.getDate()).padStart(2, '0');
+          const hideStorageKey = 'chuncheonin_notice_hide_' + encodeURIComponent(String(pinnedNotice.file || pinnedNotice.title || 'notice'));
+          let hiddenToday = false;
+          try {
+            hiddenToday = localStorage.getItem(hideStorageKey) === todayKey;
+          } catch (e) {}
+
+          if (!hiddenToday) {
+            const badgeTxt = pinnedNotice.noticeTag || (String(pinnedNotice.title || '').includes('창간사') ? '창간사' : '공지');
+            const noticeHref = resolveArticleHref(pinnedNotice.file);
+            const rawNoticeImg = resolveImgSrc(pinnedNotice.img);
+            const mediaHtml = rawNoticeImg
+              ? `<div class="notice-modal-media"><img src="${esc(rawNoticeImg)}" alt="${esc(pinnedNotice.title)}" onerror="this.parentElement.style.display='none';"></div>`
+              : '';
+            const summaryHtml = pinnedNotice.summary
+              ? `<p class="notice-modal-summary">${esc(pinnedNotice.summary)}</p>`
+              : '';
+            popupBackdrop.innerHTML = `<div class="notice-modal" role="document">
+              <button type="button" class="notice-modal-close" id="noticePopupCloseIcon" aria-label="팝업 닫기">×</button>
+              ${mediaHtml}
+              <div class="notice-modal-body">
+                <div class="notice-modal-meta">
+                  <span class="notice-modal-badge">${esc(badgeTxt)}</span>
+                  ${pinnedNotice.date ? `<span class="notice-modal-date">${esc(pinnedNotice.date)}</span>` : ''}
+                </div>
+                <h2 id="noticePopupTitle" class="notice-modal-title">${esc(pinnedNotice.title)}</h2>
+                ${summaryHtml}
+                <div class="notice-modal-byline">
+                  <span>${esc(pinnedNotice.meta || '《춘천IN》 편집실')}</span>
+                  <a href="archive.html?cat=notice" class="notice-modal-all">공지 전체 →</a>
+                </div>
+              </div>
+              <div class="notice-modal-footer">
+                <button type="button" class="notice-modal-skip" id="noticePopupSkipToday">오늘 하루 보지 않기</button>
+                <div class="notice-modal-actions">
+                  <button type="button" class="notice-modal-btn" id="noticePopupCloseBtn">닫기</button>
+                  <a href="${esc(noticeHref)}" class="notice-modal-btn is-primary">자세히 보기 ↗</a>
+                </div>
+              </div>
+            </div>`;
+
+            const closeNoticePopup = () => {
+              popupBackdrop.classList.remove('is-open');
+              document.body.style.overflow = '';
+            };
+            const hideForToday = () => {
+              try { localStorage.setItem(hideStorageKey, todayKey); } catch (e) {}
+              closeNoticePopup();
+            };
+
+            popupBackdrop.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+
+            const iconBtn = document.getElementById('noticePopupCloseIcon');
+            const closeBtn = document.getElementById('noticePopupCloseBtn');
+            const skipBtn = document.getElementById('noticePopupSkipToday');
+            if (iconBtn) iconBtn.addEventListener('click', closeNoticePopup);
+            if (closeBtn) closeBtn.addEventListener('click', closeNoticePopup);
+            if (skipBtn) skipBtn.addEventListener('click', hideForToday);
+            popupBackdrop.addEventListener('click', (e) => {
+              if (e.target === popupBackdrop) closeNoticePopup();
+            });
+            document.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape' && popupBackdrop.classList.contains('is-open')) {
+                closeNoticePopup();
+              }
+            });
+          }
+        }
       }
       window.__syncLaunchLinks();
 
