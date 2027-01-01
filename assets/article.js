@@ -68,7 +68,7 @@ function toggleSupportDrawer(btn) {
 function copyArtistAccount() {
   const el = document.getElementById('artistAccount');
   if (!el) return;
-  robustCopy(el.innerText.trim(), '작가·필자의 응원 계좌번호가 복사되었습니다.', '작가·필자 응원 계좌번호');
+  robustCopy(el.innerText.trim(), '필진의 응원 계좌번호가 복사되었습니다.', '필진 응원 계좌번호');
 }
 document.querySelectorAll('.hl-target').forEach(p => {
   p.addEventListener('dblclick', () => {
