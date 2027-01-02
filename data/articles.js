@@ -3,6 +3,17 @@
  */
 window.CHUNCHEONIN_ARTICLES = [
     {
+        "file":  "articles/photo-20270102.html",
+        "date":  "2027. 01. 02",
+        "cat":  "moments",
+        "catName":  "춘천 리와인드",
+        "title":  "춘천 골목 모음1",
+        "meta":  "대담·글 필진 이수환",
+        "img":  "",
+        "summary":  "춘천 골목 150군데 정도 걸어 영상으로 남김. 더 많을 수도 더 작을 수도 있음.",
+        "isCover":  false
+    },
+    {
         "file":  "articles/notice-20261229.html",
         "date":  "2026. 12. 31",
         "cat":  "notice",
